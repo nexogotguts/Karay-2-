@@ -1,160 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Storefront Grid | E-Commerce</title>
-    <script src="https://tailwindcss.com"></script>
-    <style>
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storefront</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #e3e6e6; color: #0f1111; }
+  a { text-decoration: none; color: inherit; }
+
+  /* Header */
+  header { background: #131921; color: #fff; padding: 10px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
+  .search { flex: 1; padding: 8px 12px; border-radius: 6px; border: none; font-size: 14px; }
+  .cart { font-size: 14px; font-weight: 700; }
+
+  /* Main Container */
+  main { max-width: 1200px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 3-Column Card Row */
+  .row-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 768px) { .row-grid { grid-template-columns: 1fr; } }
+
+  /* White Cards */
+  .card { background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .card-head h2 { font-size: 17px; font-weight: 700; }
+  .card-head span { color: #565959; font-size: 18px; }
+
+  /* 2x2 Inner Grid */
+  .inner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile-img { aspect-ratio: 1 / 1; background: #f3f3f3; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #666; margin-bottom: 6px; }
+  .tile-mint { background: #a8e6cf; color: #1b4332; }
+  .tile-blue { background: #90e0ef; color: #03045e; }
+  .tile-label { font-size: 12px; font-weight: 500; }
+
+  /* Discount Badges */
+  .deal-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .badge { background: #cc0c39; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 5px; border-radius: 3px; }
+  .deal-text { color: #cc0c39; font-size: 11px; font-weight: 700; }
+
+  /* Orange Deal Strip */
+  .orange-strip { background: #f25c05; border-radius: 12px; padding: 14px; }
+  .orange-strip h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+  .scroll-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .scroll-row::-webkit-scrollbar { display: none; }
+  .strip-card { background: #fff; border-radius: 8px; padding: 10px; min-width: 155px; flex-shrink: 0; }
+  .strip-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
+  .price-row { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; }
+  .price { font-size: 15px; font-weight: 700; }
+  .old-price { font-size: 11px; color: #565959; text-decoration: line-through; }
+
+  /* Promo Banner Card */
+  .promo-card { background: linear-gradient(160deg, #1b263b 0%, #780000 100%); color: #fff; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; }
+  .promo-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .promo-card p { font-size: 13px; opacity: 0.85; }
+  .promo-footer { text-align: center; font-size: 12px; font-weight: 700; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); }
+</style>
 </head>
-<body class="bg-gray-200 text-gray-900 font-sans antialiased">
+<body>
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-gray-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50">
-        <div class="font-bold text-lg tracking-wide">YOUR BRAND</div>
-        <div class="flex-1 max-w-xl mx-4">
-            <input type="text" placeholder="Search products..." class="w-full px-3 py-1.5 rounded text-sm text-gray-900 focus:outline-none">
-        </div>
-        <div class="text-sm font-medium">Cart (0)</div>
-    </header>
+<header>
+  <div class="logo">BRAND</div>
+  <input class="search" type="text" placeholder="Search products...">
+  <div class="cart">Cart (0)</div>
+</header>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto p-3 sm:p-4 space-y-4">
+<main>
+  <!-- ROW 1 -->
+  <section class="row-grid">
+    <div class="card">
+      <div class="card-head"><h2>Deals you might like</h2><span>&rsaquo;</span></div>
+      <div class="inner-grid">
+        <a href="#"><div class="tile-img">Item 1</div><div class="deal-row"><span class="badge">39% off</span><span class="deal-text">Limited Deal</span></div></a>
+        <a href="#"><div class="tile-img">Item 2</div><div class="deal-row"><span class="badge">15% off</span><span class="deal-text">Limited Deal</span></div></a>
+        <a href="#"><div class="tile-img">Item 3</div><div class="deal-row"><span class="badge">35% off</span><span class="deal-text">Limited Deal</span></div></a>
+        <a href="#"><div class="tile-img">Item 4</div><div class="deal-row"><span class="badge">30% off</span><span class="deal-text">Limited Deal</span></div></a>
+      </div>
+    </div>
 
-        <!-- ROW 1: Three 2x2 Category Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="card">
+      <div class="card-head"><h2>Video games &amp; accessories</h2><span>&rsaquo;</span></div>
+      <div class="inner-grid">
+        <a href="#"><div class="tile-img">Controllers</div><p class="tile-label">Controllers</p></a>
+        <a href="#"><div class="tile-img">PC</div><p class="tile-label">PC</p></a>
+        <a href="#"><div class="tile-img">VR</div><p class="tile-label">VR headsets</p></a>
+        <a href="#"><div class="tile-img">Console</div><p class="tile-label">Accessories</p></a>
+      </div>
+    </div>
 
-            <!-- Card 1: Deals with Discount Badges -->
-            <div class="bg-white rounded-xl p-4 shadow-sm flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-bold text-base sm:text-lg">Deals you might like</h2>
-                    <span class="text-gray-500 text-sm">&rsaquo;</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1.5 flex items-center justify-center text-xs text-gray-400">Image 1</div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="bg-rose-700 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-sm">39% off</span>
-                            <span class="text-rose-700 text-[11px] font-semibold leading-tight">Limited Deal</span>
-                        </div>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1.5 flex items-center justify-center text-xs text-gray-400">Image 2</div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="bg-rose-700 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-sm">15% off</span>
-                            <span class="text-rose-700 text-[11px] font-semibold leading-tight">Limited Deal</span>
-                        </div>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1.5 flex items-center justify-center text-xs text-gray-400">Image 3</div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="bg-rose-700 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-sm">35% off</span>
-                            <span class="text-rose-700 text-[11px] font-semibold leading-tight">Limited Deal</span>
-                        </div>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1.5 flex items-center justify-center text-xs text-gray-400">Image 4</div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="bg-rose-700 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-sm">30% off</span>
-                            <span class="text-rose-700 text-[11px] font-semibold leading-tight">Limited Deal</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
+    <div class="card">
+      <div class="card-head"><h2>Most-loved finds</h2><span>&rsaquo;</span></div>
+      <div class="inner-grid">
+        <a href="#"><div class="tile-img tile-mint">Fashion</div><p class="tile-label">Fashion</p></a>
+        <a href="#"><div class="tile-img tile-mint">Tech</div><p class="tile-label">Tech</p></a>
+        <a href="#"><div class="tile-img tile-mint">Kitchen</div><p class="tile-label">Kitchen</p></a>
+        <a href="#"><div class="tile-img tile-mint">Home</div><p class="tile-label">Home</p></a>
+      </div>
+    </div>
+  </section>
 
-            <!-- Card 2: Standard Category 2x2 -->
-            <div class="bg-white rounded-xl p-4 shadow-sm flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-bold text-base sm:text-lg">Category Spotlight</h2>
-                    <span class="text-gray-500 text-sm">&rsaquo;</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1 flex items-center justify-center text-xs text-gray-400">Sub-item 1</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Subcategory One</p>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1 flex items-center justify-center text-xs text-gray-400">Sub-item 2</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Subcategory Two</p>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1 flex items-center justify-center text-xs text-gray-400">Sub-item 3</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Subcategory Three</p>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-gray-100 rounded-lg mb-1 flex items-center justify-center text-xs text-gray-400">Sub-item 4</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Subcategory Four</p>
-                    </a>
-                </div>
-            </div>
+  <!-- ROW 2: ORANGE DEAL STRIP -->
+  <section class="orange-strip">
+    <h2>Deals from Your Brand</h2>
+    <div class="scroll-row">
+      <a href="#" class="strip-card">
+        <div class="tile-img">Product 1</div>
+        <p class="strip-title">Product Title One...</p>
+        <div class="deal-row"><span class="badge">26% off</span><span class="deal-text">Flash Deal</span></div>
+        <div class="price-row"><span class="price">£5.35</span><span class="old-price">£7.27</span></div>
+      </a>
+      <a href="#" class="strip-card">
+        <div class="tile-img">Product 2</div>
+        <p class="strip-title">Product Title Two...</p>
+        <div class="deal-row"><span class="badge">15% off</span><span class="deal-text">Flash Deal</span></div>
+        <div class="price-row"><span class="price">£5.42</span><span class="old-price">£6.38</span></div>
+      </a>
+      <a href="#" class="strip-card">
+        <div class="tile-img">Product 3</div>
+        <p class="strip-title">Product Title Three...</p>
+        <div class="deal-row"><span class="badge">25% off</span><span class="deal-text">Flash Deal</span></div>
+        <div class="price-row"><span class="price">£7.45</span><span class="old-price">£9.90</span></div>
+      </a>
+      <a href="#" class="strip-card">
+        <div class="tile-img">Product 4</div>
+        <p class="strip-title">Product Title Four...</p>
+        <div class="deal-row"><span class="badge">26% off</span><span class="deal-text">Flash Deal</span></div>
+        <div class="price-row"><span class="price">£9.48</span><span class="old-price">£12.79</span></div>
+      </a>
+      <a href="#" class="strip-card">
+        <div class="tile-img">Product 5</div>
+        <p class="strip-title">Product Title Five...</p>
+        <div class="deal-row"><span class="badge">29% off</span><span class="deal-text">Flash Deal</span></div>
+        <div class="price-row"><span class="price">£7.19</span><span class="old-price">£10.16</span></div>
+      </a>
+    </div>
+  </section>
 
-            <!-- Card 3: Colored Background Tiles 2x2 -->
-            <div class="bg-white rounded-xl p-4 shadow-sm flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-bold text-base sm:text-lg">Most-loved finds</h2>
-                    <span class="text-gray-500 text-sm">&rsaquo;</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-emerald-200/70 rounded-lg mb-1 flex items-center justify-center text-xs text-emerald-800">Find 1</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Fashion</p>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-emerald-200/70 rounded-lg mb-1 flex items-center justify-center text-xs text-emerald-800">Find 2</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Tech</p>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-emerald-200/70 rounded-lg mb-1 flex items-center justify-center text-xs text-emerald-800">Find 3</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Kitchen</p>
-                    </a>
-                    <a href="#" class="block">
-                        <div class="aspect-square bg-emerald-200/70 rounded-lg mb-1 flex items-center justify-center text-xs text-emerald-800">Find 4</div>
-                        <p class="text-xs font-medium text-gray-800 truncate">Home</p>
-                    </a>
-                </div>
-            </div>
+  <!-- ROW 3 -->
+  <section class="row-grid">
+    <div class="card">
+      <div class="card-head"><h2>Phones &amp; accessories</h2><span>&rsaquo;</span></div>
+      <div class="inner-grid">
+        <a href="#"><div class="tile-img">Mobiles</div><p class="tile-label">Mobiles</p></a>
+        <a href="#"><div class="tile-img">Finders</div><p class="tile-label">Item Finders</p></a>
+        <a href="#"><div class="tile-img">GPS</div><p class="tile-label">Car GPS</p></a>
+        <a href="#"><div class="tile-img">Audio</div><p class="tile-label">Headphones</p></a>
+      </div>
+    </div>
 
-        </section>
+    <a href="#" class="promo-card">
+      <div>
+        <h2>Featured Campaign</h2>
+        <p>Your main promotional banner goes here</p>
+      </div>
+      <div class="promo-footer">Shop Featured Collection</div>
+    </a>
 
-        <!-- ROW 2: Highlighted Horizontal Deal Strip -->
-        <section class="bg-orange-600 rounded-xl p-3 sm:p-4 shadow-sm">
-            <h2 class="text-white font-bold text-base sm:text-lg mb-3">Deals from Your Brand</h2>
-            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-                
-                <a href="#" class="bg-white rounded-lg p-2.5 min-w-[155px] sm:min-w-[175px] flex-shrink-0 flex flex-col justify-between">
-                    <div class="aspect-square bg-gray-100 rounded mb-2 flex items-center justify-center text-xs text-gray-400">Product 1</div>
-                    <div>
-                        <p class="text-xs text-gray-800 truncate mb-1">Product Title Goes Here...</p>
-                        <div class="flex items-center gap-1 mb-1">
-                            <span class="bg-rose-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm">26% off</span>
-                            <span class="text-rose-700 text-[10px] font-semibold leading-none">Flash Sale</span>
-                        </div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-sm font-bold text-gray-900">£5.35</span>
-                            <span class="text-[11px] text-gray-400 line-through">£7.27</span>
-                        </div>
-                    </div>
-                </a>
+    <div class="card">
+      <div class="card-head"><h2>Gifts under £20</h2><span>&rsaquo;</span></div>
+      <div class="inner-grid">
+        <a href="#"><div class="tile-img tile-blue">Toys</div><p class="tile-label">Building Toys</p></a>
+        <a href="#"><div class="tile-img tile-blue">Plush</div><p class="tile-label">Stuffed Animals</p></a>
+        <a href="#"><div class="tile-img tile-blue">Figures</div><p class="tile-label">Action Figures</p></a>
+        <a href="#"><div class="tile-img tile-blue">Faves</div><p class="tile-label">Brand Faves</p></a>
+      </div>
+    </div>
+  </section>
+</main>
 
-                <a href="#" class="bg-white rounded-lg p-2.5 min-w-[155px] sm:min-w-[175px] flex-shrink-0 flex flex-col justify-between">
-                    <div class="aspect-square bg-gray-100 rounded mb-2 flex items-center justify-center text-xs text-gray-400">Product 2</div>
-                    <div>
-                        <p class="text-xs text-gray-800 truncate mb-1">Essential Bundle Pack...</p>
-                        <div class="flex items-center gap-1 mb-1">
-                            <span class="bg-rose-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm">15% off</span>
-                            <span class="text-rose-700 text-[10px] font-semibold leading-none">Flash Sale</span>
-                        </div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-sm font-bold text-gray-900">£5.42</span>
-                            <span class="text-[11px] text-gray-400 line-through">£6.38</span>
-                        </div>
-                    </div>
-                    
+</body>
+</html>
