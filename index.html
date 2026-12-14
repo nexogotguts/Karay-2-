@@ -6,7 +6,11 @@
 <title>Karay</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-  body { background-color: #ffffff; color: #0f1111; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 28%, #808080 62%, #000000 100%);
+    color: #0f1111;
+  }
   a { text-decoration: none; color: inherit; }
 
   /* Basic Header */
@@ -22,7 +26,7 @@
   .cart { font-size: 14px; font-weight: 700; }
 
   /* Main Container */
-  main { max-width: 1400px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 18px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 14px 14px 36px; display: flex; flex-direction: column; gap: 18px; }
 
   /* HERO LAYOUT: Pinned Left Card + Scrollable Right Rows */
   .hero-layout {
@@ -343,7 +347,7 @@
 
       <!-- Right Scrollable Rows -->
       <div class="right-rows">
-        <!-- Upper Row (All Cards from Screenshots) -->
+        <!-- Upper Row -->
         <div class="row-wrapper">
           <button class="amz-arrow arrow-left" id="upLeft" aria-label="Scroll left">&lsaquo;</button>
           <div class="row-scroll" id="upRow">
@@ -383,7 +387,6 @@
               <div class="art-box">Books</div>
             </a>
 
-            <!-- Newly Added Cards from Your 3 Screenshots -->
             <a href="#" class="upper-card card-emerald">
               <h2>Shop Christmas advent picks</h2>
               <div class="art-box">Advent</div>
@@ -640,4 +643,4 @@
 
       function update() {
         const maxScroll = row.scrollWidth - row.clientWidth;
-        leftBtn.style.display = row.sc
+        leftBtn.style.dis
