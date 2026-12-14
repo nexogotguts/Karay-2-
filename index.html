@@ -62,22 +62,23 @@
   /* Main Container */
   main { max-width: 1100px; margin: 0 auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 28px; }
 
-  /* Bigger Hero Banner */
+  /* Hero Banner with Your Full Background Image */
   .hero {
-    background: linear-gradient(135deg, #2b0b5e 0%, #5c0a6e 100%);
+    background-color: #2b0b5e;
+    background-image: linear-gradient(90deg, rgba(18, 6, 36, 0.82) 0%, rgba(18, 6, 36, 0.35) 60%, rgba(18, 6, 36, 0.15) 100%), url('Screenshot_20261214-093528.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     border: 5px solid #ff2a85;
     border-radius: 24px;
-    padding: 48px 28px;
-    min-height: 430px;
+    padding: 54px 32px;
+    min-height: 460px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
     box-shadow: 0 0 35px rgba(255, 42, 133, 0.5);
     position: relative;
   }
-  .hero-text { flex: 1; min-width: 260px; }
+  .hero-text { max-width: 540px; }
   .sticker-tag {
     display: inline-block;
     background: #ccff00;
@@ -91,13 +92,19 @@
     margin-bottom: 14px;
   }
   .hero h1 {
-    font-size: clamp(38px, 6vw, 56px);
+    font-size: clamp(38px, 6vw, 58px);
     line-height: 1.05;
     font-weight: 900;
     text-shadow: 4px 4px 0px #000;
     margin-bottom: 14px;
   }
-  .hero p { font-size: 20px; font-weight: 800; color: #e0c3fc; margin-bottom: 24px; }
+  .hero p {
+    font-size: 22px;
+    font-weight: 900;
+    color: #00f5d4;
+    text-shadow: 3px 3px 0px #000;
+    margin-bottom: 24px;
+  }
   .cta-btn {
     display: inline-block;
     background: #ff2a85;
@@ -110,34 +117,12 @@
     font-size: 18px;
   }
 
-  /* Bigger Mascot Image Frame */
-  .mascot-box {
-    width: 240px;
-    height: 240px;
-    margin: 0 auto;
-    border-radius: 22px;
-    border: 5px solid #00f5d4;
-    box-shadow: 7px 7px 0px #ccff00, 0 0 24px rgba(0, 245, 212, 0.6);
-    overflow: hidden;
-    animation: float 3s ease-in-out infinite;
-  }
-  .mascot-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(-2deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
-  }
-
   /* Section Title */
   .sec-title {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
     color: #ccff00;
-    text-shadow: 2px 2px 0px #ff2a85;
+    text-shadow: 3px 3px 0px #000, 2px 2px 0px #ff2a85;
     letter-spacing: 0.5px;
   }
 
@@ -208,18 +193,13 @@
   </header>
 
   <main>
-    <!-- Bigger Hero Banner -->
+    <!-- Hero Banner with Your Full Background Image -->
     <section class="hero">
       <div class="hero-text">
         <span class="sticker-tag">100% ORIGINAL DROPS</span>
         <h1>LOUD GEAR FOR WILD MINDS.</h1>
         <p>Big. Bang. Buy.</p>
         <a href="#shop" class="cta-btn">EXPLORE DROPS &rarr;</a>
-      </div>
-
-      <!-- Bigger Mascot Frame -->
-      <div class="mascot-box">
-        <img src="Screenshot_20261214-093528.png" alt="Karay Mascot">
       </div>
     </section>
 
