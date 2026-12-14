@@ -3,212 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karay // Neon Store</title>
+<title>Karay</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Trebuchet MS', 'Arial Black', sans-serif; }
-  body {
-    background-color: #ffffff;
-    color: #120624;
-    overflow-x: hidden;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+  body { background-color: #ffffff; color: #0f1111; }
   a { text-decoration: none; color: inherit; }
 
-  /* Scrolling Top Marquee */
-  .ticker-wrap {
-    background: #ccff00;
-    color: #120624;
-    border-bottom: 3px solid #000;
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 7px 0;
-  }
-  .ticker-track {
-    display: inline-block;
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    animation: marquee 14s linear infinite;
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-  }
-
-  /* Header */
+  /* Basic Header */
   header {
-    background: #1f0940;
-    border-bottom: 4px solid #00f5d4;
-    padding: 14px 18px;
+    background: #131921;
+    color: #ffffff;
+    padding: 12px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    box-shadow: 0 4px 20px rgba(0, 245, 212, 0.25);
   }
-  .brand {
-    font-size: 26px;
-    font-weight: 900;
-    color: #ff2a85;
-    text-shadow: 2px 2px 0px #00f5d4;
-    letter-spacing: 0.5px;
-    transition: transform 0.2s;
-  }
-  .brand:hover { transform: scale(1.08) rotate(-3deg); }
-  .cart-btn {
-    background: #00f5d4;
-    color: #120624;
-    font-weight: 900;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 3px solid #000;
-    box-shadow: 3px 3px 0px #ff2a85;
-    font-size: 14px;
-  }
+  .brand { font-size: 22px; font-weight: 700; }
+  .cart { font-size: 14px; font-weight: 700; }
 
   /* Main Container */
-  main { max-width: 1200px; margin: 0 auto; padding: 20px 14px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 14px; }
 
-  /* Hero Banner Wrapper for Arrow Positioning */
+  /* Hero Wrapper */
   .hero-wrapper {
     position: relative;
     display: flex;
     align-items: center;
   }
 
-  /* Scrollable Row of 15 Taller Blank Cards */
-  .banner-scroll {
+  /* Scrollable Track */
+  .hero-scroll {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     overflow-x: auto;
     scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
     width: 100%;
-    padding: 4px 0;
+    padding-bottom: 4px;
   }
-  .banner-scroll::-webkit-scrollbar { display: none; }
+  .hero-scroll::-webkit-scrollbar { display: none; }
 
-  /* Individual Tall Borderless Card */
-  .banner-square {
-    width: 320px;
-    height: 480px;
-    min-width: 320px;
-    background: #f2f2f5;
-    color: #120624;
-    border-radius: 22px;
-    border: none;
-    padding: 24px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
+  /* LEFT BIG CARD: "Most loved picks for you" */
+  .card-left-big {
+    width: 340px;
+    min-width: 340px;
+    height: 440px;
+    background: #c8f560;
+    border-radius: 12px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    transition: transform 0.2s, background-color 0.2s;
+    justify-content: space-between;
+    flex-shrink: 0;
   }
-  .banner-square:hover {
-    background: #e9e9ef;
-    transform: translateY(-3px);
-  }
-
-  /* Big Writing Only */
-  .banner-title {
+  .card-left-big h1 {
     font-size: 28px;
-    line-height: 1.1;
-    font-weight: 900;
-    color: #120624;
+    line-height: 1.12;
+    font-weight: 800;
+    color: #0f1111;
+    margin-bottom: 10px;
+  }
+  .left-top-banner {
+    height: 105px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #333;
+  }
+  .left-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+  .white-sq {
+    background: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #555;
   }
 
-  /* Side-to-Side Arrow Buttons */
-  .scroll-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: #120624;
+  /* RIGHT SPLIT STACK (Upper Tall Row + Lower Compact Row) */
+  .right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 440px;
+    flex-shrink: 0;
+  }
+
+  /* Upper Row (288px tall) */
+  .upper-row {
+    display: flex;
+    gap: 12px;
+    height: 288px;
+  }
+
+  .card-green {
+    width: 225px;
+    min-width: 225px;
+    background: #00734b;
     color: #ffffff;
-    border: none;
-    font-size: 22px;
-    font-weight: 900;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-green h2 { font-size: 20px; line-height: 1.15; font-weight: 700; margin-bottom: 10px; }
+  .green-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .card-pink {
+    width: 225px;
+    min-width: 225px;
+    background: #e598a3;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-pink h2 { font-size: 20px; line-height: 1.15; font-weight: 700; margin-bottom: 4px; }
+  .card-pink p { font-size: 12px; font-weight: 500; }
+  .pink-art-box {
+    flex: 1;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .card-dark {
+    width: 225px;
+    min-width: 225px;
+    background: #141414;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-dark h2 { font-size: 20px; line-height: 1.15; font-weight: 700; }
+  .dark-art-box {
+    flex: 1;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #ccc;
+  }
+
+  /* Lower Row (140px tall) */
+  .lower-row {
+    display: flex;
+    gap: 12px;
+    height: 140px;
+  }
+
+  .mini-card {
+    width: 140px;
+    min-width: 140px;
+    background: #ffffff;
+    border: 1px solid #e3e6e6;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mini-card h3 {
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0f1111;
+  }
+  .mini-img {
+    flex: 1;
+    margin-top: 6px;
+    background: #f7f8f8;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #666;
+  }
+  .deal-badge {
+    align-self: flex-start;
+    background: #cc0c39;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  .mini-card-orange {
+    width: 140px;
+    min-width: 140px;
+    background: #f06d1a;
+    color: #0f1111;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mini-card-orange h3 {
+    font-size: 14px;
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  /* EXACT AMAZON RECTANGULAR ARROW BUTTONS */
+  .amz-arrow {
+    position: absolute;
+    width: 36px;
+    height: 54px;
+    background: #ffffff;
+    border: 1px solid #d5d9d9;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.15);
+    color: #0f1111;
+    font-size: 24px;
+    font-weight: 400;
     cursor: pointer;
-    z-index: 10;
+    z-index: 15;
     display: none;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    transition: transform 0.15s, background-color 0.15s;
   }
-  .scroll-arrow:hover {
-    background: #ff2a85;
-    transform: translateY(-50%) scale(1.08);
+  .amz-arrow:hover {
+    background: #f7fafa;
   }
-  .arrow-left { left: 8px; }
-  .arrow-right { right: 8px; }
+  .amz-arrow:focus {
+    outline: 2px solid #007185;
+  }
+  .arrow-upper-right { right: 6px; top: 117px; }
+  .arrow-upper-left  { left: 6px;  top: 117px; }
+  .arrow-lower-right { right: 6px; top: 343px; }
+  .arrow-lower-left  { left: 6px;  top: 343px; }
 </style>
 </head>
 <body>
 
-  <!-- Scrolling Marquee -->
-  <div class="ticker-wrap">
-    <div class="ticker-track">
-      ★ Welcome to Karay ★ New drops live now ★ Free stickers with every order ★ Big. Bang. Buy. ★ Welcome to Karay ★ New drops live now ★ Free stickers with every order ★ Big. Bang. Buy. &nbsp;
-    </div>
-  </div>
-
   <header>
     <div class="brand">Karay</div>
-    <a href="#" class="cart-btn">Cart [0]</a>
+    <div class="cart">Cart (0)</div>
   </header>
 
   <main>
-    <!-- Hero Banner Only (15 Taller Blank Borderless Cards) -->
+    <!-- Exact Replicated Scrollable Banner -->
     <section class="hero-wrapper">
-      <button class="scroll-arrow arrow-left" id="btnLeft" aria-label="Scroll left">&lsaquo;</button>
 
-      <div class="banner-scroll" id="bannerRow">
-        <a href="#" class="banner-square"><h1 class="banner-title">Loud gear for wild minds.</h1></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Today's wild deals</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Mystery drops</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Fan faves</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">New arrivals</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Customer picks</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Limited editions</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Sticker packs</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Hoodies &amp; tees</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Room decor</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Accessories</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Bundles</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Under £15</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">Best sellers</h2></a>
-        <a href="#" class="banner-square"><h2 class="banner-title">All products</h2></a>
+      <!-- Exact Rectangular Arrows -->
+      <button class="amz-arrow arrow-upper-left" id="leftUpper" aria-label="Scroll left">&lsaquo;</button>
+      <button class="amz-arrow arrow-lower-left" id="leftLower" aria-label="Scroll left">&lsaquo;</button>
+
+      <div class="hero-scroll" id="heroScroll">
+
+        <!-- Left Large Lime Card -->
+        <a href="#" class="card-left-big">
+          <h1>Most loved picks for you</h1>
+          <div class="left-top-banner">Featured Picks</div>
+          <div class="left-grid-4">
+            <div class="white-sq">Item 1</div>
+            <div class="white-sq">Item 2</div>
+            <div class="white-sq">Item 3</div>
+            <div class="white-sq">Item 4</div>
+          </div>
+        </a>
+
+        <!-- Right Stacked Rows -->
+        <div class="right-stack">
+
+          <!-- Upper Tall Row -->
+          <div class="upper-row">
+            <a href="#" class="card-green">
+              <h2>Fine gifts for Christmas</h2>
+              <div class="green-grid-4">
+                <div class="white-sq">Gift 1</div>
+                <div class="white-sq">Gift 2</div>
+                <div class="white-sq">Gift 3</div>
+                <div class="white-sq">Gift 4</div>
+              </div>
+            </a>
+
+            <a href="#" class="card-pink">
+              <div>
+                <h2>Today's deals</h2>
+                <p>Don't miss out. Shop now.</p>
+              </div>
+              <div class="pink-art-box">Deals</div>
+            </a>
+
+            <a href="#" class="card-dark">
+              <h2>Watch with a subscription</h2>
+              <div class="dark-art-box">Media</div>
+            </a>
+          </div>
+
+          <!-- Lower Compact Row -->
+          <div class="lower-row">
+            <a href="#" class="mini-card">
+              <h3>Keep shopping for</h3>
+              <div class="mini-img">Item</div>
+            </a>
+
+            <a href="#" class="mini-card">
+              <h3>Keep shopping for</h3>
+              <div class="mini-img">Item</div>
+            </a>
+
+            <a href="#" class="mini-card">
+              <h3>Deal for you</h3>
+              <div class="mini-img">Item</div>
+              <span class="deal-badge">15% off</span>
+            </a>
+
+            <a href="#" class="mini-card-orange">
+              <h3>Deals under £15</h3>
+              <div class="mini-img" style="background: rgba(255,255,255,0.4);">Item</div>
+            </a>
+          </div>
+
+        </div>
       </div>
 
-      <button class="scroll-arrow arrow-right" id="btnRight" aria-label="Scroll right">&rsaquo;</button>
+      <button class="amz-arrow arrow-upper-right" id="rightUpper" aria-label="Scroll right">&rsaquo;</button>
+      <button class="amz-arrow arrow-lower-right" id="rightLower" aria-label="Scroll right">&rsaquo;</button>
+
     </section>
   </main>
 
   <script>
-    const row = document.getElementById('bannerRow');
-    const btnLeft = document.getElementById('btnLeft');
-    const btnRight = document.getElementById('btnRight');
+    const scroller = document.getElementById('heroScroll');
+    const leftUpper = document.getElementById('leftUpper');
+    const leftLower = document.getElementById('leftLower');
+    const rightUpper = document.getElementById('rightUpper');
+    const rightLower = document.getElementById('rightLower');
 
     function updateArrows() {
-      const maxScroll = row.scrollWidth - row.clientWidth;
-      btnLeft.style.display = row.scrollLeft > 10 ? 'flex' : 'none';
-      btnRight.style.display = row.scrollLeft < maxScroll - 10 ? 'flex' : 'none';
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      const showLeft = scroller.scrollLeft > 8 ? 'flex' : 'none';
+      const showRight = scroller.scrollLeft < maxScroll - 8 ? 'flex' : 'none';
+
+      leftUpper.style.display = showLeft;
+      leftLower.style.display = showLeft;
+      rightUpper.style.display = showRight;
+      rightLower.style.display = showRight;
     }
 
-    btnLeft.addEventListener('click', () => {
-      row.scrollBy({ left: -336, behavior: 'smooth' });
-    });
+    function scrollSide(amount) {
+      scroller.scrollBy({ left: amount, behavior: 'smooth' });
+    }
 
-    btnRight.addEventListener('click', () => {
-      row.scrollBy({ left: 336, behavior: 'smooth' });
-    });
+    leftUpper.addEventListener('click', () => scrollSide(-260));
+    leftLower.addEventListener('click', () => scrollSide(-260));
+    rightUpper.addEventListener('click', () => scrollSide(260));
+    rightLower.addEventListener('click', () => scrollSide(260));
 
-    row.addEventListener('scroll', updateArrows);
+    scroller.addEventListener('scroll', updateArrows);
     window.addEventListener('resize', updateArrows);
     updateArrows();
   </script>
