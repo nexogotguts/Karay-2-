@@ -68,180 +68,84 @@
   }
 
   /* Main Container */
-  main { max-width: 1200px; margin: 0 auto; padding: 20px 14px; display: flex; flex-direction: column; gap: 30px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 14px; }
 
-  /* Scrollable Top Banner Row (Borderless & Clean) */
+  /* Hero Banner Wrapper for Arrow Positioning */
+  .hero-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Scrollable Row of 15 Blank Squares */
   .banner-scroll {
     display: flex;
     gap: 16px;
     overflow-x: auto;
-    padding-bottom: 10px;
+    scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
+    width: 100%;
+    padding: 4px 0;
   }
   .banner-scroll::-webkit-scrollbar { display: none; }
 
-  /* Individual Borderless Banner Card */
-  .banner-card {
-    min-width: 295px;
-    max-width: 310px;
-    min-height: 440px;
-    background: #f5f5f7;
+  /* Individual Blank Borderless Square */
+  .banner-square {
+    width: 320px;
+    height: 320px;
+    min-width: 320px;
+    background: #f2f2f5;
     color: #120624;
     border-radius: 22px;
     border: none;
-    box-shadow: none;
-    padding: 20px;
+    padding: 24px;
     flex-shrink: 0;
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s;
+    justify-content: flex-start;
+    transition: transform 0.2s, background-color 0.2s;
   }
-  .banner-card:hover { transform: translateY(-4px); }
+  .banner-square:hover {
+    background: #e9e9ef;
+    transform: translateY(-3px);
+  }
 
+  /* Big Writing Only */
   .banner-title {
-    font-size: 26px;
+    font-size: 28px;
     line-height: 1.1;
     font-weight: 900;
     color: #120624;
-    margin-bottom: 6px;
-  }
-  .banner-sub {
-    font-size: 14px;
-    font-weight: 800;
-    color: #555;
-    margin-bottom: 14px;
   }
 
-  /* 2x2 Square Products Inside the Banner Card */
-  .banner-squares {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: auto 0;
-  }
-  .sq-box {
-    aspect-ratio: 1 / 1;
-    background: #ffffff;
-    color: #120624;
-    border-radius: 12px;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 6px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 900;
-    position: relative;
-  }
-  .sq-tag {
+  /* Side-to-Side Arrow Buttons */
+  .scroll-arrow {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    background: #ccff00;
-    color: #000;
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 6px;
-  }
-
-  /* Button Inside Banner */
-  .cta-btn {
-    display: block;
-    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     background: #120624;
-    color: #fff;
-    font-weight: 900;
-    padding: 12px 16px;
-    border-radius: 12px;
+    color: #ffffff;
     border: none;
-    font-size: 15px;
-    margin-top: 14px;
-  }
-
-  /* Mini Tag on Card 1 */
-  .mini-sticker {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    background: #ccff00;
-    color: #000;
-    font-size: 11px;
+    font-size: 22px;
     font-weight: 900;
-    padding: 3px 8px;
-    border-radius: 10px;
-  }
-
-  /* Section Title */
-  .sec-title {
-    font-size: 24px;
-    font-weight: 900;
-    color: #ff2a85;
-    text-shadow: 2px 2px 0px #000;
-    letter-spacing: 0.5px;
-  }
-
-  /* Product Grid Below */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-  }
-  .item-card {
-    background: #1f0940;
-    color: #fff;
-    border: 3px solid #000;
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: 5px 5px 0px #ff2a85;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .item-art {
-    aspect-ratio: 1 / 1;
-    background: linear-gradient(135deg, #3a0ca3, #f72585);
-    border-radius: 12px;
-    border: 2px solid #000;
-    display: flex;
+    cursor: pointer;
+    z-index: 10;
+    display: none;
     align-items: center;
     justify-content: center;
-    font-weight: 900;
-    font-size: 16px;
-    margin-bottom: 12px;
-    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s, background-color 0.15s;
   }
-  .badge {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: #ccff00;
-    color: #000;
-    font-size: 11px;
-    font-weight: 900;
-    padding: 3px 7px;
-    border-radius: 6px;
-    border: 2px solid #000;
-    transform: rotate(4deg);
+  .scroll-arrow:hover {
+    background: #ff2a85;
+    transform: translateY(-50%) scale(1.08);
   }
-  .item-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
-  .item-desc { font-size: 12px; color: #cbb2fe; margin-bottom: 12px; }
-  .item-foot { display: flex; justify-content: space-between; align-items: center; }
-  .price { font-size: 20px; font-weight: 900; color: #ccff00; }
-  .buy-btn {
-    background: #00f5d4;
-    color: #000;
-    font-weight: 900;
-    font-size: 13px;
-    padding: 7px 12px;
-    border-radius: 8px;
-    border: 2px solid #000;
-  }
+  .arrow-left { left: 8px; }
+  .arrow-right { right: 8px; }
 </style>
 </head>
 <body>
@@ -259,129 +163,56 @@
   </header>
 
   <main>
-    <!-- Scrollable Borderless Banner Cards with Squares Inside -->
-    <section class="banner-scroll">
+    <!-- Hero Banner Only (15 Blank Borderless Squares) -->
+    <section class="hero-wrapper">
+      <button class="scroll-arrow arrow-left" id="btnLeft" aria-label="Scroll left">&lsaquo;</button>
 
-      <!-- Banner Card 1 -->
-      <div class="banner-card">
-        <span class="mini-sticker">Hot!</span>
-        <div>
-          <h1 class="banner-title">Loud gear for wild minds.</h1>
-          <p class="banner-sub">Big. Bang. Buy.</p>
-        </div>
-
-        <div class="banner-squares">
-          <a href="#" class="sq-box"><span class="sq-tag">New</span>Square 1</a>
-          <a href="#" class="sq-box">Square 2</a>
-          <a href="#" class="sq-box">Square 3</a>
-          <a href="#" class="sq-box"><span class="sq-tag">30% off</span>Square 4</a>
-        </div>
-
-        <a href="#shop" class="cta-btn">Customer Products</a>
+      <div class="banner-scroll" id="bannerRow">
+        <a href="#" class="banner-square"><h1 class="banner-title">Loud gear for wild minds.</h1></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Today's wild deals</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Mystery drops</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Fan faves</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">New arrivals</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Customer picks</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Limited editions</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Sticker packs</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Hoodies &amp; tees</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Room decor</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Accessories</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Bundles</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Under £15</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">Best sellers</h2></a>
+        <a href="#" class="banner-square"><h2 class="banner-title">All products</h2></a>
       </div>
 
-      <!-- Banner Card 2 -->
-      <div class="banner-card">
-        <div>
-          <h2 class="banner-title">Today's wild deals</h2>
-          <p class="banner-sub">Don't miss out. Grab now.</p>
-        </div>
-
-        <div class="banner-squares">
-          <a href="#" class="sq-box"><span class="sq-tag">50% off</span>Deal 1</a>
-          <a href="#" class="sq-box">Deal 2</a>
-          <a href="#" class="sq-box">Deal 3</a>
-          <a href="#" class="sq-box"><span class="sq-tag">Limited</span>Deal 4</a>
-        </div>
-
-        <a href="#shop" class="cta-btn">Shop deals</a>
-      </div>
-
-      <!-- Banner Card 3 -->
-      <div class="banner-card">
-        <div>
-          <h2 class="banner-title">Mystery drops</h2>
-          <p class="banner-sub">Sorted early &amp; packed loud.</p>
-        </div>
-
-        <div class="banner-squares">
-          <a href="#" class="sq-box">Box 1</a>
-          <a href="#" class="sq-box">Box 2</a>
-          <a href="#" class="sq-box">Box 3</a>
-          <a href="#" class="sq-box">Box 4</a>
-        </div>
-
-        <a href="#shop" class="cta-btn">Open boxes</a>
-      </div>
-
-      <!-- Banner Card 4 -->
-      <div class="banner-card">
-        <div>
-          <h2 class="banner-title">Fan faves</h2>
-          <p class="banner-sub">Top-rated picks by you.</p>
-        </div>
-
-        <div class="banner-squares">
-          <a href="#" class="sq-box">Fave 1</a>
-          <a href="#" class="sq-box">Fave 2</a>
-          <a href="#" class="sq-box">Fave 3</a>
-          <a href="#" class="sq-box">Fave 4</a>
-        </div>
-
-        <a href="#shop" class="cta-btn">See all</a>
-      </div>
-
-    </section>
-
-    <h2 id="shop" class="sec-title">Featured stuff //</h2>
-
-    <section class="grid">
-      <div class="item-card">
-        <div class="item-art">
-          <span class="badge">Hot!</span>
-          Product 1
-        </div>
-        <div>
-          <h3 class="item-title">Neon Item One</h3>
-          <p class="item-desc">Short catchy description goes right here.</p>
-          <div class="item-foot">
-            <span class="price">£19.99</span>
-            <a href="#" class="buy-btn">+ Grab</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-art" style="background: linear-gradient(135deg, #00b4d8, #7209b7);">
-          <span class="badge">New</span>
-          Product 2
-        </div>
-        <div>
-          <h3 class="item-title">Cyber Item Two</h3>
-          <p class="item-desc">Short catchy description goes right here.</p>
-          <div class="item-foot">
-            <span class="price">£24.99</span>
-            <a href="#" class="buy-btn">+ Grab</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-art" style="background: linear-gradient(135deg, #f72585, #ff9e00);">
-          <span class="badge">Limited</span>
-          Product 3
-        </div>
-        <div>
-          <h3 class="item-title">Hyper Item Three</h3>
-          <p class="item-desc">Short catchy description goes right here.</p>
-          <div class="item-foot">
-            <span class="price">£14.50</span>
-            <a href="#" class="buy-btn">+ Grab</a>
-          </div>
-        </div>
-      </div>
+      <button class="scroll-arrow arrow-right" id="btnRight" aria-label="Scroll right">&rsaquo;</button>
     </section>
   </main>
 
+  <script>
+    const row = document.getElementById('bannerRow');
+    const btnLeft = document.getElementById('btnLeft');
+    const btnRight = document.getElementById('btnRight');
+
+    function updateArrows() {
+      const maxScroll = row.scrollWidth - row.clientWidth;
+      btnLeft.style.display = row.scrollLeft > 10 ? 'flex' : 'none';
+      btnRight.style.display = row.scrollLeft < maxScroll - 10 ? 'flex' : 'none';
+    }
+
+    btnLeft.addEventListener('click', () => {
+      row.scrollBy({ left: -336, behavior: 'smooth' });
+    });
+
+    btnRight.addEventListener('click', () => {
+      row.scrollBy({ left: 336, behavior: 'smooth' });
+    });
+
+    row.addEventListener('scroll', updateArrows);
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  </script>
+
 </body>
-</html>
+ </html>
+ 
