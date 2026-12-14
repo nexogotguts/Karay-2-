@@ -8,7 +8,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Trebuchet MS', 'Arial Black', sans-serif; }
   body {
     background-color: #ffffff;
-    color: #fff;
+    color: #120624;
     overflow-x: hidden;
   }
   a { text-decoration: none; color: inherit; }
@@ -71,24 +71,26 @@
   /* Main Container */
   main { max-width: 1200px; margin: 0 auto; padding: 20px 14px; display: flex; flex-direction: column; gap: 30px; }
 
-  /* SCROLLABLE TOP BANNER ROW (Like Your Screenshot) */
+  /* SCROLLABLE TOP BANNER ROW (Borderless & Clean) */
   .banner-scroll {
     display: flex;
     gap: 16px;
     overflow-x: auto;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     scroll-snap-type: x mandatory;
   }
-  .banner-scroll::-webkit-scrollbar { height: 8px; }
-  .banner-scroll::-webkit-scrollbar-thumb { background: #ff2a85; border-radius: 10px; border: 2px solid #000; }
+  .banner-scroll::-webkit-scrollbar { display: none; }
 
-  /* Individual Tall Banner Card */
+  /* Individual Borderless Banner Card */
   .banner-card {
     min-width: 295px;
     max-width: 310px;
     min-height: 440px;
+    background: #f5f5f7;
+    color: #120624;
     border-radius: 22px;
-    border: 4px solid #000;
+    border: none;
+    box-shadow: none;
     padding: 20px;
     flex-shrink: 0;
     scroll-snap-align: start;
@@ -101,36 +103,17 @@
   }
   .banner-card:hover { transform: translateY(-4px); }
 
-  /* Card Themes */
-  .card-main {
-    background: linear-gradient(155deg, #2b0b5e 0%, #5c0a6e 100%);
-    box-shadow: 6px 6px 0px #ff2a85;
-  }
-  .card-pink {
-    background: linear-gradient(155deg, #ff2a85 0%, #ff758f 100%);
-    box-shadow: 6px 6px 0px #00f5d4;
-  }
-  .card-cyan {
-    background: linear-gradient(155deg, #00b4d8 0%, #7209b7 100%);
-    box-shadow: 6px 6px 0px #ccff00;
-  }
-  .card-lime {
-    background: linear-gradient(155deg, #1f0940 0%, #007f5f 100%);
-    box-shadow: 6px 6px 0px #ff2a85;
-  }
-
   .banner-title {
     font-size: 26px;
     line-height: 1.08;
     font-weight: 900;
-    text-shadow: 3px 3px 0px #000;
+    color: #120624;
     margin-bottom: 6px;
   }
   .banner-sub {
     font-size: 14px;
-    font-weight: 900;
-    color: #ccff00;
-    text-shadow: 2px 2px 0px #000;
+    font-weight: 800;
+    color: #555;
     margin-bottom: 14px;
   }
 
@@ -143,11 +126,10 @@
   }
   .sq-box {
     aspect-ratio: 1 / 1;
-    background: #fff;
+    background: #ffffff;
     color: #120624;
     border-radius: 12px;
-    border: 3px solid #000;
-    box-shadow: 3px 3px 0px #000;
+    border: none;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -160,65 +142,40 @@
   }
   .sq-tag {
     position: absolute;
-    top: -6px;
-    right: -6px;
+    top: 6px;
+    right: 6px;
     background: #ccff00;
     color: #000;
     font-size: 9px;
-    padding: 2px 5px;
+    padding: 2px 6px;
     border-radius: 6px;
-    border: 2px solid #000;
   }
 
-  /* Bouncy Button Inside Banner */
+  /* Button Inside Banner */
   .cta-btn {
     display: block;
     text-align: center;
-    background: #ff2a85;
+    background: #120624;
     color: #fff;
     font-weight: 900;
     padding: 12px 16px;
     border-radius: 12px;
-    border: 3px solid #000;
-    box-shadow: 4px 4px 0px #00f5d4;
+    border: none;
     font-size: 15px;
     margin-top: 14px;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-btn::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-    transform: skewX(-25deg);
-    animation: shine 2.8s infinite;
-  }
-  @keyframes shine {
-    0% { left: -100%; }
-    40%, 100% { left: 160%; }
   }
 
-  /* Floating Mini Stickers on Cards */
+  /* Mini Tag on Card 1 */
   .mini-sticker {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
     background: #ccff00;
     color: #000;
     font-size: 11px;
     font-weight: 900;
     padding: 3px 8px;
     border-radius: 10px;
-    border: 2px solid #000;
-    animation: wiggle 2s ease-in-out infinite;
-  }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
   }
 
   /* Section Title */
@@ -238,6 +195,7 @@
   }
   .item-card {
     background: #1f0940;
+    color: #fff;
     border: 3px solid #000;
     border-radius: 16px;
     padding: 14px;
@@ -302,11 +260,11 @@
   </header>
 
   <main>
-    <!-- SCROLLABLE BANNER CARDS WITH SQUARES INSIDE -->
+    <!-- SCROLLABLE BORDERLESS BANNER CARDS WITH SQUARES INSIDE -->
     <section class="banner-scroll">
 
-      <!-- Banner Card 1: Main KARAY Card with 4 Product Squares -->
-      <div class="banner-card card-main">
+      <!-- Banner Card 1 -->
+      <div class="banner-card">
         <span class="mini-sticker">HOT!</span>
         <div>
           <h1 class="banner-title">LOUD GEAR FOR WILD MINDS.</h1>
@@ -323,11 +281,11 @@
         <a href="#shop" class="cta-btn">CUSTOMER PRODUCTS</a>
       </div>
 
-      <!-- Banner Card 2: Today's Deals with 4 Product Squares -->
-      <div class="banner-card card-pink">
+      <!-- Banner Card 2 -->
+      <div class="banner-card">
         <div>
           <h2 class="banner-title">TODAY'S WILD DEALS</h2>
-          <p class="banner-sub" style="color: #fff;">Don't miss out. Grab now.</p>
+          <p class="banner-sub">Don't miss out. Grab now.</p>
         </div>
 
         <div class="banner-squares">
@@ -337,11 +295,11 @@
           <a href="#" class="sq-box"><span class="sq-tag">LIMITED</span>DEAL 4</a>
         </div>
 
-        <a href="#shop" class="cta-btn" style="background: #120624;">SHOP DEALS</a>
+        <a href="#shop" class="cta-btn">SHOP DEALS</a>
       </div>
 
-      <!-- Banner Card 3: Mystery & Gifts with 4 Product Squares -->
-      <div class="banner-card card-cyan">
+      <!-- Banner Card 3 -->
+      <div class="banner-card">
         <div>
           <h2 class="banner-title">MYSTERY DROPS</h2>
           <p class="banner-sub">Sorted early &amp; packed loud.</p>
@@ -357,8 +315,8 @@
         <a href="#shop" class="cta-btn">OPEN BOXES</a>
       </div>
 
-      <!-- Banner Card 4: Fan Faves with 4 Product Squares -->
-      <div class="banner-card card-lime">
+      <!-- Banner Card 4 -->
+      <div class="banner-card">
         <div>
           <h2 class="banner-title">FAN FAVES</h2>
           <p class="banner-sub">Top-rated picks by you.</p>
@@ -371,7 +329,7 @@
           <a href="#" class="sq-box">FAVE 4</a>
         </div>
 
-        <a href="#shop" class="cta-btn" style="background: #00f5d4; color: #000;">SEE ALL</a>
+        <a href="#shop" class="cta-btn">SEE ALL</a>
       </div>
 
     </section>
