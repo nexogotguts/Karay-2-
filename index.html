@@ -15,17 +15,26 @@
   }
   a { text-decoration: none; color: inherit; }
 
-  /* Loud Top Marquee */
-  .ticker {
+  /* Scrolling Top Marquee */
+  .ticker-wrap {
     background: #ccff00;
     color: #120624;
+    border-bottom: 3px solid #000;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 7px 0;
+  }
+  .ticker-track {
+    display: inline-block;
     font-weight: 900;
     font-size: 13px;
-    padding: 6px 0;
-    text-align: center;
     letter-spacing: 1px;
-    border-bottom: 3px solid #000;
     text-transform: uppercase;
+    animation: marquee 14s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
   }
 
   /* Header */
@@ -42,12 +51,14 @@
     box-shadow: 0 4px 20px rgba(0, 245, 212, 0.25);
   }
   .brand {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 900;
     color: #ff2a85;
     text-shadow: 2px 2px 0px #00f5d4;
     letter-spacing: 1px;
+    transition: transform 0.2s;
   }
+  .brand:hover { transform: scale(1.08) rotate(-3deg); }
   .cart-btn {
     background: #00f5d4;
     color: #120624;
@@ -57,28 +68,72 @@
     border: 3px solid #000;
     box-shadow: 3px 3px 0px #ff2a85;
     font-size: 14px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cart-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px #ff2a85;
   }
 
   /* Main Container */
-  main { max-width: 1100px; margin: 0 auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 28px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 22px 14px; display: flex; flex-direction: column; gap: 28px; }
 
-  /* Hero Banner with Your Full Background Image */
+  /* Animated Hero Banner with Your Full Background Image */
   .hero {
     background-color: #2b0b5e;
-    background-image: linear-gradient(90deg, rgba(18, 6, 36, 0.82) 0%, rgba(18, 6, 36, 0.35) 60%, rgba(18, 6, 36, 0.15) 100%), url('Screenshot_20261214-093528.png');
+    background-image: linear-gradient(90deg, rgba(18, 6, 36, 0.85) 0%, rgba(18, 6, 36, 0.4) 60%, rgba(18, 6, 36, 0.15) 100%), url('Screenshot_20261214-093528.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     border: 5px solid #ff2a85;
-    border-radius: 24px;
-    padding: 54px 32px;
-    min-height: 460px;
+    border-radius: 26px;
+    padding: 58px 32px;
+    min-height: 470px;
     display: flex;
     align-items: center;
-    box-shadow: 0 0 35px rgba(255, 42, 133, 0.5);
     position: relative;
+    overflow: hidden;
+    animation: neonPulse 4s ease-in-out infinite alternate;
   }
-  .hero-text { max-width: 540px; }
+
+  @keyframes neonPulse {
+    0% {
+      border-color: #ff2a85;
+      box-shadow: 0 0 25px rgba(255, 42, 133, 0.6), inset 0 0 20px rgba(255, 42, 133, 0.25);
+    }
+    50% {
+      border-color: #00f5d4;
+      box-shadow: 0 0 35px rgba(0, 245, 212, 0.7), inset 0 0 25px rgba(0, 245, 212, 0.25);
+    }
+    100% {
+      border-color: #ccff00;
+      box-shadow: 0 0 30px rgba(204, 255, 0, 0.65), inset 0 0 20px rgba(204, 255, 0, 0.25);
+    }
+  }
+
+  /* Subtle CRT Scanline Overlay inside Hero */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-text {
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Wiggling Top Sticker */
   .sticker-tag {
     display: inline-block;
     background: #ccff00;
@@ -87,34 +142,131 @@
     font-size: 13px;
     padding: 6px 14px;
     border-radius: 20px;
-    border: 2px solid #000;
-    transform: rotate(-3deg);
-    margin-bottom: 14px;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0px #ff2a85;
+    margin-bottom: 16px;
+    animation: wiggle 2.2s ease-in-out infinite;
   }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg) scale(1); }
+    50% { transform: rotate(3deg) scale(1.06); }
+  }
+
+  /* Bouncing 3D Headline */
   .hero h1 {
-    font-size: clamp(38px, 6vw, 58px);
-    line-height: 1.05;
+    font-size: clamp(38px, 6.2vw, 60px);
+    line-height: 1.03;
     font-weight: 900;
-    text-shadow: 4px 4px 0px #000;
-    margin-bottom: 14px;
+    text-shadow: 4px 4px 0px #000, 7px 7px 0px #ff2a85;
+    margin-bottom: 16px;
+    animation: titleFloat 3s ease-in-out infinite;
   }
+  @keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Pulsing Sub-tagline */
   .hero p {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
     color: #00f5d4;
     text-shadow: 3px 3px 0px #000;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
+    letter-spacing: 1px;
+    animation: popScale 1.8s ease-in-out infinite;
+    display: inline-block;
   }
+  @keyframes popScale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); color: #ccff00; }
+  }
+
+  /* Shimmering Bouncy Button */
+  .cta-wrap { display: block; }
   .cta-btn {
     display: inline-block;
     background: #ff2a85;
     color: #fff;
     font-weight: 900;
-    padding: 16px 28px;
+    padding: 16px 30px;
     border-radius: 14px;
     border: 3px solid #000;
-    box-shadow: 5px 5px 0px #00f5d4;
+    box-shadow: 6px 6px 0px #00f5d4;
     font-size: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform: skewX(-25deg);
+    animation: shine 2.8s infinite;
+  }
+  @keyframes shine {
+    0% { left: -100%; }
+    40%, 100% { left: 160%; }
+  }
+  .cta-btn:hover {
+    transform: translate(-2px, -2px) scale(1.03);
+    box-shadow: 8px 8px 0px #ccff00;
+  }
+  .cta-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 1px 1px 0px #00f5d4;
+  }
+
+  /* Floating Cartoon Doodles & Stickers inside Banner */
+  .doodle {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+  }
+  .star-1 {
+    top: 22px;
+    right: 28px;
+    font-size: 38px;
+    color: #ccff00;
+    text-shadow: 3px 3px 0px #000;
+    animation: spinFloat 5s linear infinite;
+  }
+  .bolt-1 {
+    bottom: 24px;
+    right: 34px;
+    font-size: 40px;
+    color: #00f5d4;
+    text-shadow: 3px 3px 0px #000;
+    animation: bounceDoodle 2s ease-in-out infinite;
+  }
+  .bang-badge {
+    top: 26px;
+    right: 90px;
+    background: #ff2a85;
+    color: #fff;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0px #ccff00;
+    animation: wiggle 1.7s ease-in-out infinite reverse;
+  }
+
+  @keyframes spinFloat {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  @keyframes bounceDoodle {
+    0%, 100% { transform: translateY(0px) rotate(-8deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
   }
 
   /* Section Title */
@@ -141,7 +293,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: transform 0.2s;
   }
+  .item-card:hover { transform: translateY(-5px) rotate(-1deg); }
   .item-art {
     aspect-ratio: 1 / 1;
     background: linear-gradient(135deg, #3a0ca3, #f72585);
@@ -185,7 +339,12 @@
 </head>
 <body>
 
-  <div class="ticker">★ WELCOME TO KARAY ★ NEW DROPS LIVE NOW ★ FREE STICKERS WITH EVERY ORDER ★</div>
+  <!-- Scrolling Marquee -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      ★ WELCOME TO KARAY ★ NEW DROPS LIVE NOW ★ FREE STICKERS WITH EVERY ORDER ★ BIG. BANG. BUY. ★ WELCOME TO KARAY ★ NEW DROPS LIVE NOW ★ FREE STICKERS WITH EVERY ORDER ★ BIG. BANG. BUY. &nbsp;
+    </div>
+  </div>
 
   <header>
     <div class="brand">KARAY</div>
@@ -193,13 +352,20 @@
   </header>
 
   <main>
-    <!-- Hero Banner with Your Full Background Image -->
+    <!-- Animated Hero Banner -->
     <section class="hero">
+      <!-- Floating Cartoon Stickers -->
+      <div class="doodle star-1">★</div>
+      <div class="doodle bang-badge">BANG!</div>
+      <div class="doodle bolt-1">⚡</div>
+
       <div class="hero-text">
         <span class="sticker-tag">100% ORIGINAL DROPS</span>
         <h1>LOUD GEAR FOR WILD MINDS.</h1>
         <p>Big. Bang. Buy.</p>
-        <a href="#shop" class="cta-btn">EXPLORE DROPS &rarr;</a>
+        <div class="cta-wrap">
+          <a href="#shop" class="cta-btn">EXPLORE DROPS &rarr;</a>
+        </div>
       </div>
     </section>
 
