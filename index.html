@@ -22,9 +22,9 @@
   .cart { font-size: 14px; font-weight: 700; }
 
   /* Main Container */
-  main { max-width: 1400px; margin: 0 auto; padding: 14px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 18px; }
 
-  /* Hero Layout: Pinned Left Card + Scrollable Right Rows */
+  /* HERO LAYOUT: Pinned Left Card + Scrollable Right Rows */
   .hero-layout {
     display: flex;
     gap: 12px;
@@ -32,7 +32,7 @@
     overflow: hidden;
   }
 
-  /* PINNED LEFT BIG CARD: "Most loved picks for you" */
+  /* Pinned Left Big Card */
   .card-left-big {
     width: 340px;
     min-width: 340px;
@@ -73,13 +73,15 @@
     background: #ffffff;
     border-radius: 8px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 4px;
     font-size: 12px;
     color: #555;
   }
 
-  /* RIGHT SIDE: TWO INDEPENDENT SCROLLABLE ROWS */
+  /* Right Side: Two Independent Scrollable Rows */
   .right-rows {
     flex: 1;
     min-width: 0;
@@ -88,14 +90,12 @@
     gap: 12px;
     height: 440px;
   }
-
   .row-wrapper {
     position: relative;
     display: flex;
     align-items: center;
     width: 100%;
   }
-
   .row-scroll {
     display: flex;
     gap: 12px;
@@ -105,7 +105,7 @@
   }
   .row-scroll::-webkit-scrollbar { display: none; }
 
-  /* UPPER ROW CARDS (288px tall) */
+  /* Upper Row Cards */
   .upper-card {
     width: 225px;
     min-width: 225px;
@@ -117,10 +117,18 @@
     justify-content: space-between;
     flex-shrink: 0;
   }
-  .upper-card h2 { font-size: 20px; line-height: 1.15; font-weight: 700; margin-bottom: 4px; }
+  .upper-card h2 { font-size: 19px; line-height: 1.15; font-weight: 700; margin-bottom: 4px; }
   .upper-card p { font-size: 12px; font-weight: 500; }
 
   .card-green { background: #00734b; color: #ffffff; }
+  .card-darkgreen { background: #004b2d; color: #ffffff; }
+  .card-emerald { background: #008253; color: #ffffff; }
+  .card-pink { background: #e598a3; color: #ffffff; }
+  .card-dark { background: #141414; color: #ffffff; }
+  .card-hotpink { background: #e61c7a; color: #ffffff; }
+  .card-beige { background: #d6c5b3; color: #ffffff; }
+  .card-crimson { background: #800018; color: #ffffff; }
+
   .green-grid-4 {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -128,12 +136,6 @@
     flex: 1;
     margin-top: 8px;
   }
-
-  .card-pink { background: #e598a3; color: #ffffff; }
-  .card-dark { background: #141414; color: #ffffff; }
-  .card-hotpink { background: #e61c7a; color: #ffffff; }
-  .card-beige { background: #d6c5b3; color: #ffffff; }
-
   .art-box {
     flex: 1;
     margin-top: 10px;
@@ -144,8 +146,13 @@
     justify-content: center;
     font-size: 12px;
   }
+  .terms-note {
+    font-size: 9px;
+    opacity: 0.85;
+    margin-top: 6px;
+  }
 
-  /* LOWER ROW CARDS (140px tall) */
+  /* Lower Row Cards */
   .lower-card {
     width: 140px;
     min-width: 140px;
@@ -175,18 +182,8 @@
     font-size: 11px;
     color: #444;
   }
-  .deal-badge {
-    align-self: flex-start;
-    background: #cc0c39;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 5px;
-    border-radius: 3px;
-    margin-top: 4px;
-  }
 
-  /* EXACT RECTANGULAR SCROLL ARROWS */
+  /* Rectangular Scroll Arrows */
   .amz-arrow {
     position: absolute;
     top: 50%;
@@ -206,9 +203,120 @@
     justify-content: center;
   }
   .amz-arrow:hover { background: #f7fafa; }
-  .amz-arrow:focus { outline: 2px solid #007185; }
   .arrow-left { left: 4px; }
   .arrow-right { right: 4px; }
+
+  /* LOWER GRID SECTIONS */
+  .section-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f1111;
+    margin-bottom: -6px;
+  }
+
+  .three-col-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .three-col-grid { grid-template-columns: 1fr; }
+  }
+
+  .grid-card {
+    background: #ffffff;
+    border: 1px solid #e3e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .grid-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .grid-card-head h2 {
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #0f1111;
+  }
+  .grid-card-head span {
+    font-size: 18px;
+    color: #565959;
+    line-height: 1;
+  }
+
+  .quad-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .quad-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .quad-img {
+    aspect-ratio: 1 / 1;
+    background: #f7f8f8;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .quad-img-purple {
+    background: #9d4edd;
+    color: #fff;
+  }
+
+  /* Deal Badges & Labels */
+  .deal-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .deal-badge {
+    background: #cc0c39;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .deal-label {
+    color: #cc0c39;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  /* Product Title & Price Styling */
+  .prod-name {
+    font-size: 12px;
+    color: #0f1111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+  .prod-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f1111;
+  }
+  .prod-price sup {
+    font-size: 10px;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body>
@@ -219,8 +327,8 @@
   </header>
 
   <main>
+    <!-- HERO SECTION -->
     <section class="hero-layout">
-
       <!-- Pinned Left Card -->
       <a href="#" class="card-left-big">
         <h1>Most loved picks for you</h1>
@@ -235,8 +343,7 @@
 
       <!-- Right Scrollable Rows -->
       <div class="right-rows">
-
-        <!-- Upper Row -->
+        <!-- Upper Row (All Cards from Screenshots) -->
         <div class="row-wrapper">
           <button class="amz-arrow arrow-left" id="upLeft" aria-label="Scroll left">&lsaquo;</button>
           <div class="row-scroll" id="upRow">
@@ -275,6 +382,57 @@
               <h2>Bestseller in books</h2>
               <div class="art-box">Books</div>
             </a>
+
+            <!-- Newly Added Cards from Your 3 Screenshots -->
+            <a href="#" class="upper-card card-emerald">
+              <h2>Shop Christmas advent picks</h2>
+              <div class="art-box">Advent</div>
+            </a>
+
+            <a href="#" class="upper-card card-darkgreen">
+              <div>
+                <h2>Holiday gifts made easy</h2>
+                <p>Echo, Fire TV, and more</p>
+              </div>
+              <div class="green-grid-4">
+                <div class="white-sq">Echo</div>
+                <div class="white-sq">Fire TV</div>
+                <div class="white-sq">Ring</div>
+                <div class="white-sq">Kindle</div>
+              </div>
+            </a>
+
+            <a href="#" class="upper-card card-emerald">
+              <div>
+                <h2>Deals on Everyday Essentials</h2>
+                <p>Stock up now</p>
+              </div>
+              <div class="art-box">Essentials</div>
+            </a>
+
+            <a href="#" class="upper-card card-green">
+              <h2>Host Christmas gatherings</h2>
+              <div class="art-box">Hosting</div>
+            </a>
+
+            <a href="#" class="upper-card card-crimson">
+              <div>
+                <h2>Shop exclusive grocery brands</h2>
+                <p>Bag Harry Ramsden's &amp; more</p>
+              </div>
+              <div class="art-box">Grocery</div>
+              <span class="terms-note">Terms and conditions apply</span>
+            </a>
+
+            <a href="#" class="upper-card card-crimson">
+              <h2>Shop deals ending soon</h2>
+              <div class="green-grid-4">
+                <div class="white-sq"><span>Deal 1</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">36% off</span></div>
+                <div class="white-sq"><span>Deal 2</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">20% off</span></div>
+                <div class="white-sq"><span>Deal 3</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
+                <div class="white-sq"><span>Deal 4</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
+              </div>
+            </a>
           </div>
           <button class="amz-arrow arrow-right" id="upRight" aria-label="Scroll right">&rsaquo;</button>
         </div>
@@ -296,7 +454,7 @@
             <a href="#" class="lower-card mini-white">
               <h3>Deal for you</h3>
               <div class="mini-img" style="background: #f7f8f8;">Item</div>
-              <span class="deal-badge">15% off</span>
+              <span class="deal-badge" style="margin-top: 4px; align-self: flex-start;">15% off</span>
             </a>
 
             <a href="#" class="lower-card mini-orange">
@@ -316,7 +474,160 @@
           </div>
           <button class="amz-arrow arrow-right" id="lowRight" aria-label="Scroll right">&rsaquo;</button>
         </div>
+      </div>
+    </section>
 
+    <!-- RECOMMENDED DEALS FOR YOU -->
+    <h2 class="section-heading">Recommended deals for you</h2>
+
+    <section class="three-col-grid">
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h2>Deals for you</h2>
+          <span>&rsaquo;</span>
+        </div>
+        <div class="quad-grid">
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 1</div>
+            <div class="deal-meta"><span class="deal-badge">16% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 2</div>
+            <div class="deal-meta"><span class="deal-badge">26% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 3</div>
+            <div class="deal-meta"><span class="deal-badge">27% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 4</div>
+            <div class="deal-meta"><span class="deal-badge">52% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h2>4 stars and above</h2>
+          <span>&rsaquo;</span>
+        </div>
+        <div class="quad-grid">
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 1</div>
+            <div class="deal-meta"><span class="deal-badge">31% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 2</div>
+            <div class="deal-meta"><span class="deal-badge">32% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 3</div>
+            <div class="deal-meta"><span class="deal-badge">59% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 4</div>
+            <div class="deal-meta"><span class="deal-badge">30% off</span><span class="deal-label">Deal selling fast</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h2>Based on your shopping</h2>
+          <span>&rsaquo;</span>
+        </div>
+        <div class="quad-grid">
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 1</div>
+            <div class="deal-meta"><span class="deal-badge">41% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 2</div>
+            <div class="deal-meta"><span class="deal-badge">41% off</span><span class="deal-label">Limited time deal</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 3</div>
+            <div class="deal-meta"><span class="deal-badge">63% off</span><span class="deal-label">Deal selling fast</span></div>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 4</div>
+            <div class="deal-meta"><span class="deal-badge">35% off</span><span class="deal-label">Deal selling fast</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM 3-COLUMN ROW -->
+    <section class="three-col-grid">
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h2>Thousands of items £20 or way less</h2>
+          <span>&rsaquo;</span>
+        </div>
+        <div class="quad-grid">
+          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 1</div></a>
+          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 2</div></a>
+          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 3</div></a>
+          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 4</div></a>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h2>Your Premium Wishlist</h2>
+          <span>&rsaquo;</span>
+        </div>
+        <div class="quad-grid">
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 1</div>
+            <p class="prod-name">Jimmy Choo Fla...</p>
+            <p class="prod-price"><sup>£</sup>23<sup>96</sup></p>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 2</div>
+            <p class="prod-name">Apple AirPods P...</p>
+            <p class="prod-price"><sup>£</sup>189<sup>00</sup></p>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 3</div>
+            <p class="prod-name">JOOP! Homme...</p>
+            <p class="prod-price"><sup>£</sup>20<sup>00</sup></p>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 4</div>
+            <p class="prod-name">CALVIN KLEIN E...</p>
+            <p class="prod-price"><sup>£</sup>35<sup>20</sup></p>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h2>Premium Bestsellers under £100</h2>
+          <span>&rsaquo;</span>
+        </div>
+        <div class="quad-grid">
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 1</div>
+            <p class="prod-name">CALVIN KLEIN C...</p>
+            <p class="prod-price"><sup>£</sup>22<sup>40</sup></p>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 2</div>
+            <p class="prod-name">The Legend of Z...</p>
+            <p class="prod-price"><sup>£</sup>54<sup>99</sup></p>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 3</div>
+            <p class="prod-name">Bestseller Item 3...</p>
+            <p class="prod-price"><sup>£</sup>18<sup>50</sup></p>
+          </a>
+          <a href="#" class="quad-item">
+            <div class="quad-img">Item 4</div>
+            <p class="prod-name">Bestseller Item 4...</p>
+            <p class="prod-price"><sup>£</sup>29<sup>99</sup></p>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -329,20 +640,4 @@
 
       function update() {
         const maxScroll = row.scrollWidth - row.clientWidth;
-        leftBtn.style.display = row.scrollLeft > 5 ? 'flex' : 'none';
-        rightBtn.style.display = row.scrollLeft < maxScroll - 5 ? 'flex' : 'none';
-      }
-
-      leftBtn.addEventListener('click', () => row.scrollBy({ left: -step, behavior: 'smooth' }));
-      rightBtn.addEventListener('click', () => row.scrollBy({ left: step, behavior: 'smooth' }));
-      row.addEventListener('scroll', update);
-      window.addEventListener('resize', update);
-      update();
-    }
-
-    setupRow('upRow', 'upLeft', 'upRight', 237);
-    setupRow('lowRow', 'lowLeft', 'lowRight', 152);
-  </script>
-
-</body>
-</html>
+        leftBtn.style.display = row.sc
