@@ -62,7 +62,7 @@
   /* Main Container */
   main { max-width: 1100px; margin: 0 auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 24px; }
 
-  /* Hero Banner with Built-In Neon TV Mascot */
+  /* Hero Banner with Your Uploaded Image */
   .hero {
     background: linear-gradient(135deg, #2b0b5e 0%, #5c0a6e 100%);
     border: 4px solid #ff2a85;
@@ -109,13 +109,22 @@
     font-size: 16px;
   }
 
-  /* Mascot Box */
+  /* Mascot Image Frame */
   .mascot-box {
-    width: 170px;
-    height: 170px;
+    width: 180px;
+    height: 180px;
     margin: 0 auto;
-    filter: drop-shadow(0 0 14px #00f5d4);
+    border-radius: 18px;
+    border: 4px solid #00f5d4;
+    box-shadow: 5px 5px 0px #ccff00, 0 0 18px rgba(0, 245, 212, 0.5);
+    overflow: hidden;
     animation: float 3s ease-in-out infinite;
+  }
+  .mascot-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   @keyframes float {
     0%, 100% { transform: translateY(0px) rotate(-2deg); }
@@ -198,7 +207,7 @@
   </header>
 
   <main>
-    <!-- Hero with Built-In Neon Robot TV Mascot -->
+    <!-- Hero with Your Uploaded Image -->
     <section class="hero">
       <div class="hero-text">
         <span class="sticker-tag">100% ORIGINAL DROPS</span>
@@ -207,27 +216,9 @@
         <a href="#shop" class="cta-btn">EXPLORE DROPS &rarr;</a>
       </div>
 
-      <!-- Custom Built-In SVG Mascot (Zero Copyright Issues) -->
+      <!-- Your Uploaded Image -->
       <div class="mascot-box">
-        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://w3.org">
-          <!-- Antennas -->
-          <line x1="75" y1="45" x2="50" y2="15" stroke="#00f5d4" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="50" cy="15" r="7" fill="#ccff00"/>
-          <line x1="125" y1="45" x2="150" y2="15" stroke="#00f5d4" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="150" cy="15" r="7" fill="#ff2a85"/>
-          <!-- TV Head -->
-          <rect x="30" y="45" width="140" height="110" rx="22" fill="#2b0b5e" stroke="#00f5d4" stroke-width="6"/>
-          <!-- Screen -->
-          <rect x="44" y="58" width="112" height="84" rx="14" fill="#ff2a85"/>
-          <!-- Happy Anime Eyes (> <) -->
-          <polyline points="62,82 82,94 62,106" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="138,82 118,94 138,106" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Zigzag Grin -->
-          <polyline points="82,120 91,113 100,121 109,113 118,120" fill="none" stroke="#ccff00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Floating Music Notes -->
-          <text x="12" y="135" fill="#ccff00" font-size="24" font-weight="bold">♪</text>
-          <text x="172" y="75" fill="#00f5d4" font-size="24" font-weight="bold">♫</text>
-        </svg>
+        <img src="Screenshot_20261214-093528.png" alt="Karay Mascot">
       </div>
     </section>
 
