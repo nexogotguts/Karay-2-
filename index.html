@@ -28,6 +28,20 @@
   /* Main Container */
   main { max-width: 1400px; margin: 0 auto; padding: 14px 14px 36px; display: flex; flex-direction: column; gap: 18px; }
 
+  /* OUTER HERO WRAPPER WITH HAIR OMBRÉ GRADIENT */
+  .hero-outer-box {
+    background: linear-gradient(
+      180deg,
+      #005f87 0%,
+      #0a24b5 22%,
+      #4a0e9e 50%,
+      #7c0a91 76%,
+      #b50b7e 100%
+    );
+    border-radius: 18px;
+    padding: 16px;
+  }
+
   /* HERO LAYOUT: Pinned Left Card + Scrollable Right Rows */
   .hero-layout {
     display: flex;
@@ -331,154 +345,156 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero-layout">
-      <!-- Pinned Left Card -->
-      <a href="#" class="card-left-big">
-        <h1>Most loved picks for you</h1>
-        <div class="left-top-banner">Featured Picks</div>
-        <div class="left-grid-4">
-          <div class="white-sq">Item 1</div>
-          <div class="white-sq">Item 2</div>
-          <div class="white-sq">Item 3</div>
-          <div class="white-sq">Item 4</div>
-        </div>
-      </a>
-
-      <!-- Right Scrollable Rows -->
-      <div class="right-rows">
-        <!-- Upper Row -->
-        <div class="row-wrapper">
-          <button class="amz-arrow arrow-left" id="upLeft" aria-label="Scroll left">&lsaquo;</button>
-          <div class="row-scroll" id="upRow">
-            <a href="#" class="upper-card card-green">
-              <h2>Fine gifts for Christmas</h2>
-              <div class="green-grid-4">
-                <div class="white-sq">Gift 1</div>
-                <div class="white-sq">Gift 2</div>
-                <div class="white-sq">Gift 3</div>
-                <div class="white-sq">Gift 4</div>
-              </div>
-            </a>
-
-            <a href="#" class="upper-card card-pink">
-              <div>
-                <h2>Today's deals</h2>
-                <p>Don't miss out. Shop now.</p>
-              </div>
-              <div class="art-box">Deals</div>
-            </a>
-
-            <a href="#" class="upper-card card-dark">
-              <h2>Watch with a subscription</h2>
-              <div class="art-box">Media</div>
-            </a>
-
-            <a href="#" class="upper-card card-hotpink">
-              <div>
-                <h2>Christmas gifting, sorted early</h2>
-                <p>Shop now</p>
-              </div>
-              <div class="art-box">Gifts</div>
-            </a>
-
-            <a href="#" class="upper-card card-beige">
-              <h2>Bestseller in books</h2>
-              <div class="art-box">Books</div>
-            </a>
-
-            <a href="#" class="upper-card card-emerald">
-              <h2>Shop Christmas advent picks</h2>
-              <div class="art-box">Advent</div>
-            </a>
-
-            <a href="#" class="upper-card card-darkgreen">
-              <div>
-                <h2>Holiday gifts made easy</h2>
-                <p>Echo, Fire TV, and more</p>
-              </div>
-              <div class="green-grid-4">
-                <div class="white-sq">Echo</div>
-                <div class="white-sq">Fire TV</div>
-                <div class="white-sq">Ring</div>
-                <div class="white-sq">Kindle</div>
-              </div>
-            </a>
-
-            <a href="#" class="upper-card card-emerald">
-              <div>
-                <h2>Deals on Everyday Essentials</h2>
-                <p>Stock up now</p>
-              </div>
-              <div class="art-box">Essentials</div>
-            </a>
-
-            <a href="#" class="upper-card card-green">
-              <h2>Host Christmas gatherings</h2>
-              <div class="art-box">Hosting</div>
-            </a>
-
-            <a href="#" class="upper-card card-crimson">
-              <div>
-                <h2>Shop exclusive grocery brands</h2>
-                <p>Bag Harry Ramsden's &amp; more</p>
-              </div>
-              <div class="art-box">Grocery</div>
-              <span class="terms-note">Terms and conditions apply</span>
-            </a>
-
-            <a href="#" class="upper-card card-crimson">
-              <h2>Shop deals ending soon</h2>
-              <div class="green-grid-4">
-                <div class="white-sq"><span>Deal 1</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">36% off</span></div>
-                <div class="white-sq"><span>Deal 2</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">20% off</span></div>
-                <div class="white-sq"><span>Deal 3</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
-                <div class="white-sq"><span>Deal 4</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
-              </div>
-            </a>
+    <!-- OUTER OMBRÉ HERO CONTAINER -->
+    <div class="hero-outer-box">
+      <section class="hero-layout">
+        <!-- Pinned Left Card -->
+        <a href="#" class="card-left-big">
+          <h1>Most loved picks for you</h1>
+          <div class="left-top-banner">Featured Picks</div>
+          <div class="left-grid-4">
+            <div class="white-sq">Item 1</div>
+            <div class="white-sq">Item 2</div>
+            <div class="white-sq">Item 3</div>
+            <div class="white-sq">Item 4</div>
           </div>
-          <button class="amz-arrow arrow-right" id="upRight" aria-label="Scroll right">&rsaquo;</button>
-        </div>
+        </a>
 
-        <!-- Lower Row -->
-        <div class="row-wrapper">
-          <button class="amz-arrow arrow-left" id="lowLeft" aria-label="Scroll left">&lsaquo;</button>
-          <div class="row-scroll" id="lowRow">
-            <a href="#" class="lower-card mini-white">
-              <h3>Keep shopping for</h3>
-              <div class="mini-img" style="background: #f7f8f8;">Item</div>
-            </a>
+        <!-- Right Scrollable Rows -->
+        <div class="right-rows">
+          <!-- Upper Row -->
+          <div class="row-wrapper">
+            <button class="amz-arrow arrow-left" id="upLeft" aria-label="Scroll left">&lsaquo;</button>
+            <div class="row-scroll" id="upRow">
+              <a href="#" class="upper-card card-green">
+                <h2>Fine gifts for Christmas</h2>
+                <div class="green-grid-4">
+                  <div class="white-sq">Gift 1</div>
+                  <div class="white-sq">Gift 2</div>
+                  <div class="white-sq">Gift 3</div>
+                  <div class="white-sq">Gift 4</div>
+                </div>
+              </a>
 
-            <a href="#" class="lower-card mini-white">
-              <h3>Keep shopping for</h3>
-              <div class="mini-img" style="background: #f7f8f8;">Item</div>
-            </a>
+              <a href="#" class="upper-card card-pink">
+                <div>
+                  <h2>Today's deals</h2>
+                  <p>Don't miss out. Shop now.</p>
+                </div>
+                <div class="art-box">Deals</div>
+              </a>
 
-            <a href="#" class="lower-card mini-white">
-              <h3>Deal for you</h3>
-              <div class="mini-img" style="background: #f7f8f8;">Item</div>
-              <span class="deal-badge" style="margin-top: 4px; align-self: flex-start;">15% off</span>
-            </a>
+              <a href="#" class="upper-card card-dark">
+                <h2>Watch with a subscription</h2>
+                <div class="art-box">Media</div>
+              </a>
 
-            <a href="#" class="lower-card mini-orange">
-              <h3>Deals under £15</h3>
-              <div class="mini-img">Item</div>
-            </a>
+              <a href="#" class="upper-card card-hotpink">
+                <div>
+                  <h2>Christmas gifting, sorted early</h2>
+                  <p>Shop now</p>
+                </div>
+                <div class="art-box">Gifts</div>
+              </a>
 
-            <a href="#" class="lower-card mini-cream">
-              <h3>Discover our best sellers</h3>
-              <div class="mini-img">Item</div>
-            </a>
+              <a href="#" class="upper-card card-beige">
+                <h2>Bestseller in books</h2>
+                <div class="art-box">Books</div>
+              </a>
 
-            <a href="#" class="lower-card mini-yellow">
-              <h3>Hot new releases</h3>
-              <div class="mini-img">Item</div>
-            </a>
+              <a href="#" class="upper-card card-emerald">
+                <h2>Shop Christmas advent picks</h2>
+                <div class="art-box">Advent</div>
+              </a>
+
+              <a href="#" class="upper-card card-darkgreen">
+                <div>
+                  <h2>Holiday gifts made easy</h2>
+                  <p>Echo, Fire TV, and more</p>
+                </div>
+                <div class="green-grid-4">
+                  <div class="white-sq">Echo</div>
+                  <div class="white-sq">Fire TV</div>
+                  <div class="white-sq">Ring</div>
+                  <div class="white-sq">Kindle</div>
+                </div>
+              </a>
+
+              <a href="#" class="upper-card card-emerald">
+                <div>
+                  <h2>Deals on Everyday Essentials</h2>
+                  <p>Stock up now</p>
+                </div>
+                <div class="art-box">Essentials</div>
+              </a>
+
+              <a href="#" class="upper-card card-green">
+                <h2>Host Christmas gatherings</h2>
+                <div class="art-box">Hosting</div>
+              </a>
+
+              <a href="#" class="upper-card card-crimson">
+                <div>
+                  <h2>Shop exclusive grocery brands</h2>
+                  <p>Bag Harry Ramsden's &amp; more</p>
+                </div>
+                <div class="art-box">Grocery</div>
+                <span class="terms-note">Terms and conditions apply</span>
+              </a>
+
+              <a href="#" class="upper-card card-crimson">
+                <h2>Shop deals ending soon</h2>
+                <div class="green-grid-4">
+                  <div class="white-sq"><span>Deal 1</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">36% off</span></div>
+                  <div class="white-sq"><span>Deal 2</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">20% off</span></div>
+                  <div class="white-sq"><span>Deal 3</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
+                  <div class="white-sq"><span>Deal 4</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
+                </div>
+              </a>
+            </div>
+            <button class="amz-arrow arrow-right" id="upRight" aria-label="Scroll right">&rsaquo;</button>
           </div>
-          <button class="amz-arrow arrow-right" id="lowRight" aria-label="Scroll right">&rsaquo;</button>
+
+          <!-- Lower Row -->
+          <div class="row-wrapper">
+            <button class="amz-arrow arrow-left" id="lowLeft" aria-label="Scroll left">&lsaquo;</button>
+            <div class="row-scroll" id="lowRow">
+              <a href="#" class="lower-card mini-white">
+                <h3>Keep shopping for</h3>
+                <div class="mini-img" style="background: #f7f8f8;">Item</div>
+              </a>
+
+              <a href="#" class="lower-card mini-white">
+                <h3>Keep shopping for</h3>
+                <div class="mini-img" style="background: #f7f8f8;">Item</div>
+              </a>
+
+              <a href="#" class="lower-card mini-white">
+                <h3>Deal for you</h3>
+                <div class="mini-img" style="background: #f7f8f8;">Item</div>
+                <span class="deal-badge" style="margin-top: 4px; align-self: flex-start;">15% off</span>
+              </a>
+
+              <a href="#" class="lower-card mini-orange">
+                <h3>Deals under £15</h3>
+                <div class="mini-img">Item</div>
+              </a>
+
+              <a href="#" class="lower-card mini-cream">
+                <h3>Discover our best sellers</h3>
+                <div class="mini-img">Item</div>
+              </a>
+
+              <a href="#" class="lower-card mini-yellow">
+                <h3>Hot new releases</h3>
+                <div class="mini-img">Item</div>
+              </a>
+            </div>
+            <button class="amz-arrow arrow-right" id="lowRight" aria-label="Scroll right">&rsaquo;</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- RECOMMENDED DEALS FOR YOU -->
     <h2 class="section-heading">Recommended deals for you</h2>
@@ -625,22 +641,4 @@
             <p class="prod-name">Bestseller Item 3...</p>
             <p class="prod-price"><sup>£</sup>18<sup>50</sup></p>
           </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 4</div>
-            <p class="prod-name">Bestseller Item 4...</p>
-            <p class="prod-price"><sup>£</sup>29<sup>99</sup></p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    function setupRow(rowId, leftId, rightId, step) {
-      const row = document.getElementById(rowId);
-      const leftBtn = document.getElementById(leftId);
-      const rightBtn = document.getElementById(rightId);
-
-      function update() {
-        const maxScroll = row.scrollWidth - row.clientWidth;
-        leftBtn.style.dis
+          <a href="#" class="quad-
