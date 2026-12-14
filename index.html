@@ -3,171 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Storefront</title>
+<title>KARAY // NEON STORE</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #e3e6e6; color: #0f1111; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Trebuchet MS', 'Arial Black', sans-serif; }
+  body {
+    background-color: #120624;
+    background-image: radial-gradient(#3b1275 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: #fff;
+    overflow-x: hidden;
+  }
   a { text-decoration: none; color: inherit; }
 
+  /* Loud Top Marquee */
+  .ticker {
+    background: #ccff00;
+    color: #120624;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 0;
+    text-align: center;
+    letter-spacing: 1px;
+    border-bottom: 3px solid #000;
+    text-transform: uppercase;
+  }
+
   /* Header */
-  header { background: #131921; color: #fff; padding: 10px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
-  .logo { font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
-  .search { flex: 1; padding: 8px 12px; border-radius: 6px; border: none; font-size: 14px; }
-  .cart { font-size: 14px; font-weight: 700; }
+  header {
+    background: #1f0940;
+    border-bottom: 4px solid #00f5d4;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 20px rgba(0, 245, 212, 0.25);
+  }
+  .brand {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ff2a85;
+    text-shadow: 2px 2px 0px #00f5d4;
+    letter-spacing: 1px;
+  }
+  .cart-btn {
+    background: #00f5d4;
+    color: #120624;
+    font-weight: 900;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0px #ff2a85;
+    font-size: 14px;
+  }
 
   /* Main Container */
-  main { max-width: 1200px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 24px; }
 
-  /* 3-Column Card Row */
-  .row-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 768px) { .row-grid { grid-template-columns: 1fr; } }
+  /* Hero Banner with Built-In Neon TV Mascot */
+  .hero {
+    background: linear-gradient(135deg, #2b0b5e 0%, #5c0a6e 100%);
+    border: 4px solid #ff2a85;
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 0 25px rgba(255, 42, 133, 0.4);
+    position: relative;
+  }
+  .hero-text { flex: 1; min-width: 240px; }
+  .sticker-tag {
+    display: inline-block;
+    background: #ccff00;
+    color: #000;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 2px solid #000;
+    transform: rotate(-3deg);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 900;
+    text-shadow: 3px 3px 0px #000;
+    margin-bottom: 10px;
+  }
+  .hero p { font-size: 14px; color: #e0c3fc; margin-bottom: 18px; }
+  .cta-btn {
+    display: inline-block;
+    background: #ff2a85;
+    color: #fff;
+    font-weight: 900;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px #00f5d4;
+    font-size: 16px;
+  }
 
-  /* White Cards */
-  .card { background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
-  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .card-head h2 { font-size: 17px; font-weight: 700; }
-  .card-head span { color: #565959; font-size: 18px; }
+  /* Mascot Box */
+  .mascot-box {
+    width: 170px;
+    height: 170px;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 14px #00f5d4);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
 
-  /* 2x2 Inner Grid */
-  .inner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tile-img { aspect-ratio: 1 / 1; background: #f3f3f3; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #666; margin-bottom: 6px; }
-  .tile-mint { background: #a8e6cf; color: #1b4332; }
-  .tile-blue { background: #90e0ef; color: #03045e; }
-  .tile-label { font-size: 12px; font-weight: 500; }
+  /* Section Title */
+  .sec-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ccff00;
+    text-shadow: 2px 2px 0px #ff2a85;
+    letter-spacing: 0.5px;
+  }
 
-  /* Discount Badges */
-  .deal-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-  .badge { background: #cc0c39; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 5px; border-radius: 3px; }
-  .deal-text { color: #cc0c39; font-size: 11px; font-weight: 700; }
-
-  /* Orange Deal Strip */
-  .orange-strip { background: #f25c05; border-radius: 12px; padding: 14px; }
-  .orange-strip h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 12px; }
-  .scroll-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
-  .scroll-row::-webkit-scrollbar { display: none; }
-  .strip-card { background: #fff; border-radius: 8px; padding: 10px; min-width: 155px; flex-shrink: 0; }
-  .strip-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
-  .price-row { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; }
-  .price { font-size: 15px; font-weight: 700; }
-  .old-price { font-size: 11px; color: #565959; text-decoration: line-through; }
-
-  /* Promo Banner Card */
-  .promo-card { background: linear-gradient(160deg, #1b263b 0%, #780000 100%); color: #fff; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; }
-  .promo-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-  .promo-card p { font-size: 13px; opacity: 0.85; }
-  .promo-footer { text-align: center; font-size: 12px; font-weight: 700; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); }
+  /* Product Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .item-card {
+    background: #1f0940;
+    border: 3px solid #00f5d4;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 5px 5px 0px #ff2a85;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .item-art {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #3a0ca3, #f72585);
+    border-radius: 12px;
+    border: 2px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ccff00;
+    color: #000;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 2px solid #000;
+    transform: rotate(4deg);
+  }
+  .item-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+  .item-desc { font-size: 12px; color: #cbb2fe; margin-bottom: 12px; }
+  .item-foot { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-size: 20px; font-weight: 900; color: #ccff00; }
+  .buy-btn {
+    background: #00f5d4;
+    color: #000;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 2px solid #000;
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">BRAND</div>
-  <input class="search" type="text" placeholder="Search products...">
-  <div class="cart">Cart (0)</div>
-</header>
+  <div class="ticker">★ WELCOME TO THE STORE ★ NEW DROPS LIVE NOW ★ FREE STICKERS WITH EVERY ORDER ★</div>
 
-<main>
-  <!-- ROW 1 -->
-  <section class="row-grid">
-    <div class="card">
-      <div class="card-head"><h2>Deals you might like</h2><span>&rsaquo;</span></div>
-      <div class="inner-grid">
-        <a href="#"><div class="tile-img">Item 1</div><div class="deal-row"><span class="badge">39% off</span><span class="deal-text">Limited Deal</span></div></a>
-        <a href="#"><div class="tile-img">Item 2</div><div class="deal-row"><span class="badge">15% off</span><span class="deal-text">Limited Deal</span></div></a>
-        <a href="#"><div class="tile-img">Item 3</div><div class="deal-row"><span class="badge">35% off</span><span class="deal-text">Limited Deal</span></div></a>
-        <a href="#"><div class="tile-img">Item 4</div><div class="deal-row"><span class="badge">30% off</span><span class="deal-text">Limited Deal</span></div></a>
+  <header>
+    <div class="brand">YOUR BRAND</div>
+    <a href="#" class="cart-btn">CART [0]</a>
+  </header>
+
+  <main>
+    <!-- Hero with Built-In Neon Robot TV Mascot -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="sticker-tag">100% ORIGINAL DROPS</span>
+        <h1>LOUD GEAR FOR WILD MINDS.</h1>
+        <p>Edit this headline to match your exact vibe. No boring corporate boxes—just pure color and energy.</p>
+        <a href="#shop" class="cta-btn">EXPLORE DROPS &rarr;</a>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-head"><h2>Video games &amp; accessories</h2><span>&rsaquo;</span></div>
-      <div class="inner-grid">
-        <a href="#"><div class="tile-img">Controllers</div><p class="tile-label">Controllers</p></a>
-        <a href="#"><div class="tile-img">PC</div><p class="tile-label">PC</p></a>
-        <a href="#"><div class="tile-img">VR</div><p class="tile-label">VR headsets</p></a>
-        <a href="#"><div class="tile-img">Console</div><p class="tile-label">Accessories</p></a>
+      <!-- Custom Built-In SVG Mascot (Zero Copyright Issues) -->
+      <div class="mascot-box">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://w3.org">
+          <!-- Antennas -->
+          <line x1="75" y1="45" x2="50" y2="15" stroke="#00f5d4" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="50" cy="15" r="7" fill="#ccff00"/>
+          <line x1="125" y1="45" x2="150" y2="15" stroke="#00f5d4" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="150" cy="15" r="7" fill="#ff2a85"/>
+          <!-- TV Head -->
+          <rect x="30" y="45" width="140" height="110" rx="22" fill="#2b0b5e" stroke="#00f5d4" stroke-width="6"/>
+          <!-- Screen -->
+          <rect x="44" y="58" width="112" height="84" rx="14" fill="#ff2a85"/>
+          <!-- Happy Anime Eyes (> <) -->
+          <polyline points="62,82 82,94 62,106" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="138,82 118,94 138,106" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Zigzag Grin -->
+          <polyline points="82,120 91,113 100,121 109,113 118,120" fill="none" stroke="#ccff00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Floating Music Notes -->
+          <text x="12" y="135" fill="#ccff00" font-size="24" font-weight="bold">♪</text>
+          <text x="172" y="75" fill="#00f5d4" font-size="24" font-weight="bold">♫</text>
+        </svg>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="card-head"><h2>Most-loved finds</h2><span>&rsaquo;</span></div>
-      <div class="inner-grid">
-        <a href="#"><div class="tile-img tile-mint">Fashion</div><p class="tile-label">Fashion</p></a>
-        <a href="#"><div class="tile-img tile-mint">Tech</div><p class="tile-label">Tech</p></a>
-        <a href="#"><div class="tile-img tile-mint">Kitchen</div><p class="tile-label">Kitchen</p></a>
-        <a href="#"><div class="tile-img tile-mint">Home</div><p class="tile-label">Home</p></a>
+    <h2 id="shop" class="sec-title">FEATURED STUFF //</h2>
+
+    <section class="grid">
+      <div class="item-card">
+        <div class="item-art">
+          <span class="badge">HOT!</span>
+          PRODUCT 1
+        </div>
+        <div>
+          <h3 class="item-title">Neon Item One</h3>
+          <p class="item-desc">Short catchy description goes right here.</p>
+          <div class="item-foot">
+            <span class="price">£19.99</span>
+            <a href="#" class="buy-btn">+ GRAB</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ROW 2: ORANGE DEAL STRIP -->
-  <section class="orange-strip">
-    <h2>Deals from Your Brand</h2>
-    <div class="scroll-row">
-      <a href="#" class="strip-card">
-        <div class="tile-img">Product 1</div>
-        <p class="strip-title">Product Title One...</p>
-        <div class="deal-row"><span class="badge">26% off</span><span class="deal-text">Flash Deal</span></div>
-        <div class="price-row"><span class="price">£5.35</span><span class="old-price">£7.27</span></div>
-      </a>
-      <a href="#" class="strip-card">
-        <div class="tile-img">Product 2</div>
-        <p class="strip-title">Product Title Two...</p>
-        <div class="deal-row"><span class="badge">15% off</span><span class="deal-text">Flash Deal</span></div>
-        <div class="price-row"><span class="price">£5.42</span><span class="old-price">£6.38</span></div>
-      </a>
-      <a href="#" class="strip-card">
-        <div class="tile-img">Product 3</div>
-        <p class="strip-title">Product Title Three...</p>
-        <div class="deal-row"><span class="badge">25% off</span><span class="deal-text">Flash Deal</span></div>
-        <div class="price-row"><span class="price">£7.45</span><span class="old-price">£9.90</span></div>
-      </a>
-      <a href="#" class="strip-card">
-        <div class="tile-img">Product 4</div>
-        <p class="strip-title">Product Title Four...</p>
-        <div class="deal-row"><span class="badge">26% off</span><span class="deal-text">Flash Deal</span></div>
-        <div class="price-row"><span class="price">£9.48</span><span class="old-price">£12.79</span></div>
-      </a>
-      <a href="#" class="strip-card">
-        <div class="tile-img">Product 5</div>
-        <p class="strip-title">Product Title Five...</p>
-        <div class="deal-row"><span class="badge">29% off</span><span class="deal-text">Flash Deal</span></div>
-        <div class="price-row"><span class="price">£7.19</span><span class="old-price">£10.16</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ROW 3 -->
-  <section class="row-grid">
-    <div class="card">
-      <div class="card-head"><h2>Phones &amp; accessories</h2><span>&rsaquo;</span></div>
-      <div class="inner-grid">
-        <a href="#"><div class="tile-img">Mobiles</div><p class="tile-label">Mobiles</p></a>
-        <a href="#"><div class="tile-img">Finders</div><p class="tile-label">Item Finders</p></a>
-        <a href="#"><div class="tile-img">GPS</div><p class="tile-label">Car GPS</p></a>
-        <a href="#"><div class="tile-img">Audio</div><p class="tile-label">Headphones</p></a>
+      <div class="item-card">
+        <div class="item-art" style="background: linear-gradient(135deg, #00b4d8, #7209b7);">
+          <span class="badge">NEW</span>
+          PRODUCT 2
+        </div>
+        <div>
+          <h3 class="item-title">Cyber Item Two</h3>
+          <p class="item-desc">Short catchy description goes right here.</p>
+          <div class="item-foot">
+            <span class="price">£24.99</span>
+            <a href="#" class="buy-btn">+ GRAB</a>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <a href="#" class="promo-card">
-      <div>
-        <h2>Featured Campaign</h2>
-        <p>Your main promotional banner goes here</p>
+      <div class="item-card">
+        <div class="item-art" style="background: linear-gradient(135deg, #f72585, #ff9e00);">
+          <span class="badge">LIMITED</span>
+          PRODUCT 3
+        </div>
+        <div>
+          <h3 class="item-title">Hyper Item Three</h3>
+          <p class="item-desc">Short catchy description goes right here.</p>
+          <div class="item-foot">
+            <span class="price">£14.50</span>
+            <a href="#" class="buy-btn">+ GRAB</a>
+          </div>
+        </div>
       </div>
-      <div class="promo-footer">Shop Featured Collection</div>
-    </a>
-
-    <div class="card">
-      <div class="card-head"><h2>Gifts under £20</h2><span>&rsaquo;</span></div>
-      <div class="inner-grid">
-        <a href="#"><div class="tile-img tile-blue">Toys</div><p class="tile-label">Building Toys</p></a>
-        <a href="#"><div class="tile-img tile-blue">Plush</div><p class="tile-label">Stuffed Animals</p></a>
-        <a href="#"><div class="tile-img tile-blue">Figures</div><p class="tile-label">Action Figures</p></a>
-        <a href="#"><div class="tile-img tile-blue">Faves</div><p class="tile-label">Brand Faves</p></a>
-      </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
 </body>
 </html>
