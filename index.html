@@ -1367,3 +1367,50 @@
     }
   }
 </style>
+<style>
+  #karay-doodle-outline-wrap {
+    max-width: 1360px !important;
+    width: 100% !important;
+    padding: 0 1.5rem 2.5rem !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  #karay-doodle-box {
+    width: min(880px, 100%) !important;
+    height: 260px !important;
+    border-radius: 22px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Rotates the vertical artwork 90 degrees and stretches it to fill the wide elongated banner */
+  #karay-doodle-box img.karay-banner-art {
+    width: 260px !important;
+    height: 880px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: rotate(-90deg) scale(1.04) !important;
+    transition: transform 0.35s ease !important;
+    flex-shrink: 0 !important;
+  }
+
+  #karay-doodle-box:hover img.karay-banner-art {
+    transform: rotate(-90deg) scale(1.08) !important;
+  }
+
+  @media (max-width: 760px) {
+    #karay-doodle-box {
+      height: 190px !important;
+    }
+    #karay-doodle-box img.karay-banner-art {
+      width: 190px !important;
+      height: 640px !important;
+    }
+  }
+</style>
