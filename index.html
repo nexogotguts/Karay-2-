@@ -1334,3 +1334,36 @@
     }
   })();
 </script>
+<style>
+  #karay-doodle-outline-wrap {
+    max-width: 1360px !important;
+    width: 100% !important;
+    padding: 0 1.5rem 2.5rem !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  #karay-doodle-box {
+    width: min(640px, 100%) !important;
+    height: 480px !important;
+    border-radius: 22px !important;
+  }
+
+  #karay-doodle-box img.karay-banner-art {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: scale(1.02) !important;
+  }
+
+  #karay-doodle-box:hover img.karay-banner-art {
+    transform: scale(1.05) !important;
+  }
+
+  @media (max-width: 680px) {
+    #karay-doodle-box {
+      height: 380px !important;
+    }
+  }
+</style>
