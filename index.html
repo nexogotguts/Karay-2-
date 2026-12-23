@@ -1,644 +1,558 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karay</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-  body {
-    min-height: 100vh;
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 28%, #808080 62%, #000000 100%);
-    color: #0f1111;
-  }
-  a { text-decoration: none; color: inherit; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARAY — Built to Stop the Scroll</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #14141a;
+      --surface-2: #1c1c24;
+      --ink: #f7f6f2;
+      --muted: #b8b6c2;
+      --accent: #d9ff3d;      /* High-contrast electric lime */
+      --accent-ink: #0b0b0e;  /* >15:1 contrast on accent */
+      --coral: #ff5b36;
+      --border: rgba(247, 246, 242, 0.14);
+    }
 
-  /* Basic Header */
-  header {
-    background: #131921;
-    color: #ffffff;
-    padding: 12px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .brand { font-size: 22px; font-weight: 700; }
-  .cart { font-size: 14px; font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Main Container */
-  main { max-width: 1400px; margin: 0 auto; padding: 14px 14px 36px; display: flex; flex-direction: column; gap: 18px; }
+    html { scroll-behavior: smooth; }
 
-  /* OUTER HERO WRAPPER WITH HAIR OMBRÉ GRADIENT */
-  .hero-outer-box {
-    background: linear-gradient(
-      180deg,
-      #005f87 0%,
-      #0a24b5 22%,
-      #4a0e9e 50%,
-      #7c0a91 76%,
-      #b50b7e 100%
-    );
-    border-radius: 18px;
-    padding: 16px;
-  }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
 
-  /* HERO LAYOUT: Pinned Left Card + Scrollable Right Rows */
-  .hero-layout {
-    display: flex;
-    gap: 12px;
-    height: 440px;
-    overflow: hidden;
-  }
+    a { color: inherit; text-decoration: none; }
 
-  /* Pinned Left Big Card */
-  .card-left-big {
-    width: 340px;
-    min-width: 340px;
-    height: 440px;
-    background: #c8f560;
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-shrink: 0;
-  }
-  .card-left-big h1 {
-    font-size: 28px;
-    line-height: 1.12;
-    font-weight: 800;
-    color: #0f1111;
-    margin-bottom: 10px;
-  }
-  .left-top-banner {
-    height: 105px;
-    background: rgba(255, 255, 255, 0.55);
-    border-radius: 8px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    color: #333;
-  }
-  .left-grid-4 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    flex: 1;
-  }
-  .white-sq {
-    background: #ffffff;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    font-size: 12px;
-    color: #555;
-  }
+    /* Top bar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 11, 14, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
 
-  /* Right Side: Two Independent Scrollable Rows */
-  .right-rows {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    height: 440px;
-  }
-  .row-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-  }
-  .row-scroll {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    width: 100%;
-  }
-  .row-scroll::-webkit-scrollbar { display: none; }
+    .nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-  /* Upper Row Cards */
-  .upper-card {
-    width: 225px;
-    min-width: 225px;
-    height: 288px;
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-shrink: 0;
-  }
-  .upper-card h2 { font-size: 19px; line-height: 1.15; font-weight: 700; margin-bottom: 4px; }
-  .upper-card p { font-size: 12px; font-weight: 500; }
+    .brand {
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-  .card-green { background: #00734b; color: #ffffff; }
-  .card-darkgreen { background: #004b2d; color: #ffffff; }
-  .card-emerald { background: #008253; color: #ffffff; }
-  .card-pink { background: #e598a3; color: #ffffff; }
-  .card-dark { background: #141414; color: #ffffff; }
-  .card-hotpink { background: #e61c7a; color: #ffffff; }
-  .card-beige { background: #d6c5b3; color: #ffffff; }
-  .card-crimson { background: #800018; color: #ffffff; }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
 
-  .green-grid-4 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    flex: 1;
-    margin-top: 8px;
-  }
-  .art-box {
-    flex: 1;
-    margin-top: 10px;
-    background: rgba(255, 255, 255, 0.22);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-  }
-  .terms-note {
-    font-size: 9px;
-    opacity: 0.85;
-    margin-top: 6px;
-  }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
-  /* Lower Row Cards */
-  .lower-card {
-    width: 140px;
-    min-width: 140px;
-    height: 140px;
-    border-radius: 10px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-shrink: 0;
-  }
-  .lower-card h3 { font-size: 13px; line-height: 1.2; font-weight: 700; color: #0f1111; }
+    .nav-links a:hover { color: var(--ink); }
 
-  .mini-white { background: #ffffff; border: 1px solid #e3e6e6; }
-  .mini-orange { background: #f06d1a; }
-  .mini-cream { background: #f3e9dc; }
-  .mini-yellow { background: #f7c911; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
 
-  .mini-img {
-    flex: 1;
-    margin-top: 6px;
-    background: rgba(255, 255, 255, 0.55);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: #444;
-  }
+    .btn:hover { transform: translateY(-2px); }
 
-  /* Rectangular Scroll Arrows */
-  .amz-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 54px;
-    background: #ffffff;
-    border: 1px solid #d5d9d9;
-    border-radius: 6px;
-    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.15);
-    color: #0f1111;
-    font-size: 24px;
-    cursor: pointer;
-    z-index: 15;
-    display: none;
-    align-items: center;
-    justify-content: center;
-  }
-  .amz-arrow:hover { background: #f7fafa; }
-  .arrow-left { left: 4px; }
-  .arrow-right { right: 4px; }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
 
-  /* LOWER GRID SECTIONS */
-  .section-heading {
-    font-size: 16px;
-    font-weight: 700;
-    color: #0f1111;
-    margin-bottom: -6px;
-  }
+    .btn-ghost {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+    }
 
-  .three-col-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-  @media (max-width: 900px) {
-    .three-col-grid { grid-template-columns: 1fr; }
-  }
+    /* Hero */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
 
-  .grid-card {
-    background: #ffffff;
-    border: 1px solid #e3e6e6;
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .grid-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .grid-card-head h2 {
-    font-size: 16px;
-    line-height: 1.25;
-    font-weight: 700;
-    color: #0f1111;
-  }
-  .grid-card-head span {
-    font-size: 18px;
-    color: #565959;
-    line-height: 1;
-  }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
 
-  .quad-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .quad-item {
-    display: flex;
-    flex-direction: column;
-  }
-  .quad-img {
-    aspect-ratio: 1 / 1;
-    background: #f7f8f8;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: #666;
-    margin-bottom: 6px;
-  }
-  .quad-img-purple {
-    background: #9d4edd;
-    color: #fff;
-  }
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(3.4rem, 7vw, 6.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
 
-  /* Deal Badges & Labels */
-  .deal-meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .deal-badge {
-    background: #cc0c39;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 3px;
-    display: inline-block;
-  }
-  .deal-label {
-    color: #cc0c39;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.15;
-  }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
 
-  /* Product Title & Price Styling */
-  .prod-name {
-    font-size: 12px;
-    color: #0f1111;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 2px;
-  }
-  .prod-price {
-    font-size: 15px;
-    font-weight: 700;
-    color: #0f1111;
-  }
-  .prod-price sup {
-    font-size: 10px;
-    font-weight: 700;
-  }
-</style>
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 46ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Hero showcase card */
+    .hero-visual {
+      position: relative;
+      border-radius: 28px;
+      padding: 2rem;
+      min-height: 460px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(217, 255, 61, 0.35), transparent 44%),
+        radial-gradient(circle at 18% 85%, rgba(255, 91, 54, 0.42), transparent 48%),
+        var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .badge-float {
+      align-self: flex-start;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-art {
+      margin: 2rem auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 38% 62% 55% 45% / 44% 38% 62% 56%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--coral) 100%);
+      box-shadow: 0 24px 80px rgba(217, 255, 61, 0.22);
+      animation: morph 8s ease-in-out infinite;
+    }
+
+    @keyframes morph {
+      0%, 100% { border-radius: 38% 62% 55% 45% / 44% 38% 62% 56%; transform: rotate(0deg); }
+      50% { border-radius: 60% 40% 38% 62% / 58% 60% 40% 42%; transform: rotate(8deg); }
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .hero-meta small { color: var(--muted); display: block; }
+    .hero-meta strong { font-size: 1.25rem; }
+
+    /* Marquee */
+    .marquee {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--accent);
+      color: var(--accent-ink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.8rem 0;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: scroll 22s linear infinite;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Section */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .thumb {
+      height: 250px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .t-1 { background: linear-gradient(145deg, #242433, #ff5b36); }
+    .t-2 { background: linear-gradient(145deg, #171922, #d9ff3d); }
+    .t-3 { background: linear-gradient(145deg, #2b1829, #f7f6f2); }
+
+    .tag {
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .card h3 { font-size: 1.12rem; font-weight: 700; }
+    .price { font-weight: 800; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Newsletter */
+    .cta-banner {
+      max-width: 1280px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .cta-box {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 28px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .cta-box h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .cta-box p { color: #36353d; max-width: 44ch; margin-top: 0.5rem; }
+
+    .cta-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .cta-form input {
+      padding: 0.9rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid #1e1d24;
+      background: #ffffff;
+      color: var(--bg);
+      min-width: 240px;
+      font-size: 0.95rem;
+    }
+
+    .cta-form button {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.2rem; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">Karay</div>
-    <div class="cart">Cart (0)</div>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#"><span class="brand-dot"></span>KARAY</a>
+      <div class="nav-links">
+        <a href="#drops">New Drops</a>
+        <a href="#objects">Objects</a>
+        <a href="#journal">Manifesto</a>
+      </div>
+      <a class="btn btn-accent" href="#drops">Shop Edit</a>
+    </nav>
   </header>
 
   <main>
-    <!-- OUTER OMBRÉ HERO CONTAINER -->
-    <div class="hero-outer-box">
-      <section class="hero-layout">
-        <!-- Pinned Left Card -->
-        <a href="#" class="card-left-big">
-          <h1>Most loved picks for you</h1>
-          <div class="left-top-banner">Featured Picks</div>
-          <div class="left-grid-4">
-            <div class="white-sq">Item 1</div>
-            <div class="white-sq">Item 2</div>
-            <div class="white-sq">Item 3</div>
-            <div class="white-sq">Item 4</div>
-          </div>
-        </a>
-
-        <!-- Right Scrollable Rows -->
-        <div class="right-rows">
-          <!-- Upper Row -->
-          <div class="row-wrapper">
-            <button class="amz-arrow arrow-left" id="upLeft" aria-label="Scroll left">&lsaquo;</button>
-            <div class="row-scroll" id="upRow">
-              <a href="#" class="upper-card card-green">
-                <h2>Fine gifts for Christmas</h2>
-                <div class="green-grid-4">
-                  <div class="white-sq">Gift 1</div>
-                  <div class="white-sq">Gift 2</div>
-                  <div class="white-sq">Gift 3</div>
-                  <div class="white-sq">Gift 4</div>
-                </div>
-              </a>
-
-              <a href="#" class="upper-card card-pink">
-                <div>
-                  <h2>Today's deals</h2>
-                  <p>Don't miss out. Shop now.</p>
-                </div>
-                <div class="art-box">Deals</div>
-              </a>
-
-              <a href="#" class="upper-card card-dark">
-                <h2>Watch with a subscription</h2>
-                <div class="art-box">Media</div>
-              </a>
-
-              <a href="#" class="upper-card card-hotpink">
-                <div>
-                  <h2>Christmas gifting, sorted early</h2>
-                  <p>Shop now</p>
-                </div>
-                <div class="art-box">Gifts</div>
-              </a>
-
-              <a href="#" class="upper-card card-beige">
-                <h2>Bestseller in books</h2>
-                <div class="art-box">Books</div>
-              </a>
-
-              <a href="#" class="upper-card card-emerald">
-                <h2>Shop Christmas advent picks</h2>
-                <div class="art-box">Advent</div>
-              </a>
-
-              <a href="#" class="upper-card card-darkgreen">
-                <div>
-                  <h2>Holiday gifts made easy</h2>
-                  <p>Echo, Fire TV, and more</p>
-                </div>
-                <div class="green-grid-4">
-                  <div class="white-sq">Echo</div>
-                  <div class="white-sq">Fire TV</div>
-                  <div class="white-sq">Ring</div>
-                  <div class="white-sq">Kindle</div>
-                </div>
-              </a>
-
-              <a href="#" class="upper-card card-emerald">
-                <div>
-                  <h2>Deals on Everyday Essentials</h2>
-                  <p>Stock up now</p>
-                </div>
-                <div class="art-box">Essentials</div>
-              </a>
-
-              <a href="#" class="upper-card card-green">
-                <h2>Host Christmas gatherings</h2>
-                <div class="art-box">Hosting</div>
-              </a>
-
-              <a href="#" class="upper-card card-crimson">
-                <div>
-                  <h2>Shop exclusive grocery brands</h2>
-                  <p>Bag Harry Ramsden's &amp; more</p>
-                </div>
-                <div class="art-box">Grocery</div>
-                <span class="terms-note">Terms and conditions apply</span>
-              </a>
-
-              <a href="#" class="upper-card card-crimson">
-                <h2>Shop deals ending soon</h2>
-                <div class="green-grid-4">
-                  <div class="white-sq"><span>Deal 1</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">36% off</span></div>
-                  <div class="white-sq"><span>Deal 2</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">20% off</span></div>
-                  <div class="white-sq"><span>Deal 3</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
-                  <div class="white-sq"><span>Deal 4</span><span class="deal-badge" style="font-size: 9px; margin-top: 3px;">22% off</span></div>
-                </div>
-              </a>
-            </div>
-            <button class="amz-arrow arrow-right" id="upRight" aria-label="Scroll right">&rsaquo;</button>
-          </div>
-
-          <!-- Lower Row -->
-          <div class="row-wrapper">
-            <button class="amz-arrow arrow-left" id="lowLeft" aria-label="Scroll left">&lsaquo;</button>
-            <div class="row-scroll" id="lowRow">
-              <a href="#" class="lower-card mini-white">
-                <h3>Keep shopping for</h3>
-                <div class="mini-img" style="background: #f7f8f8;">Item</div>
-              </a>
-
-              <a href="#" class="lower-card mini-white">
-                <h3>Keep shopping for</h3>
-                <div class="mini-img" style="background: #f7f8f8;">Item</div>
-              </a>
-
-              <a href="#" class="lower-card mini-white">
-                <h3>Deal for you</h3>
-                <div class="mini-img" style="background: #f7f8f8;">Item</div>
-                <span class="deal-badge" style="margin-top: 4px; align-self: flex-start;">15% off</span>
-              </a>
-
-              <a href="#" class="lower-card mini-orange">
-                <h3>Deals under £15</h3>
-                <div class="mini-img">Item</div>
-              </a>
-
-              <a href="#" class="lower-card mini-cream">
-                <h3>Discover our best sellers</h3>
-                <div class="mini-img">Item</div>
-              </a>
-
-              <a href="#" class="lower-card mini-yellow">
-                <h3>Hot new releases</h3>
-                <div class="mini-img">Item</div>
-              </a>
-            </div>
-            <button class="amz-arrow arrow-right" id="lowRight" aria-label="Scroll right">&rsaquo;</button>
-          </div>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Autumn / Winter Preview</div>
+        <h1>Bold forms, <em>zero</em> background noise.</h1>
+        <p>Karay pairs sharp everyday silhouettes with high-contrast finishes built to stand out across a crowded room.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#drops">Explore Drop 01</a>
+          <a class="btn btn-ghost" href="#newsletter">Get Early Access</a>
         </div>
-      </section>
+      </div>
+
+      <aside class="hero-visual" aria-label="Featured Karay piece">
+        <span class="badge-float">Limited Run</span>
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-meta">
+          <div>
+            <small>Featured Piece</small>
+            <strong>Monolith Carryall</strong>
+          </div>
+          <span class="price">£185</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Karay Studio</span>
+        <span>High-Contrast Essentials</span>
+        <span>Small-Batch Releases</span>
+        <span>Free UK Dispatch Over £100</span>
+        <span>Karay Studio</span>
+        <span>High-Contrast Essentials</span>
+        <span>Small-Batch Releases</span>
+        <span>Free UK Dispatch Over £100</span>
+      </div>
     </div>
 
-    <!-- RECOMMENDED DEALS FOR YOU -->
-    <h2 class="section-heading">Recommended deals for you</h2>
-
-    <section class="three-col-grid">
-      <div class="grid-card">
-        <div class="grid-card-head">
-          <h2>Deals for you</h2>
-          <span>&rsaquo;</span>
-        </div>
-        <div class="quad-grid">
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 1</div>
-            <div class="deal-meta"><span class="deal-badge">16% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 2</div>
-            <div class="deal-meta"><span class="deal-badge">26% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 3</div>
-            <div class="deal-meta"><span class="deal-badge">27% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 4</div>
-            <div class="deal-meta"><span class="deal-badge">52% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
+    <section class="section" id="drops">
+      <div class="section-head">
+        <h2>Curated Line-Up</h2>
+        <div class="pills" id="filter-pills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="carry">Carry</button>
+          <button class="pill" data-filter="home">Home</button>
+          <button class="pill" data-filter="wear">Wear</button>
         </div>
       </div>
 
-      <div class="grid-card">
-        <div class="grid-card-head">
-          <h2>4 stars and above</h2>
-          <span>&rsaquo;</span>
-        </div>
-        <div class="quad-grid">
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 1</div>
-            <div class="deal-meta"><span class="deal-badge">31% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 2</div>
-            <div class="deal-meta"><span class="deal-badge">32% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 3</div>
-            <div class="deal-meta"><span class="deal-badge">59% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 4</div>
-            <div class="deal-meta"><span class="deal-badge">30% off</span><span class="deal-label">Deal selling fast</span></div>
-          </a>
-        </div>
-      </div>
+      <div class="grid" id="product-grid">
+        <article class="card" data-cat="carry">
+          <div class="thumb t-1"><span class="tag">Carry</span></div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>K-01 Crossbody</h3>
+              <span class="price">£120</span>
+            </div>
+            <p>Weather-sealed ripstop with structured gussets and a matte alloy clasp.</p>
+          </div>
+        </article>
 
-      <div class="grid-card">
-        <div class="grid-card-head">
-          <h2>Based on your shopping</h2>
-          <span>&rsaquo;</span>
-        </div>
-        <div class="quad-grid">
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 1</div>
-            <div class="deal-meta"><span class="deal-badge">41% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 2</div>
-            <div class="deal-meta"><span class="deal-badge">41% off</span><span class="deal-label">Limited time deal</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 3</div>
-            <div class="deal-meta"><span class="deal-badge">63% off</span><span class="deal-label">Deal selling fast</span></div>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 4</div>
-            <div class="deal-meta"><span class="deal-badge">35% off</span><span class="deal-label">Deal selling fast</span></div>
-          </a>
-        </div>
+        <article class="card" data-cat="home">
+          <div class="thumb t-2"><span class="tag">Home</span></div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Acid Desk Vessel</h3>
+              <span class="price">£68</span>
+            </div>
+            <p>Glazed stoneware tray and pen dock finished in chartreusе-on-charcoal.</p>
+          </div>
+        </article>
+
+        <article class="card" data-cat="wear">
+          <div class="thumb t-3"><span class="tag">Wear</span></div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Boxy Coach Jacket</h3>
+              <span class="price">£210</span>
+            </div>
+            <p>Cropped outer shell with concealed snaps and contrast interior piping.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- BOTTOM 3-COLUMN ROW -->
-    <section class="three-col-grid">
-      <div class="grid-card">
-        <div class="grid-card-head">
-          <h2>Thousands of items £20 or way less</h2>
-          <span>&rsaquo;</span>
+    <section class="cta-banner" id="newsletter">
+      <div class="cta-box">
+        <div>
+          <h2>First word on every restock.</h2>
+          <p>Drop your email for launch codes before the public link goes live.</p>
         </div>
-        <div class="quad-grid">
-          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 1</div></a>
-          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 2</div></a>
-          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 3</div></a>
-          <a href="#" class="quad-item"><div class="quad-img quad-img-purple">Item 4</div></a>
-        </div>
+        <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='On the list';">
+          <input type="email" required placeholder="you@domain.co.uk" aria-label="Email address" />
+          <button class="btn" type="submit">Join List</button>
+        </form>
       </div>
+    </section>
+  </main>
 
-      <div class="grid-card">
-        <div class="grid-card-head">
-          <h2>Your Premium Wishlist</h2>
-          <span>&rsaquo;</span>
-        </div>
-        <div class="quad-grid">
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 1</div>
-            <p class="prod-name">Jimmy Choo Fla...</p>
-            <p class="prod-price"><sup>£</sup>23<sup>96</sup></p>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 2</div>
-            <p class="prod-name">Apple AirPods P...</p>
-            <p class="prod-price"><sup>£</sup>189<sup>00</sup></p>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 3</div>
-            <p class="prod-name">JOOP! Homme...</p>
-            <p class="prod-price"><sup>£</sup>20<sup>00</sup></p>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 4</div>
-            <p class="prod-name">CALVIN KLEIN E...</p>
-            <p class="prod-price"><sup>£</sup>35<sup>20</sup></p>
-          </a>
-        </div>
-      </div>
+  <footer>
+    <span>© 2026 Karay. Visual prototype.</span>
+    <span>Built for GitHub Pages</span>
+  </footer>
 
-      <div class="grid-card">
-        <div class="grid-card-head">
-          <h2>Premium Bestsellers under £100</h2>
-          <span>&rsaquo;</span>
-        </div>
-        <div class="quad-grid">
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 1</div>
-            <p class="prod-name">CALVIN KLEIN C...</p>
-            <p class="prod-price"><sup>£</sup>22<sup>40</sup></p>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 2</div>
-            <p class="prod-name">The Legend of Z...</p>
-            <p class="prod-price"><sup>£</sup>54<sup>99</sup></p>
-          </a>
-          <a href="#" class="quad-item">
-            <div class="quad-img">Item 3</div>
-            <p class="prod-name">Bestseller Item 3...</p>
-            <p class="prod-price"><sup>£</sup>18<sup>50</sup></p>
-          </a>
-          <a href="#" class="quad-
+  <script>
+    const pills = document.querySelectorAll('#filter-pills .pill');
+    const cards = document.querySelectorAll('#product-grid .card');
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
