@@ -1016,3 +1016,35 @@
     padding-bottom: 120px !important;
   }
 </style>
+<style>
+  #karay-doodle-outline-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 1.5rem 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  #karay-doodle-box {
+    width: 195px;
+    height: 360px;
+    border: 2.5px solid #ffffff;
+    border-radius: 20px;
+    background: #0b0b0f;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    position: relative;
+  }
+</style>
+
+<script>
+  (function () {
+    const bento = document.querySelector('.bento-wrap');
+    if (bento && !document.getElementById('karay-doodle-outline-wrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'karay-doodle-outline-wrap';
+      wrap.innerHTML = '<div id="karay-doodle-box"></div>';
+      bento.insertAdjacentElement('afterend', wrap);
+    }
+  })();
+</script>
