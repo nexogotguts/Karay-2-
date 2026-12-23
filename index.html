@@ -1810,3 +1810,84 @@
     }
   })();
 </script>
+<style>
+  /* 1. Stretch the Santa Sleigh banner across the ENTIRE row at a clean 160px height */
+  .bento-bottom {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+  }
+
+  .bento-bottom > .q-tile:first-child {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    height: 160px !important;
+    max-height: 160px !important;
+    padding: 0 !important;
+    border-radius: 20px !important;
+    border: 2px solid #ffffff !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 160px !important;
+    display: block !important;
+  }
+
+  /* Make Santa & Reindeer 2.5x larger so they stand out clearly */
+  @keyframes sleighFlyAcross {
+    0% { transform: translateX(-260px) scale(2.1); }
+    100% { transform: translateX(680px) scale(2.1); }
+  }
+
+  @keyframes sleighBobUpDown {
+    0%, 100% { transform: translateY(-22px) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+  }
+
+  /* 2. Shrink the giant gaming doodle banner back to its compact horizontal size & crop out the phone clock bar */
+  #karay-doodle-outline-wrap {
+    max-width: 1360px !important;
+    width: 100% !important;
+    padding: 0 1.5rem 2rem !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  #karay-doodle-box {
+    width: min(880px, 100%) !important;
+    height: 220px !important;
+    max-height: 220px !important;
+    border-radius: 20px !important;
+    border: 2px solid #ffffff !important;
+    overflow: hidden !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #karay-doodle-box img.karay-banner-art {
+    width: 220px !important;
+    height: 880px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center 52% !important;
+    transform: rotate(90deg) scale(1.16) !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+
+<script>
+  (function () {
+    const svg = document.querySelector('.bento-bottom > .q-tile:first-child svg.karay-sleigh-scene');
+    if (svg) {
+      svg.setAttribute('viewBox', '0 0 640 160');
+    }
+  })();
+</script>
