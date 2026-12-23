@@ -14,7 +14,7 @@
       --surface-2: #181820;
       --ink: #ffffff;
       --muted: #a6a6b2;
-      --accent: #d9ff3d;      /* Electric lime pop */
+      --accent:8 #d9ff3d;      /* Electric lime pop */
       --accent-ink: #070709;
       --coral: #ff4d2d;       /* Flash sale pill */
       --cyan: #3df5ff;        /* Secondary tech glow */
@@ -724,1454 +724,248 @@
       <!-- Bottom 6-Tile Quick Strip -->
       <div class="bento-bottom">
         <div class="q-tile" data-add="Karay Telemetry Watch">
+          
+            <small>Custom spec</small>
+          </div>
+          <div class="q-visual">CHRONO-X</div>
+        </div>
+
+        <div class="q-tile" data-add="Modular USB Hub">
           <div>
-            <h3>Picked for your rig</h
-    /* ==========================================================
-       MEGA CHRISTMAS TECH DOODLE BANNER (Aligned under Box 2 & 3)
-       ========================================================== */
-    .doodle-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.1rem;
-    }
+            <h3>Continue building</h3>
+            <small>8-in-1 Dock</small>
+          </div>
+          <div class="q-visual" style="background:#fff;color:#070709;">HUB-08</div>
+        </div>
 
-    .doodle-banner {
-      grid-column: 2 / 4; /* Spans strictly beneath the 2nd & 3rd boxes */
-      position: relative;
-      height: 126px;
-      border-radius: 20px;
-      background: #0b0b0f;
-      border: 1.5px solid #ffffff;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(217, 255, 61, 0.08);
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
+        <div class="q-tile" data-add="Studio Monitor Pair">
+          <div>
+            <h3>Deal of the hour</h3>
+            <small>33% off today</small>
+          </div>
+          <div class="q-visual">SONIC-2</div>
+        </div>
 
-    .doodle-banner:hover {
-      transform: translateY(-3px) scale(1.01);
-      border-color: var(--accent);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 24px rgba(217, 255, 61, 0.25);
-    }
+        <div class="q-tile highlight" data-add="EDC Tech Pouch">
+          <div>
+            <h3>Tech under £25</h3>
+            <small>Daily essentials</small>
+          </div>
+          <div class="q-visual">POUCH-S</div>
+        </div>
 
-    .doodle-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+        <div class="q-tile highlight" data-add="Transparent Power Bank">
+          <div>
+            <h3>Fresh off the bench</h3>
+            <small>New arrivals</small>
+          </div>
+          <div class="q-visual">CELL-20K</div>
+        </div>
 
-    /* Doodle animations */
-    .doodle-bob {
-      animation: doodleBob 2.6s ease-in-out infinite;
-      transform-origin: center;
-    }
-    .doodle-bob-delay {
-      animation: doodleBob 2.9s ease-in-out 0.6s infinite;
-      transform-origin: center;
-    }
-    .doodle-wiggle {
-      animation: doodleWiggle 2.2s ease-in-out infinite;
-      transform-origin: center bottom;
-    }
-    .doodle-spin-slow {
-      animation: doodleSpin 9s linear infinite;
-      transform-origin: center;
-    }
-    .doodle-blink {
-      animation: doodleBlink 1.5s infinite alternate;
-    }
-
-    @keyframes doodleBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes doodleWiggle {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
-    }
-    @keyframes doodleSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes doodleBlink {
-      0% { opacity: 0.35; }
-      100% { opacity: 1; }
-    }
-
-    @media (max-width: 1120px) {
-      .doodle-row { grid-template-columns: 1fr; }
-      .doodle-banner { grid-column: 1 / -1; height: 140px; }
-    }
-      <!-- Thin Mega Christmas Tech Cartoon Doodle Banner (Aligned under Box 2 & 3) -->
-      <div class="doodle-row">
-        <div class="doodle-banner" data-add="Karay Holiday Mystery Tech Box" title="Click to bag Holiday Mystery Tech Box">
-          <svg class="doodle-svg" viewBox="0 0 760 130" fill="none" xmlns="http://w3.org" role="img" aria-label="Karay Christmas tech cartoon doodle with smiling robots, circuit tree, headphones, and gifts">
-            <!-- Subtle Tech Grid & Snow Dots Background -->
-            <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
-              <path d="M0 26H760M0 52H760M0 78H760M0 104H760" stroke-dasharray="4 6"/>
-              <path d="M95 0V130M190 0V130M285 0V130M380 0V130M475 0V130M570 0V130M665 0V130" stroke-dasharray="4 6"/>
-            </g>
-
-            <!-- Floating Pixel Snowflakes & Sparks -->
-            <g fill="#FFFFFF">
-              <circle cx="28" cy="22" r="2.2"/><circle cx="145" cy="18" r="2.5"/><circle cx="242" cy="24" r="2"/>
-              <circle cx="332" cy="15" r="2.5"/><circle cx="445" cy="20" r="2"/><circle cx="538" cy="17" r="2.5"/>
-              <circle cx="635" cy="22" r="2"/><circle cx="728" cy="19" r="2.5"/><circle cx="68" cy="108" r="2"/>
-              <circle cx="705" cy="106" r="2"/>
-            </g>
-            <!-- Lime & Cyan Starbursts -->
-            <path class="doodle-blink" d="M112 20L114 26L120 28L114 30L112 36L110 30L104 28L110 26Z" fill="#D9FF3D"/>
-            <path class="doodle-blink" d="M492 16L494 22L500 24L494 26L492 32L490 26L484 24L490 22Z" fill="#3DF5FF"/>
-            <path class="doodle-blink" d="M675 26L677 31L682 33L677 35L675 40L673 35L668 33L673 31Z" fill="#D9FF3D"/>
-
-            <!-- 1. LEFT: Smiling Retro Boombox / Speaker Character with Candy Cane -->
-            <g class="doodle-bob">
-              <!-- Candy Cane Antenna -->
-              <path d="M46 42V24C46 18 55 18 55 24" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
-              <path d="M46 35V31M46 27V24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-              <!-- Speaker Body -->
-              <rect x="22" y="42" width="54" height="62" rx="12" fill="#FFFFFF" stroke="#070709" stroke-width="3"/>
-              <rect x="28" y="48" width="42" height="50" rx="8" fill="#14141A"/>
-              <!-- Subwoofers as Happy Eyes -->
-              <circle cx="40" cy="66" r="7" fill="#D9FF3D"/>
-              <circle cx="40" cy="66" r="3" fill="#070709"/>
-              <circle cx="58" cy="66" r="7" fill="#D9FF3D"/>
-              <circle cx="58" cy="66" r="3" fill="#070709"/>
-              <!-- Big Cartoon Grin -->
-              <path d="M41 81C44 88 54 88 57 81" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              <!-- Little Waving Arms -->
-              <path d="M22 72C12 68 10 58 15 54" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M76 72C85 76 88 68 85 62" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Feet -->
-              <path d="M38 104V114H31M60 104V114H67" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-
-            <!-- 2. Smiling Mech-Keyboard Elf Character -->
-            <g class="doodle-bob-delay">
-              <!-- Green/Lime Elf Hat -->
-              <path d="M114 44L134 14L154 44H114Z" fill="#D9FF3D" stroke="#070709" stroke-width="2.5"/>
-              <circle cx="134" cy="13" r="4.5" fill="#FFFFFF"/>
-              <rect x="111" y="41" width="46" height="7" rx="3.5" fill="#FFFFFF"/>
-              <!-- Keyboard Face -->
-              <rect x="106" y="48" width="56" height="44" rx="10" fill="#181820" stroke="#FFFFFF" stroke-width="3"/>
-              <!-- Keycap Eyes -->
-              <rect x="116" y="57" width="12" height="12" rx="3" fill="#FFFFFF"/>
-              <circle cx="122" cy="63" r="2.5" fill="#070709"/>
-              <rect x="140" y="57" width="12" height="12" rx="3" fill="#FFFFFF"/>
-              <circle cx="146" cy="63" r="2.5" fill="#070709"/>
-              <!-- Spacebar Smile -->
-              <path d="M122 77Q134 86 146 77" stroke="#D9FF3D" stroke-width="3" stroke-linecap="round"/>
-              <!-- Legs -->
-              <path d="M124 92V112H117M144 92V112H151" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-
-            <!-- 3. Smiling Delivery Drone Carrying a Wrapped Tech Gift -->
-            <g class="doodle-bob">
-              <!-- Rotors -->
-              <ellipse cx="195" cy="28" rx="16" ry="3" fill="#3DF5FF"/>
-              <ellipse cx="249" cy="28" rx="16" ry="3" fill="#3DF5FF"/>
-              <path d="M195 28V37M249 28V37M192 37H252" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              <!-- Drone Pod -->
-              <rect x="203" y="34" width="38" height="24" rx="11" fill="#FFFFFF"/>
-              <circle cx="215" cy="45" r="3" fill="#070709"/>
-              <circle cx="229" cy="45" r="3" fill="#070709"/>
-              <path d="M217 51Q222 56 227 51" stroke="#070709" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Claws holding Gift Box -->
-              <path d="M212 58L208 72M232 58L236 72" stroke="#D9FF3D" stroke-width="2.5"/>
-              <rect x="204" y="72" width="36" height="32" rx="6" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2.5"/>
-              <path d="M222 72V104M204 88H240" stroke="#D9FF3D" stroke-width="4"/>
-              <path d="M222 72C215 64 210 70 222 72C234 70 229 64 222 72Z" fill="#D9FF3D"/>
-            </g>
-
-            <!-- 4. HERO BOT: Big Karay Santa-Robot Holding Candy-Striped USB Cable -->
-            <g class="doodle-bob-delay">
-              <!-- Santa Hat -->
-              <path d="M286 35C290 12 325 8 336 26L325 35H286Z" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2.2"/>
-              <circle cx="338" cy="27" r="5" fill="#FFFFFF"/>
-              <rect x="283" y="32" width="44" height="8" rx="4" fill="#FFFFFF"/>
-              <!-- Robot Head -->
-              <rect x="282" y="40" width="46" height="36" rx="10" fill="#FFFFFF"/>
-              <rect x="288" y="46" width="34" height="22" rx="6" fill="#070709"/>
-              <!-- Glowing Lime Happy Eyes & Smile -->
-              <path d="M294 55C296 51 300 51 302 55" stroke="#D9FF3D" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M308 55C310 51 314 51 316 55" stroke="#D9FF3D" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M298 61Q305 67 312 61" stroke="#D9FF3D" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Robot Torso -->
-              <rect x="286" y="79" width="38" height="26" rx="7" fill="#1C1C26" stroke="#FFFFFF" stroke-width="2.5"/>
-              <text x="305" y="95" text-anchor="middle" fill="#D9FF3D" font-family="monospace" font-size="9" font-weight="bold">K-01</text>
-              <!-- Arms & Feet -->
-              <path d="M286 86C274 84 272 74 277 69" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M324 86C335 84 338 75 334 69" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M296 105V116H289M314 105V116H321" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-
-            <!-- 5. CENTREPIECE: Circuit-Board Christmas Tree with Smiling Star Topper -->
-            <g class="doodle-wiggle">
-              <!-- Tree Trunk -->
-              <rect x="377" y="98" width="14" height="18" rx="3" fill="#FFFFFF"/>
-              <!-- 3-Tier Tech Tree -->
-              <polygon points="384,26 346,62 422,62" fill="#14141A" stroke="#D9FF3D" stroke-width="3" stroke-linejoin="round"/>
-              <polygon points="384,46 340,82 428,82" fill="#14141A" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-              <polygon points="384,66 334,100 434,100" fill="#14141A" stroke="#D9FF3D" stroke-width="3" stroke-linejoin="round"/>
-              <!-- Circuit Traces & Bauble LEDs on Tree -->
-              <path d="M384 38V94M368 74H400M358 92H410" stroke="#3DF5FF" stroke-width="2" stroke-linecap="round"/>
-              <circle class="doodle-blink" cx="372" cy="54" r="4" fill="#FF4D2D"/>
-              <circle class="doodle-blink" cx="396" cy="56" r="4" fill="#D9FF3D"/>
-              <circle class="doodle-blink" cx="362" cy="76" r="4.5" fill="#D9FF3D"/>
-              <circle class="doodle-blink" cx="406" cy="76" r="4.5" fill="#FF4D2D"/>
-              <circle class="doodle-blink" cx="354" cy="92" r="4" fill="#3DF5FF"/>
-              <circle class="doodle-blink" cx="414" cy="92" r="4" fill="#FFFFFF"/>
-              <!-- Smiling Star Topper -->
-              <polygon points="384,6 389,16 400,17 392,24 394,35 384,29 374,35 376,24 368,17 379,16" fill="#D9FF3D" stroke="#070709" stroke-width="1.8"/>
-              <circle cx="381" cy="20" r="1.4" fill="#070709"/>
-              <circle cx="387" cy="20" r="1.4" fill="#070709"/>
-              <path d="M381 23Q384 26 387 23" stroke="#070709" stroke-width="1.4" stroke-linecap="round"/>
-            </g>
-
-            <!-- 6. Smiling Reindeer-Headphones Character -->
-            <g class="doodle-bob">
-              <!-- Antlers -->
-              <path d="M462 34L454 16M458 24L448 22M492 34L500 16M496 24L506 22" stroke="#D9FF3D" stroke-width="3" stroke-linecap="round"/>
-              <!-- Headband -->
-              <path d="M454 64C454 42 500 42 500 64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-              <!-- Earcups -->
-              <rect x="446" y="58" width="12" height="24" rx="6" fill="#D9FF3D"/>
-              <rect x="496" y="58" width="12" height="24" rx="6" fill="#D9FF3D"/>
-              <!-- Cute Face in Centre -->
-              <circle cx="477" cy="68" r="18" fill="#181820" stroke="#FFFFFF" stroke-width="2.5"/>
-              <circle cx="471" cy="64" r="2.5" fill="#FFFFFF"/>
-              <circle cx="483" cy="64" r="2.5" fill="#FFFFFF"/>
-              <!-- Red Rudolph LED Nose -->
-              <circle class="doodle-blink" cx="477" cy="70" r="4" fill="#FF4D2D"/>
-              <path d="M471 76Q477 81 483 76" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Legs -->
-              <path d="M469 86V112H462M485 86V112H492" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-
-            <!-- 7. Smiling Pixel-Snowman Gadget -->
-            <g class="doodle-bob-delay">
-              <!-- Top Hat with Lime Band -->
-              <rect x="541" y="16" width="24" height="16" rx="3" fill="#FFFFFF"/>
-              <rect x="541" y="27" width="24" height="4" fill="#D9FF3D"/>
-              <rect x="535" y="31" width="36" height="4" rx="2" fill="#FFFFFF"/>
-              <!-- Snowman Head & Body -->
-              <circle cx="553" cy="50" r="16" fill="#FFFFFF"/>
-              <circle cx="548" cy="47" r="2.3" fill="#070709"/>
-              <circle cx="558" cy="47" r="2.3" fill="#070709"/>
-              <polygon points="553,50 564,53 553,55" fill="#FF4D2D"/>
-              <path d="M547 57Q553 62 559 57" stroke="#070709" stroke-width="2" stroke-linecap="round"/>
-              <!-- Scarf -->
-              <rect x="540" y="64" width="26" height="6" rx="3" fill="#FF4D2D"/>
-              <path d="M560 68L565 82" stroke="#FF4D2D" stroke-width="5" stroke-linecap="round"/>
-              <!-- Lower Body with Power Button Dots -->
-              <circle cx="553" cy="89" r="21" fill="#FFFFFF"/>
-              <circle cx="553" cy="83" r="2.5" fill="#070709"/>
-              <circle cx="553" cy="92" r="2.5" fill="#070709"/>
-              <!-- Stick/Antenna Arms -->
-              <path d="M533 84L519 72M573 84L587 72" stroke="#D9FF3D" stroke-width="3" stroke-linecap="round"/>
-            </g>
-
-            <!-- 8. FAR RIGHT: Cheerful Handheld Console & KARAY Tag -->
-            <g class="doodle-bob">
-              <rect x="612" y="34" width="48" height="72" rx="12" fill="#181820" stroke="#FFFFFF" stroke-width="3"/>
-              <!-- Screen with Smiling Face -->
-              <rect x="619" y="42" width="34" height="28" rx="6" fill="#D9FF3D"/>
-              <circle cx="629" cy="53" r="2.5" fill="#070709"/>
-              <circle cx="643" cy="53" r="2.5" fill="#070709"/>
-              <path d="M630 60Q636 66 642 60" stroke="#070709" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- D-Pad & Buttons -->
-              <path d="M627 80V90M622 85H632" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="644" cy="82" r="3" fill="#FF4D2D"/>
-              <circle cx="649" cy="88" r="3" fill="#3DF5FF"/>
-              <!-- Waving Hand -->
-              <path d="M660 68C670 62 674 52 669 47" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-            </g>
-
-            <!-- Right-Edge Festive Badge Pill -->
-            <g transform="translate(682, 42)">
-              <rect x="0" y="0" width="64" height="46" rx="12" fill="#D9FF3D"/>
-              <text x="32" y="19" text-anchor="middle" fill="#070709" font-family="sans-serif" font-size="9" font-weight="900">XMAS</text>
-              <text x="32" y="31" text-anchor="middle" fill="#070709" font-family="sans-serif" font-size="9" font-weight="900">TECH</text>
-              <text x="32" y="41" text-anchor="middle" fill="#070709" font-family="monospace" font-size="7.5" font-weight="bold">DROP →</text>
-            </g>
-          </svg>
+        <div class="q-tile highlight" data-add="Karay Hall-Effect Mouse">
+          <div>
+            <h3>Most-wanted hardware</h3>
+            <small>Best sellers</small>
+          </div>
+          <div class="q-visual">GLIDE-PRO</div>
         </div>
       </div>
-<style>
-  html, body {
-    height: auto !important;
-    min-height: 150vh !important;
-    overflow-y: auto !important;
-    overflow-x: clip !important;
-    -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-y !important;
-    position: static !important;
-  }
 
-  body {
-    padding-bottom: 120px !important;
-  }
-</style>
-<style>
-  #karay-doodle-outline-wrap {
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 0 1.5rem 2rem;
-    display: flex;
-    justify-content: center;
-  }
+      <!-- COMPACT ELONGATED KARAY GAMING DOODLE BANNER -->
+      <div style="width:100%;display:flex;justify-content:center;margin-top:1.25rem;">
+        <div id="karay-doodle-box" data-add="Karay Arcade Collector Pack" style="width:min(860px,100%);height:210px;border-radius:20px;border:2px solid #ffffff;background:#dcdde0;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+          <img src="Screenshot_20261223-182359.png" alt="Karay Gaming & Tech Mega Doodle" style="width:860px;height:210px;max-width:none;max-height:none;object-fit:cover;object-position:center 58%;transform:scale(1.12);display:block;" />
+        </div>
+      </div>
+    </section>
 
-  #karay-doodle-box {
-    width: 195px;
-    height: 360px;
-    border: 2.5px solid #ffffff;
-    border-radius: 20px;
-    background: #0b0b0f;
-    box-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
-    overflow: hidden;
-    position: relative;
-  }
-</style>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>⚡ Karay Hardware Division</span>
+        <span>Black & White Precision</span>
+        <span>Up to 42% Off Flash Tech</span>
+        <span>Scroll Down for Full Catalog</span>
+        <span>⚡ Karay Hardware Division</span>
+        <span>Black & White Precision</span>
+        <span>Up to 42% Off Flash Tech</span>
+        <span>Scroll Down for Full Catalog</span>
+      </div>
+    </div>
 
-<script>
-  (function () {
-    const bento = document.querySelector('.bento-wrap');
-    if (bento && !document.getElementById('karay-doodle-outline-wrap')) {
-      const wrap = document.createElement('div');
-      wrap.id = 'karay-doodle-outline-wrap';
-      wrap.innerHTML = '<div id="karay-doodle-box"></div>';
-      bento.insertAdjacentElement('afterend', wrap);
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <h2>Flagship Best Sellers</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>K-01 Studio Headphones</h3>
+            <span class="price">£179</span>
+          </div>
+          <p>CNC-machined aluminium earcups with lossless USB-C audio and 50-hour battery life.</p>
+          <button class="bag-btn" type="button" data-item="K-01 Studio Headphones">Add to Bag +</button>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Monolith 140W GaN Charger</h3>
+            <span class="price">£59</span>
+          </div>
+          <p>Matte monochrome power block capable of fast-charging two laptops simultaneously.</p>
+          <button class="bag-btn" type="button" data-item="Monolith 140W GaN Charger">Add to Bag +</button>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Tactile-75 Wireless Board</h3>
+            <span class="price">£145</span>
+          </div>
+          <p>Gasket-mounted mechanical keyboard in stark white and obsidian keycaps.</p>
+          <button class="bag-btn" type="button" data-item="Tactile-75 Wireless Board">Add to Bag +</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <span>© 2026 KARAY TECH. Visual concept storefront.</span>
+    <span>Ready for GitHub Pages</span>
+  </footer>
+
+  <style>
+    html, body {
+      height: auto !important;
+      min-height: 100% !important;
+      overflow-y: auto !important;
+      overflow-x: clip !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
     }
-  })();
-</script>
-<style>
-  #karay-doodle-box {
-    background: #fbf6eb !important;
-    border: 3px solid #111111 !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), 0 0 0 3px #ffffff !important;
-    cursor: pointer;
-  }
 
-  #karay-doodle-box svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .kd-bob { animation: kdBob 2.4s ease-in-out infinite; transform-origin: center; }
-  .kd-bob-slow { animation: kdBob 3s ease-in-out 0.6s infinite; transform-origin: center; }
-  .kd-wiggle { animation: kdWiggle 2.1s ease-in-out infinite; transform-origin: center; }
-  .kd-spin { animation: kdSpin 10s linear infinite; transform-origin: center; }
-  .kd-blink { animation: kdBlink 1.1s ease-in-out infinite alternate; }
-
-  @keyframes kdBob {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
-  }
-  @keyframes kdWiggle {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
-  }
-  @keyframes kdSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes kdBlink {
-    from { opacity: 0.45; }
-    to { opacity: 1; }
-  }
-</style>
-
-<script>
-  (function () {
-    const box = document.getElementById('karay-doodle-box');
-    if (!box) return;
-
-    box.title = "Tap to bag Karay Xmas Tech Pack!";
-    box.addEventListener('click', () => {
-      if (typeof addToBag === 'function') addToBag('Karay Xmas × Tech Mega Pack');
-    });
-
-    box.innerHTML = `
-      <svg viewBox="0 0 195 360" fill="none" xmlns="http://w3.org" role="img" aria-label="Colourful Christmas and Tech Mega Doodle">
-        <defs>
-          <!-- Warm Graph-Paper Notebook Grid (Doodle Jump vibe) -->
-          <pattern id="notebookGrid" width="13" height="13" patternUnits="userSpaceOnUse">
-            <path d="M 13 0 L 0 0 0 13" fill="none" stroke="#E5DEC9" stroke-width="1"/>
-          </pattern>
-          <!-- Candy Cane Stripe -->
-          <pattern id="candyStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="4" height="8" fill="#FF2E4C"/>
-            <rect x="4" width="4" height="8" fill="#FFFFFF"/>
-          </pattern>
-          <!-- Comic Halftone Dots -->
-          <pattern id="inkDots" width="6" height="6" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.1" fill="#111111" fill-opacity="0.22"/>
-          </pattern>
-        </defs>
-
-        <!-- Graph Paper Base -->
-        <rect width="195" height="360" fill="#FBF6EB"/>
-        <rect width="195" height="360" fill="url(#notebookGrid)"/>
-
-        <!-- Dense Swirling Ink Flourishes, Candy Cables & Circuit Vines (VectorStock doodle density) -->
-        <g stroke="#111111" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Thick Candy-Cane USB Cord Weaving Top-to-Bottom -->
-          <path d="M-8 55 C 45 35, 150 85, 205 60" stroke="url(#candyStripe)" stroke-width="7"/>
-          <path d="M-8 55 C 45 35, 150 85, 205 60" stroke="#111111" stroke-width="1.8" stroke-dasharray="6 4"/>
-
-          <!-- Swirling Ink Doodle Spirals -->
-          <path d="M18 18 C 28 8, 42 16, 36 27 C 31 36, 18 31, 23 22" stroke-width="2.4"/>
-          <path d="M162 22 C 172 12, 184 20, 178 31 C 173 39, 161 34, 166 25" stroke-width="2.4"/>
-          <path d="M14 195 C 24 185, 36 193, 30 203 C 25 211, 14 206, 19 198" stroke-width="2.2"/>
-          <path d="M166 248 C 176 238, 187 246, 181 256 C 176 264, 165 259, 170 251" stroke-width="2.2"/>
-          <path d="M22 332 C 32 322, 44 330, 38 340 C 33 348, 22 343, 27 335" stroke-width="2.4"/>
-
-          <!-- Hand-drawn Stars, Sparks & Mini Holly Leaves -->
-          <polygon points="82,14 85,20 92,21 87,26 88,33 82,29 76,33 77,26 72,21 79,20" fill="#FFD60A" stroke-width="2"/>
-          <polygon points="142,102 144,107 150,108 145,112 147,118 142,114 137,118 139,112 134,108 140,107" fill="#3DF5FF" stroke-width="1.8"/>
-          <polygon points="34,268 36,273 42,274 37,278 39,284 34,280 29,284 31,278 26,274 32,273" fill="#FF62B0" stroke-width="1.8"/>
-        </g>
-
-        <!-- TOP-LEFT: DOODLE-JUMP STYLE TECH NOSE-CRITTER IN A SANTA HAT -->
-        <g class="kd-bob">
-          <!-- 4 Little Doodle Legs -->
-          <path d="M36 96 V108 H30 M45 96 V108 H39 M54 96 V108 H48 M63 96 V108 H57" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Yellow Doodle Body + Snout -->
-          <path d="M28 74 C 28 45, 68 45, 68 62 L 88 60 L 88 73 L 68 74 Z" fill="#E8F828" stroke="#111111" stroke-width="2.8" stroke-linejoin="round"/>
-          <ellipse cx="88" cy="66.5" rx="3.5" ry="6.5" fill="#B8C900" stroke="#111111" stroke-width="2.2"/>
-          <!-- Green & Red Festive Striped Sweater -->
-          <rect x="27" y="73" width="42" height="23" rx="3" fill="#28CD41" stroke="#111111" stroke-width="2.8"/>
-          <line x1="28" y1="80" x2="68" y2="80" stroke="#FF2E4C" stroke-width="3"/>
-          <line x1="28" y1="88" x2="68" y2="88" stroke="#111111" stroke-width="2.2"/>
-          <!-- Two Cute Ink Eyes -->
-          <circle cx="52" cy="58" r="2.3" fill="#111111"/>
-          <circle cx="60" cy="58" r="2.3" fill="#111111"/>
-          <!-- Mini Red Santa Hat -->
-          <path d="M34 49 C 36 33, 56 32, 62 45 L 54 49 Z" fill="#FF2E4C" stroke="#111111" stroke-width="2.3"/>
-          <circle cx="63" cy="45" r="3.8" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
-          <rect x="32" y="47" width="26" height="5" rx="2.5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
-        </g>
-
-        <!-- TOP-RIGHT: SMILING CIRCUIT-BOARD CHRISTMAS TREE WITH LED BAUBLES -->
-        <g class="kd-wiggle">
-          <!-- Trunk -->
-          <rect x="135" y="92" width="12" height="13" rx="2" fill="#A0522D" stroke="#111111" stroke-width="2.4"/>
-          <!-- 3-Tier Hand-Inked Tree -->
-          <polygon points="141,32 115,58 167,58" fill="#30D158" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
-          <polygon points="141,47 110,75 172,75" fill="#28CD41" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
-          <polygon points="141,62 105,92 177,92" fill="#30D158" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
-          <!-- Circuit Traces & Cute Face on Tree -->
-          <path d="M141 44 V88 M126 70 H156" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="135" cy="63" r="2" fill="#111111"/>
-          <circle cx="147" cy="63" r="2" fill="#111111"/>
-          <path d="M137 67 Q141 71 145 67" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Glowing Baubles -->
-          <circle class="kd-blink" cx="125" cy="54" r="3.5" fill="#FF2E4C" stroke="#111111" stroke-width="1.5"/>
-          <circle class="kd-blink" cx="157" cy="54" r="3.5" fill="#FFD60A" stroke="#111111" stroke-width="1.5"/>
-          <circle class="kd-blink" cx="118" cy="84" r="4" fill="#3DF5FF" stroke="#111111" stroke-width="1.5"/>
-          <circle class="kd-blink" cx="164" cy="84" r="4" fill="#FF62B0" stroke="#111111" stroke-width="1.5"/>
-          <!-- Star Topper -->
-          <polygon points="141,17 144,24 152,25 146,30 148,37 141,33 134,37 136,30 130,25 138,24" fill="#FFD60A" stroke="#111111" stroke-width="2"/>
-        </g>
-
-        <!-- UPPER-MIDDLE: STACKED CHUNKY COMIC BUBBLE LETTERING ("MERRY TECH-MAS!") -->
-        <g transform="translate(0, 112)">
-          <!-- Decorative Jingle Bells & Holly Behind Text -->
-          <circle cx="30" cy="14" r="11" fill="#FFD60A" stroke="#111111" stroke-width="2.5"/>
-          <circle cx="30" cy="18" r="2.5" fill="#111111"/>
-          <circle cx="166" cy="16" r="11" fill="#3DF5FF" stroke="#111111" stroke-width="2.5"/>
-          <path d="M161 16 H171 M166 11 V21" stroke="#111111" stroke-width="2"/>
-
-          <!-- Bold Stacked Comic Banner -->
-          <rect x="14" y="8" width="167" height="58" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
-          <rect x="14" y="8" width="167" height="58" rx="14" fill="url(#inkDots)"/>
-
-          <text x="97.5" y="32" text-anchor="middle" fill="#FF2E4C" stroke="#111111" stroke-width="1.2" font-family="sans-serif" font-size="22" font-weight="900" letter-spacing="0.03em">MERRY</text>
-          <text x="97.5" y="55" text-anchor="middle" fill="#D9FF3D" stroke="#111111" stroke-width="1.3" font-family="sans-serif" font-size="21" font-weight="900" letter-spacing="0.02em">TECH-MAS!</text>
-        </g>
-
-        <!-- LOWER-MIDDLE LEFT: SMILING SANTA ROBOT ("K-01") HOLDING WRAPPED GIFT -->
-        <g class="kd-bob-slow" transform="translate(14, 186)">
-          <!-- Antenna + Santa Hat -->
-          <path d="M16 18 C 20 2, 46 2, 52 15 L 43 18 Z" fill="#FF2E4C" stroke="#111111" stroke-width="2.3"/>
-          <circle cx="54" cy="16" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
-          <rect x="14" y="16" width="34" height="6" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
-          <!-- Robot Head -->
-          <rect x="12" y="22" width="40" height="32" rx="9" fill="#3DF5FF" stroke="#111111" stroke-width="2.8"/>
-          <rect x="17" y="27" width="30" height="19" rx="5" fill="#111111"/>
-          <!-- Happy Glowing Eyes & Grin -->
-          <path d="M22 35 C 24 31, 28 31, 30 35" stroke="#D9FF3D" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M34 35 C 36 31, 40 31, 42 35" stroke="#D9FF3D" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M26 40 Q32 45 38 40" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Robot Torso -->
-          <rect x="15" y="56" width="34" height="24" rx="6" fill="#FF62B0" stroke="#111111" stroke-width="2.6"/>
-          <text x="32" y="71" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="900">K-01</text>
-          <!-- Little Legs -->
-          <path d="M24 80 V91 H18 M40 80 V91 H46" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
-          <!-- Waving Arm + Mini Gift Box -->
-          <path d="M12 64 C 2 58, 0 48, 6 44" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
-          <rect x="52" y="54" width="22" height="22" rx="4" fill="#FFD60A" stroke="#111111" stroke-width="2.3"/>
-          <path d="M63 54 V76 M52 65 H74" stroke="#FF2E4C" stroke-width="3.2"/>
-        </g>
-
-        <!-- LOWER-MIDDLE RIGHT: RUDOLPH STUDIO HEADPHONES & BOOMBOX BUDDY -->
-        <g class="kd-bob" transform="translate(106, 188)">
-          <!-- Reindeer Antlers -->
-          <path d="M24 22 L 16 6 M20 14 L 11 12 M52 22 L 60 6 M56 14 L 65 12" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round"/>
-          <!-- Headphone Arc & Cups -->
-          <path d="M16 48 C 16 24, 60 24, 60 48" stroke="#FF2E4C" stroke-width="5.5" stroke-linecap="round"/>
-          <rect x="9" y="42" width="11" height="22" rx="5.5" fill="#D9FF3D" stroke="#111111" stroke-width="2.2"/>
-          <rect x="56" y="42" width="11" height="22" rx="5.5" fill="#D9FF3D" stroke="#111111" stroke-width="2.2"/>
-          <!-- Cute Character Face -->
-          <circle cx="38" cy="52" r="17" fill="#FFFFFF" stroke="#111111" stroke-width="2.6"/>
-          <circle cx="32" cy="48" r="2.3" fill="#111111"/>
-          <circle cx="44" cy="48" r="2.3" fill="#111111"/>
-          <circle class="kd-blink" cx="38" cy="53" r="4" fill="#FF2E4C" stroke="#111111" stroke-width="1.5"/>
-          <path d="M32 59 Q38 64 44 59" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Legs -->
-          <path d="M31 69 V86 H25 M45 69 V86 H51" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
-        </g>
-
-        <!-- BOTTOM ROW: RETRO HANDHELD CONSOLE + CYBER SNOWMAN + KARAY STAMP -->
-        <g class="kd-bob" transform="translate(18, 282)">
-          <rect x="0" y="6" width="44" height="58" rx="10" fill="#D9FF3D" stroke="#111111" stroke-width="2.8"/>
-          <rect x="6" y="13" width="32" height="24" rx="5" fill="#111111"/>
-          <circle cx="16" cy="23" r="2.2" fill="#3DF5FF"/>
-          <circle cx="28" cy="23" r="2.2" fill="#3DF5FF"/>
-          <path d="M17 29 Q22 34 27 29" stroke="#D9FF3D" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M14 45 V54 M9.5 49.5 H18.5" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="30" cy="47" r="2.8" fill="#FF2E4C"/>
-          <circle cx="34" cy="53" r="2.8" fill="#FF62B0"/>
-        </g>
-
-        <!-- Bottom-Centre KARAY Stamp Pill -->
-        <g transform="translate(72, 294)">
-          <rect x="0" y="0" width="54" height="44" rx="12" fill="#111111" stroke="#FF2E4C" stroke-width="2.5"/>
-          <text x="27" y="18" text-anchor="middle" fill="#D9FF3D" font-family="sans-serif" font-size="10" font-weight="900" letter-spacing="0.08em">KARAY</text>
-          <text x="27" y="31" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="8" font-weight="bold">2026 ❄</text>
-        </g>
-
-        <!-- Bottom-Right Smiling VR Snowman -->
-        <g class="kd-bob-slow" transform="translate(132, 278)">
-          <rect x="14" y="2" width="20" height="12" rx="2" fill="#111111"/>
-          <rect x="10" y="13" width="28" height="4" rx="2" fill="#FF2E4C" stroke="#111111" stroke-width="1.5"/>
-          <circle cx="24" cy="29" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
-          <!-- Neon VR Visor -->
-          <rect x="13" y="23" width="22" height="8" rx="3.5" fill="#3DF5FF" stroke="#111111" stroke-width="1.8"/>
-          <path d="M19 36 Q24 40 29 36" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
-          <!-- Red Scarf & Lower Body -->
-          <rect x="13" y="40" width="22" height="5" rx="2.5" fill="#FF2E4C" stroke="#111111" stroke-width="1.5"/>
-          <circle cx="24" cy="58" r="15" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
-          <circle cx="24" cy="54" r="2.2" fill="#FF2E4C"/>
-          <circle cx="24" cy="62" r="2.2" fill="#30D158"/>
-        </g>
-      </svg>
-    `;
-  })();
-</script>
-<style>
-  #karay-doodle-box {
-    background: #dcdde0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-
-  #karay-doodle-box img.karay-banner-art {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 48%;
-    transform: scale(1.24);
-    display: block;
-    transition: transform 0.35s ease;
-  }
-
-  #karay-doodle-box:hover img.karay-banner-art {
-    transform: scale(1.29);
-  }
-</style>
-
-<script>
-  (function () {
-    const box = document.getElementById('karay-doodle-box');
-    if (box) {
-      box.innerHTML = '<img class="karay-banner-art" src="Screenshot_20261223-181038.png" alt="Karay Tech & Gaming Mega Doodle" />';
+    /* Full-width Animated Santa Sleigh Banner replacing "Picked for your rig" */
+    .bento-bottom > .q-tile:first-child {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      height: 165px !important;
+      max-height: 165px !important;
+      padding: 0 !important;
+      border-radius: 20px !important;
+      border: 2px solid #ffffff !important;
+      background: #0b1124 !important;
+      overflow: hidden !important;
+      position: relative !important;
     }
-  })();
-</script>
-<style>
-  #karay-doodle-box {
-    background: #dcdde0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
 
-  #karay-doodle-box img.karay-banner-art {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 48%;
-    transform: scale(1.24);
-    display: block;
-    transition: transform 0.35s ease;
-  }
-
-  #karay-doodle-box:hover img.karay-banner-art {
-    transform: scale(1.29);
-  }
-</style>
-
-<script>
-  (function () {
-    const box = document.getElementById('karay-doodle-box');
-    if (box) {
-      box.innerHTML = '<img class="karay-banner-art" src="Screenshot_20261223-182359.png" alt="Karay Tech Mega Doodle" />';
+    .bento-bottom > .q-tile:first-child svg {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 165px !important;
+      display: block !important;
     }
-  })();
-</script>
-<style>
-  #karay-doodle-outline-wrap {
-    max-width: 1360px !important;
-    width: 100% !important;
-    padding: 0 1.5rem 2.5rem !important;
-    display: flex !important;
-    justify-content: center !important;
-  }
 
-  #karay-doodle-box {
-    width: min(640px, 100%) !important;
-    height: 480px !important;
-    border-radius: 22px !important;
-  }
+    .sleigh-flight { animation: flyAcross 11s linear infinite; }
+    .sleigh-bob { animation: bobWave 2s ease-in-out infinite; }
+    .snow-fall { animation: snowDrop 6s linear infinite; }
 
-  #karay-doodle-box img.karay-banner-art {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    transform: scale(1.02) !important;
-  }
-
-  #karay-doodle-box:hover img.karay-banner-art {
-    transform: scale(1.05) !important;
-  }
-
-  @media (max-width: 680px) {
-    #karay-doodle-box {
-      height: 380px !important;
+    @keyframes flyAcross {
+      0% { transform: translateX(-260px); }
+      100% { transform: translateX(720px); }
     }
-  }
-</style>
-<style>
-  #karay-doodle-outline-wrap {
-    max-width: 1360px !important;
-    width: 100% !important;
-    padding: 0 1.5rem 2.5rem !important;
-    display: flex !important;
-    justify-content: center !important;
-  }
-
-  #karay-doodle-box {
-    width: min(880px, 100%) !important;
-    height: 260px !important;
-    border-radius: 22px !important;
-    position: relative !important;
-    overflow: hidden !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  /* Rotates the vertical artwork 90 degrees and stretches it to fill the wide elongated banner */
-  #karay-doodle-box img.karay-banner-art {
-    width: 260px !important;
-    height: 880px !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center !important;
-    transform: rotate(-90deg) scale(1.04) !important;
-    transition: transform 0.35s ease !important;
-    flex-shrink: 0 !important;
-  }
-
-  #karay-doodle-box:hover img.karay-banner-art {
-    transform: rotate(-90deg) scale(1.08) !important;
-  }
-
-  @media (max-width: 760px) {
-    #karay-doodle-box {
-      height: 190px !important;
+    @keyframes bobWave {
+      0%, 100% { transform: translateY(-10px) rotate(-3deg); }
+      50% { transform: translateY(8px) rotate(3deg); }
     }
-    #karay-doodle-box img.karay-banner-art {
-      width: 190px !important;
-      height: 640px !important;
+    @keyframes snowDrop {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(170px); }
     }
-  }
-</style>
-<style>
-  #karay-doodle-box img.karay-banner-art {
-    transform: rotate(90deg) scale(1.04) !important;
-  }
+  </style>
 
-  #karay-doodle-box:hover img.karay-banner-art {
-    transform: rotate(90deg) scale(1.08) !important;
-  }
-</style>
-<link rel="preconnect" href="https://googleapis.com" />
-<link rel="preconnect" href="https://gstatic.com" crossorigin />
-<link href="https://googleapis.com" rel="stylesheet" />
-
-<style>
-  /* Stretch "Picked for your rig" across the full row */
-  .bento-bottom > .q-tile:first-child {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    padding: 1.5rem 2rem !important;
-    background: radial-gradient(circle at 50% 50%, #1c1c28 0%, #09090d 100%) !important;
-    border: 2px solid rgba(255, 255, 255, 0.22) !important;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), inset 0 0 36px rgba(217, 255, 61, 0.08) !important;
-    overflow: hidden !important;
-  }
-
-  .bento-bottom > .q-tile:first-child .q-visual {
-    height: auto !important;
-    min-height: 115px !important;
-    padding: 0.75rem 1rem !important;
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px dashed rgba(255, 255, 255, 0.16) !important;
-    border-radius: 16px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  /* Huge, Bold, Popping Animated Rainbow Pacifico Text */
-  .karay-rainbow-sale {
-    font-family: "Pacifico", cursive !important;
-    font-weight: 900 !important;
-    font-size: clamp(3.2rem, 7.5vw, 5.8rem) !important;
-    line-height: 1.15 !important;
-    letter-spacing: 0.02em !important;
-    padding: 0.15em 0.35em !important;
-    display: inline-block !important;
-    background: linear-gradient(
-      90deg,
-      #ff2e4c,
-      #ff9f0a,
-      #ffd60a,
-      #30d158,
-      #3df5ff,
-      #5e5ce6,
-      #ff375f,
-      #ff2e4c
-    ) !important;
-    background-size: 250% 100% !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    color: transparent !important;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28) !important;
-    filter: drop-shadow(0 6px 0 #000000) drop-shadow(0 0 22px rgba(255, 94, 176, 0.45)) !important;
-    animation: karayRainbowFlow 3s linear infinite, karaySalePop 1.8s ease-in-out infinite !important;
-  }
-
-  @keyframes karayRainbowFlow {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 250% 50%; }
-  }
-
-  @keyframes karaySalePop {
-    0%, 100% { transform: scale(1) rotate(-1.5deg); }
-    50% { transform: scale(1.07) rotate(1.5deg); }
-  }
-</style>
-
-<script>
-  (function () {
-    const pickedTile = document.querySelector('.bento-bottom > .q-tile:first-child');
-    if (pickedTile) {
-      pickedTile.dataset.add = '90% Off Flash Doorbuster';
-      const visual = pickedTile.querySelector('.q-visual');
-      if (visual) {
-        visual.innerHTML = '<span class="karay-rainbow-sale">90% Off!</span>';
-      }
-    }
-  })();
-</script>
-<style>
-  /* Clear padding and turn the full-width "Picked for your rig" box into a pure snowy doodle canvas */
-  .bento-bottom > .q-tile:first-child {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    height: 190px !important;
-    padding: 0 !important;
-    border-radius: 22px !important;
-    border: 2.5px solid #ffffff !important;
-    background: #0b1021 !important;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75) !important;
-    overflow: hidden !important;
-    position: relative !important;
-    display: block !important;
-  }
-
-  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
-    width: 100% !important;
-    height: 100% !important;
-    display: block !important;
-  }
-
-  /* Santa & Reindeer Sleigh flying left-to-right while bobbing up and down */
-  .sleigh-flight-path {
-    animation: sleighFlyAcross 13s linear infinite;
-  }
-
-  .sleigh-bob-wave {
-    animation: sleighBobUpDown 2.1s ease-in-out infinite;
-  }
-
-  @keyframes sleighFlyAcross {
-    0% { transform: translateX(-340px); }
-    100% { transform: translateX(1260px); }
-  }
-
-  @keyframes sleighBobUpDown {
-    0%, 100% { transform: translateY(-9px) rotate(-3deg); }
-    50% { transform: translateY(11px) rotate(3deg); }
-  }
-
-  /* Gentle falling snow layers */
-  .snow-fall-1 { animation: snowDrift1 6s linear infinite; }
-  .snow-fall-2 { animation: snowDrift2 9s linear infinite; }
-
-  @keyframes snowDrift1 {
-    0% { transform: translateY(-20px) translateX(0px); }
-    100% { transform: translateY(190px) translateX(18px); }
-  }
-
-  @keyframes snowDrift2 {
-    0% { transform: translateY(-20px) translateX(0px); }
-    100% { transform: translateY(190px) translateX(-16px); }
-  }
-
-  /* Twinkling doodle stars */
-  .star-twinkle {
-    animation: starTwinkle 1.6s ease-in-out infinite alternate;
-    transform-origin: center;
-  }
-
-  @keyframes starTwinkle {
-    from { opacity: 0.35; transform: scale(0.85); }
-    to { opacity: 1; transform: scale(1.15); }
-  }
-</style>
-
-<script>
-  (function () {
-    const rigBox = document.querySelector('.bento-bottom > .q-tile:first-child');
-    if (!rigBox) return;
-
-    rigBox.dataset.add = 'Karay North Pole Tech Express';
-    rigBox.title = 'Santa Express — Tap to bag Holiday Surprise!';
-
-    // Completely empties the box (including "Picked for your rig") and injects the animated doodle scene
-    rigBox.innerHTML = `
-      <svg class="karay-sleigh-scene" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://w3.org" role="img" aria-label="Animated doodle snowy forest with Santa flying in his sleigh">
-        <defs>
-          <!-- Sketchy Crosshatch Pattern for Snowy Hills & Trees -->
-          <pattern id="doodleHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-            <line x1="0" y1="0" x2="0" y2="8" stroke="#18223F" stroke-width="1.4"/>
-          </pattern>
-          <linearGradient id="nightSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#090D1C"/>
-            <stop offset="65%" stop-color="#141E3C"/>
-            <stop offset="100%" stop-color="#22315E"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Hand-Inked Midnight Winter Sky -->
-        <rect width="1200" height="190" fill="url(#nightSkyGrad)"/>
-
-        <!-- Doodle Crescent Moon & Hand-Drawn Stars -->
-        <g stroke="#111111" stroke-width="2.2" stroke-linejoin="round">
-          <path d="M1070 24 C 1052 28, 1046 50, 1060 64 C 1072 75, 1092 73, 1102 60 C 1086 64, 1072 52, 1074 36 C 1075 30, 1073 26, 1070 24 Z" fill="#FFE066"/>
-          <!-- Doodle 4-Point & 5-Point Stars -->
-          <polygon class="star-twinkle" points="110,28 113,36 121,38 113,40 110,48 107,40 99,38 107,36" fill="#FFF3B0"/>
-          <polygon class="star-twinkle" points="295,20 298,27 305,29 298,31 295,38 292,31 285,29 292,27" fill="#3DF5FF"/>
-          <polygon class="star-twinkle" points="510,32 513,39 520,41 513,43 510,50 507,43 500,41 507,39" fill="#D9FF3D"/>
-          <polygon class="star-twinkle" points="735,22 738,29 745,31 738,33 735,40 732,33 725,31 732,29" fill="#FFF3B0"/>
-          <polygon class="star-twinkle" points="920,34 923,41 930,43 923,45 920,52 917,45 910,43 917,41" fill="#FF62B0"/>
-        </g>
-
-        <!-- Distant Doodle Snow Hills -->
-        <path d="M-20 155 Q 180 115, 390 148 T 810 142 T 1220 150 L 1220 195 L -20 195 Z" fill="#DCE8FF" stroke="#111111" stroke-width="2.5"/>
-        <path d="M-20 155 Q 180 115, 390 148 T 810 142 T 1220 150 L 1220 195 L -20 195 Z" fill="url(#doodleHatch)" opacity="0.22"/>
-
-        <!-- SANTA IN HIS SLEIGH + REINDEER (Flies across & bobs up and down!) -->
-        <g class="sleigh-flight-path">
-          <g class="sleigh-bob-wave">
-            <!-- Magic Sparkle Trail Behind Sleigh -->
-            <path d="M-95 58 Q -50 48, -10 56" stroke="#D9FF3D" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
-            <path d="M-75 68 Q -38 62, -5 66" stroke="#3DF5FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 7"/>
-            <circle cx="-26" cy="52" r="3" fill="#FFE066"/>
-            <circle cx="-48" cy="64" r="2.5" fill="#FF62B0"/>
-            <circle cx="-68" cy="54" r="3" fill="#D9FF3D"/>
-
-            <!-- Golden Reins Connecting Sleigh to Reindeer -->
-            <path d="M92 52 Q 135 60, 178 46" stroke="#FFE066" stroke-width="2" fill="none"/>
-            <path d="M92 55 Q 135 64, 232 46" stroke="#FFE066" stroke-width="2" fill="none"/>
-
-            <!-- Cartoon Sleigh Body -->
-            <path d="M12 42 C 12 62, 24 72, 48 72 L 84 72 C 96 72, 102 60, 96 48 L 78 48 C 72 56, 54 56, 46 44 L 22 36 C 16 34, 12 37, 12 42 Z" fill="#FF2E4C" stroke="#111111" stroke-width="2.8" stroke-linejoin="round"/>
-            <!-- Gold Sleigh Trim & Curved Runners -->
-            <path d="M8 78 L 96 78 C 106 78, 112 70, 106 64" stroke="#FFE066" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-            <path d="M28 72 V78 M74 72 V78" stroke="#FFE066" stroke-width="3"/>
-
-            <!-- Sack of Toys & Tech Boxes in Back of Sleigh -->
-            <circle cx="30" cy="40" r="13" fill="#C68B59" stroke="#111111" stroke-width="2.4"/>
-            <rect x="22" y="24" width="12" height="12" rx="2" fill="#3DF5FF" stroke="#111111" stroke-width="2" transform="rotate(-12 22 24)"/>
-            <rect x="34" y="26" width="11" height="11" rx="2" fill="#D9FF3D" stroke="#111111" stroke-width="2" transform="rotate(14 34 26)"/>
-
-            <!-- Smiling Doodle Santa -->
-            <circle cx="62" cy="44" r="11" fill="#FF2E4C" stroke="#111111" stroke-width="2.4"/>
-            <!-- Santa Head & Fluffy Beard -->
-            <circle cx="63" cy="31" r="8.5" fill="#FFD1B3" stroke="#111111" stroke-width="2.2"/>
-            <path d="M55 32 C 54 42, 72 42, 71 32 C 67 35, 59 35, 55 32 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
-            <!-- Happy Eyes & Rosy Cheek -->
-            <circle cx="61" cy="29" r="1.4" fill="#111111"/>
-            <circle cx="66" cy="29" r="1.4" fill="#111111"/>
-            <circle cx="68" cy="31.5" r="1.8" fill="#FF6B81"/>
-            <!-- Santa Hat -->
-            <path d="M55 25 C 56 14, 69 14, 71 24 Z" fill="#FF2E4C" stroke="#111111" stroke-width="2"/>
-            <rect x="54" y="23" width="18" height="4.5" rx="2.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
-            <circle cx="51" cy="20" r="3.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
-            <!-- Waving Hand -->
-            <path d="M71 42 L 82 32" stroke="#FF2E4C" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="83" cy="31" r="3.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
-
-            <!-- Reindeer 1 (Back Reindeer) -->
-            <g transform="translate(152, 26)">
-              <!-- Legs -->
-              <path d="M12 34 L 6 46 M28 34 L 36 45" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Body & Head -->
-              <rect x="8" y="20" width="24" height="14" rx="7" fill="#A66E38" stroke="#111111" stroke-width="2.4"/>
-              <circle cx="32" cy="16" r="8" fill="#A66E38" stroke="#111111" stroke-width="2.4"/>
-              <!-- Antlers -->
-              <path d="M29 9 L 25 0 M27 5 L 22 4 M34 9 L 38 0" stroke="#FFE066" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="34" cy="14" r="1.5" fill="#111111"/>
-              <circle cx="39" cy="17" r="2.6" fill="#111111"/>
+  <script>
+    (function () {
+      const rigBox = document.querySelector('.bento-bottom > .q-tile:first-child');
+      if (rigBox) {
+        rigBox.dataset.add = 'Karay North Pole Express Box';
+        rigBox.innerHTML = `
+          <svg viewBox="0 0 640 165" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://w3.org">
+            <rect width="640" height="165" fill="#0B1124"/>
+            <path d="M565 18 C 550 21, 546 39, 558 50 C 568 59, 584 57, 592 46 C 579 50, 567 40, 569 27 Z" fill="#FFE066" stroke="#111" stroke-width="2"/>
+            <circle cx="80" cy="24" r="2.5" fill="#FFF3B0"/><circle cx="195" cy="18" r="2.5" fill="#3DF5FF"/><circle cx="330" cy="26" r="2.5" fill="#D9FF3D"/><circle cx="465" cy="19" r="2.5" fill="#FF62B0"/>
+            <g class="sleigh-flight">
+              <g class="sleigh-bob">
+                <path d="M-80 48 Q -40 38, 0 46" stroke="#D9FF3D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 6"/>
+                <path d="M88 44 Q 125 52, 165 38" stroke="#FFE066" stroke-width="2.2"/>
+                <path d="M10 34 C 10 54, 22 64, 46 64 L 80 64 C 92 64, 98 52, 92 40 L 74 40 C 68 48, 50 48, 42 36 L 20 28 C 14 26, 10 29, 10 34 Z" fill="#FF2E4C" stroke="#111" stroke-width="2.8"/>
+                <path d="M6 70 L 92 70 C 102 70, 108 62, 102 56" stroke="#FFE066" stroke-width="3.8" stroke-linecap="round"/>
+                <circle cx="28" cy="32" r="12" fill="#C68B59" stroke="#111" stroke-width="2.4"/>
+                <rect x="20" y="17" width="11" height="11" rx="2" fill="#3DF5FF" stroke="#111" stroke-width="2"/>
+                <rect x="32" y="19" width="10" height="10" rx="2" fill="#D9FF3D" stroke="#111" stroke-width="2"/>
+                <circle cx="58" cy="36" r="10.5" fill="#FF2E4C" stroke="#111" stroke-width="2.4"/>
+                <circle cx="59" cy="24" r="8" fill="#FFD1B3" stroke="#111" stroke-width="2.2"/>
+                <path d="M51 25 C 50 35, 68 35, 67 25 C 63 28, 55 28, 51 25 Z" fill="#FFF" stroke="#111" stroke-width="2"/>
+                <circle cx="57" cy="22" r="1.4" fill="#111"/><circle cx="62" cy="22" r="1.4" fill="#111"/>
+                <path d="M51 18 C 52 8, 65 8, 67 17 Z" fill="#FF2E4C" stroke="#111" stroke-width="2"/>
+                <rect x="50" y="16" width="18" height="4" rx="2" fill="#FFF" stroke="#111" stroke-width="1.6"/>
+                <circle cx="47" cy="13" r="3" fill="#FFF" stroke="#111" stroke-width="1.6"/>
+                <path d="M67 34 L 78 24" stroke="#FF2E4C" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="79" cy="23" r="3" fill="#FFF" stroke="#111" stroke-width="1.8"/>
+                <g transform="translate(148, 16)">
+                  <path d="M12 34 L 4 46 M28 34 L 38 43" stroke="#111" stroke-width="2.8" stroke-linecap="round"/>
+                  <rect x="8" y="20" width="26" height="14" rx="7" fill="#B87A3D" stroke="#111" stroke-width="2.5"/>
+                  <rect x="24" y="18" width="5" height="14" rx="2" fill="#30D158" stroke="#111" stroke-width="1.8"/>
+                  <circle cx="34" cy="16" r="8.5" fill="#B87A3D" stroke="#111" stroke-width="2.5"/>
+                  <path d="M31 8 L 27 -1 M29 4 L 24 3 M36 8 L 40 -1" stroke="#FFE066" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="36" cy="14" r="1.6" fill="#111"/>
+                  <circle cx="42" cy="17" r="4" fill="#FF2E4C" stroke="#111" stroke-width="1.6"/>
+                </g>
+              </g>
             </g>
-
-            <!-- Reindeer 2 (Lead Rudolph with Glowing Red Nose!) -->
-            <g transform="translate(210, 22)">
-              <!-- Galloping Legs -->
-              <path d="M12 34 L 4 46 M28 34 L 38 43" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Body & Head -->
-              <rect x="8" y="20" width="25" height="14" rx="7" fill="#B87A3D" stroke="#111111" stroke-width="2.4"/>
-              <!-- Festive Green Collar -->
-              <rect x="24" y="18" width="5" height="14" rx="2" fill="#30D158" stroke="#111111" stroke-width="1.8"/>
-              <circle cx="33" cy="16" r="8.5" fill="#B87A3D" stroke="#111111" stroke-width="2.4"/>
-              <!-- Antlers -->
-              <path d="M30 8 L 26 -1 M28 4 L 23 3 M35 8 L 39 -1" stroke="#FFE066" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="35" cy="14" r="1.6" fill="#111111"/>
-              <!-- Bright Glowing Rudolph Nose -->
-              <circle cx="41" cy="17" r="3.8" fill="#FF2E4C" stroke="#111111" stroke-width="1.6"/>
-              <circle cx="41" cy="17" r="7" fill="#FF2E4C" opacity="0.35"/>
+            <g stroke="#111" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="42" y="126" width="9" height="18" fill="#8B5A2B"/><polygon points="46.5,72 22,104 71,104" fill="#28CD41"/><polygon points="46.5,90 16,128 77,128" fill="#30D158"/><path d="M46.5 72 L 35 87 Q 46.5 91 58 87 Z" fill="#FFF"/>
+              <rect x="165" y="124" width="10" height="20" fill="#8B5A2B"/><polygon points="170,66 142,102 198,102" fill="#32D74B"/><polygon points="170,86 136,126 204,126" fill="#28CD41"/><path d="M170 66 L 157 83 Q 170 88 183 83 Z" fill="#FFF"/>
+              <rect x="310" y="126" width="9" height="18" fill="#8B5A2B"/><polygon points="314.5,74 290,106 339,106" fill="#28CD41"/><polygon points="314.5,92 284,128 345,128" fill="#30D158"/><path d="M314.5 74 L 303 89 Q 314.5 93 326 89 Z" fill="#FFF"/>
+              <rect x="455" y="124" width="10" height="20" fill="#8B5A2B"/><polygon points="460,68 432,104 488,104" fill="#30D158"/><polygon points="460,88 426,126 494,126" fill="#28CD41"/><path d="M460 68 L 447 85 Q 460 90 473 85 Z" fill="#FFF"/>
+              <rect x="575" y="126" width="9" height="18" fill="#8B5A2B"/><polygon points="579.5,72 555,104 604,104" fill="#28CD41"/><polygon points="579.5,90 549,128 610,128" fill="#32D74B"/><path d="M579.5 72 L 568 87 Q 579.5 91 591 87 Z" fill="#FFF"/>
             </g>
-          </g>
-        </g>
-
-        <!-- FOREGROUND DOODLE SNOWY PINE FOREST (Left, Centre, and Right Clusters) -->
-        <!-- Tree Helper Group 1 (Left Forest) -->
-        <g stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
-          <!-- Tall Pine 1 -->
-          <rect x="52" y="148" width="10" height="22" fill="#8B5A2B"/>
-          <polygon points="57,78 28,116 86,116" fill="#28CD41"/>
-          <polygon points="57,98 22,136 92,136" fill="#30D158"/>
-          <polygon points="57,118 16,154 98,154" fill="#28CD41"/>
-          <!-- Snow Caps on Branches -->
-          <path d="M57 78 L 44 95 Q 57 100 70 95 Z" fill="#FFFFFF"/>
-
-          <!-- Medium Pine 2 -->
-          <rect x="122" y="152" width="9" height="18" fill="#8B5A2B"/>
-          <polygon points="126.5,96 102,128 151,128" fill="#32D74B"/>
-          <polygon points="126.5,114 96,154 157,154" fill="#28CD41"/>
-          <path d="M126.5 96 L 115 111 Q 126.5 115 138 111 Z" fill="#FFFFFF"/>
-
-          <!-- Cute Doodle Snowman Beside Left Trees -->
-          <circle cx="205" cy="154" r="15" fill="#FFFFFF"/>
-          <circle cx="205" cy="133" r="11" fill="#FFFFFF"/>
-          <circle cx="202" cy="131" r="1.6" fill="#111111"/>
-          <circle cx="208" cy="131" r="1.6" fill="#111111"/>
-          <polygon points="205,133 214,135 205,137" fill="#FF6B00" stroke-width="1.5"/>
-          <rect x="195" y="142" width="20" height="4.5" rx="2" fill="#FF2E4C" stroke-width="1.6"/>
-        </g>
-
-        <!-- Tree Helper Group 2 (Centre-Left & Centre-Right Forest) -->
-        <g stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
-          <rect x="335" y="150" width="10" height="20" fill="#8B5A2B"/>
-          <polygon points="340,86 312,122 368,122" fill="#30D158"/>
-          <polygon points="340,106 306,152 374,152" fill="#28CD41"/>
-          <path d="M340 86 L 328 102 Q 340 106 352 102 Z" fill="#FFFFFF"/>
-
-          <rect x="462" y="146" width="11" height="24" fill="#8B5A2B"/>
-          <polygon points="467.5,72 436,112 499,112" fill="#28CD41"/>
-          <polygon points="467.5,94 430,132 505,132" fill="#32D74B"/>
-          <polygon points="467.5,114 424,152 511,152" fill="#28CD41"/>
-          <path d="M467.5 72 L 453 90 Q 467.5 95 482 90 Z" fill="#FFFFFF"/>
-
-          <rect x="655" y="150" width="10" height="20" fill="#8B5A2B"/>
-          <polygon points="660,88 632,124 688,124" fill="#30D158"/>
-          <polygon points="660,108 626,152 694,152" fill="#28CD41"/>
-          <path d="M660 88 L 648 104 Q 660 108 672 104 Z" fill="#FFFFFF"/>
-        </g>
-
-        <!-- Tree Helper Group 3 (Right Forest) -->
-        <g stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
-          <rect x="835" y="148" width="11" height="22" fill="#8B5A2B"/>
-          <polygon points="840.5,76 810,114 871,114" fill="#28CD41"/>
-          <polygon points="840.5,96 804,134 877,134" fill="#30D158"/>
-          <polygon points="840.5,116 798,154 883,154" fill="#28CD41"/>
-          <path d="M840.5 76 L 827 93 Q 840.5 98 854 93 Z" fill="#FFFFFF"/>
-
-          <rect x="975" y="152" width="9" height="18" fill="#8B5A2B"/>
-          <polygon points="979.5,94 954,126 1005,126" fill="#32D74B"/>
-          <polygon points="979.5,112 948,152 1011,152" fill="#28CD41"/>
-          <path d="M979.5 94 L 968 109 Q 979.5 113 991 109 Z" fill="#FFFFFF"/>
-
-          <rect x="1115" y="146" width="11" height="24" fill="#8B5A2B"/>
-          <polygon points="1120.5,74 1090,112 1151,112" fill="#28CD41"/>
-          <polygon points="1120.5,96 1084,134 1157,134" fill="#30D158"/>
-          <polygon points="1120.5,116 1078,154 1163,154" fill="#28CD41"/>
-          <path d="M1120.5 74 L 1107 91 Q 1120.5 96 1134 91 Z" fill="#FFFFFF"/>
-        </g>
-
-        <!-- Foreground Crisp Snowdrift Ground -->
-        <path d="M-20 166 Q 140 146, 320 164 T 680 160 T 1020 165 T 1220 158 L 1220 195 L -20 195 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.8"/>
-
-        <!-- Falling Doodle Snowflakes Across the Whole Scene -->
-        <g class="snow-fall-1" fill="#FFFFFF" stroke="#111111" stroke-width="1.2">
-          <circle cx="85" cy="18" r="3.5"/><circle cx="240" cy="42" r="3"/><circle cx="415" cy="15" r="3.8"/>
-          <circle cx="590" cy="36" r="3"/><circle cx="780" cy="18" r="3.5"/><circle cx="955" cy="40" r="3.2"/>
-          <circle cx="1140" cy="22" r="3.6"/>
-        </g>
-        <g class="snow-fall-2" fill="#D9FF3D" stroke="#111111" stroke-width="1">
-          <circle cx="165" cy="64" r="2.6"/><circle cx="360" cy="52" r="2.8"/><circle cx="545" cy="70" r="2.5"/>
-          <circle cx="710" cy="58" r="2.8"/><circle cx="885" cy="66" r="2.6"/><circle cx="1045" cy="50" r="2.8"/>
-        </g>
-      </svg>
-    `;
-  })();
-</script>
-<style>
-  /* Lock the Santa banner back to a compact horizontal strip */
-  .bento-bottom > .q-tile:first-child {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    height: 145px !important;
-    max-height: 145px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-    position: relative !important;
-  }
-
-  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 145px !important;
-    max-height: 145px !important;
-    display: block !important;
-  }
-
-  /* Make Santa & his reindeer much larger and cross cleanly across the zoomed frame */
-  @keyframes sleighFlyAcross {
-    0% { transform: translateX(-280px) scale(1.55); }
-    100% { transform: translateX(680px) scale(1.55); }
-  }
-
-  @keyframes sleighBobUpDown {
-    0%, 100% { transform: translateY(-14px) rotate(-3deg); }
-    50% { transform: translateY(-2px) rotate(3deg); }
-  }
-</style>
-
-<script>
-  (function () {
-    const svg = document.querySelector('.bento-bottom > .q-tile:first-child svg.karay-sleigh-scene');
-    if (svg) {
-      // Tighten the viewBox so Santa, the reindeer, and the snowy trees fill the compact frame at 2x size
-      svg.setAttribute('viewBox', '0 0 640 165');
-    }
-  })();
-</script>
-<style>
-  /* 1. Stretch the Santa Sleigh banner across the ENTIRE row at a clean 160px height */
-  .bento-bottom {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    width: 100% !important;
-  }
-
-  .bento-bottom > .q-tile:first-child {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    height: 160px !important;
-    max-height: 160px !important;
-    padding: 0 !important;
-    border-radius: 20px !important;
-    border: 2px solid #ffffff !important;
-    overflow: hidden !important;
-    position: relative !important;
-  }
-
-  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 160px !important;
-    display: block !important;
-  }
-
-  /* Make Santa & Reindeer 2.5x larger so they stand out clearly */
-  @keyframes sleighFlyAcross {
-    0% { transform: translateX(-260px) scale(2.1); }
-    100% { transform: translateX(680px) scale(2.1); }
-  }
-
-  @keyframes sleighBobUpDown {
-    0%, 100% { transform: translateY(-22px) rotate(-3deg); }
-    50% { transform: translateY(-10px) rotate(3deg); }
-  }
-
-  /* 2. Shrink the giant gaming doodle banner back to its compact horizontal size & crop out the phone clock bar */
-  #karay-doodle-outline-wrap {
-    max-width: 1360px !important;
-    width: 100% !important;
-    padding: 0 1.5rem 2rem !important;
-    display: flex !important;
-    justify-content: center !important;
-  }
-
-  #karay-doodle-box {
-    width: min(880px, 100%) !important;
-    height: 220px !important;
-    max-height: 220px !important;
-    border-radius: 20px !important;
-    border: 2px solid #ffffff !important;
-    overflow: hidden !important;
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  #karay-doodle-box img.karay-banner-art {
-    width: 220px !important;
-    height: 880px !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center 52% !important;
-    transform: rotate(90deg) scale(1.16) !important;
-    flex-shrink: 0 !important;
-  }
-</style>
-
-<script>
-  (function () {
-    const svg = document.querySelector('.bento-bottom > .q-tile:first-child svg.karay-sleigh-scene');
-    if (svg) {
-      svg.setAttribute('viewBox', '0 0 640 160');
-    }
-  })();
-</script>
-<style>
-  /* 1. Stretch the Santa sleigh strip across the full width at 165px tall */
-  .bento-bottom {
-    display: block !important;
-    width: 100% !important;
-  }
-
-  .bento-bottom > .q-tile:first-child {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 165px !important;
-    max-height: 165px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border-radius: 20px !important;
-    border: 2px solid #ffffff !important;
-    overflow: hidden !important;
-    position: relative !important;
-  }
-
-  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 165px !important;
-    display: block !important;
-  }
-
-  /* Make Santa & Rudolph much larger inside the compact 165px strip */
-  @keyframes sleighFlyAcross {
-    0% { transform: translateX(-240px) scale(2.2); }
-    100% { transform: translateX(700px) scale(2.2); }
-  }
-
-  @keyframes sleighBobUpDown {
-    0%, 100% { transform: translateY(-24px) rotate(-3deg); }
-    50% { transform: translateY(-10px) rotate(3deg); }
-  }
-
-  /* 2. Shrink the giant gaming doodle back down to a compact 860x210 horizontal banner */
-  #karay-doodle-outline-wrap {
-    max-width: 1360px !important;
-    width: 100% !important;
-    padding: 0 1.5rem 2rem !important;
-    display: flex !important;
-    justify-content: center !important;
-  }
-
-  #karay-doodle-box {
-    width: min(860px, 100%) !important;
-    height: 210px !important;
-    max-height: 210px !important;
-    border-radius: 20px !important;
-    border: 2px solid #ffffff !important;
-    overflow: hidden !important;
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  #karay-doodle-box img.karay-banner-art {
-    width: 210px !important;
-    height: 860px !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center 52% !important;
-    transform: rotate(90deg) scale(1.22) !important;
-    flex-shrink: 0 !important;
-  }
-</style>
-
-<script>
-  (function () {
-    const svg = document.querySelector('.bento-bottom > .q-tile:first-child svg.karay-sleigh-scene');
-    if (svg) {
-      svg.setAttribute('viewBox', '0 0 640 165');
-    }
-  })();
-</script>
-<script>
-  window.addEventListener('DOMContentLoaded', function () {
-    // 1. Force the Santa Sleigh box across the ENTIRE row at 165px tall
-    const bottomRow = document.querySelector('.bento-bottom');
-    if (bottomRow) {
-      bottomRow.style.setProperty('display', 'block', 'important');
-      bottomRow.style.setProperty('width', '100%', 'important');
-    }
-
-    const santaBox = document.querySelector('.bento-bottom > .q-tile:first-child');
-    if (santaBox) {
-      santaBox.style.setProperty('display', 'block', 'important');
-      santaBox.style.setProperty('width', '100%', 'important');
-      santaBox.style.setProperty('max-width', '100%', 'important');
-      santaBox.style.setProperty('height', '165px', 'important');
-      santaBox.style.setProperty('max-height', '165px', 'important');
-      santaBox.style.setProperty('padding', '0', 'important');
-      santaBox.style.setProperty('overflow', 'hidden', 'important');
-      santaBox.style.setProperty('position', 'relative', 'important');
-
-      const svg = santaBox.querySelector('svg');
-      if (svg) {
-        svg.setAttribute('viewBox', '0 0 640 165');
-        svg.style.setProperty('position', 'absolute', 'important');
-        svg.style.setProperty('top', '0', 'important');
-        svg.style.setProperty('left', '0', 'important');
-        svg.style.setProperty('width', '100%', 'important');
-        svg.style.setProperty('height', '165px', 'important');
+            <path d="M-10 140 Q 160 126, 320 138 T 650 134 L 650 170 L -10 170 Z" fill="#FFFFFF" stroke="#111" stroke-width="2.5"/>
+            <g class="snow-fall" fill="#FFFFFF">
+              <circle cx="60" cy="15" r="3"/><circle cx="150" cy="35" r="2.5"/><circle cx="250" cy="12" r="3.2"/><circle cx="370" cy="30" r="2.8"/><circle cx="490" cy="16" r="3"/><circle cx="600" cy="38" r="2.6"/>
+            </g>
+          </svg>
+        `;
       }
-    }
 
-    // 2. Force the giant gaming doodle back down to a compact 860x210 horizontal strip
-    const doodleWrap = document.getElementById('karay-doodle-outline-wrap');
-    if (doodleWrap) {
-      doodleWrap.style.setProperty('display', 'flex', 'important');
-      doodleWrap.style.setProperty('justify-content', 'center', 'important');
-      doodleWrap.style.setProperty('width', '100%', 'important');
-      doodleWrap.style.setProperty('padding', '0 1.5rem 2rem', 'important');
-    }
+      let bagCount = 0;
+      const bagCounter = document.getElementById('bag-counter');
+      const toast = document.getElementById('toast');
+      let toastTimer;
 
-    const doodleBox = document.getElementById('karay-doodle-box');
-    if (doodleBox) {
-      doodleBox.style.setProperty('width', 'min(860px, 100%)', 'important');
-      doodleBox.style.setProperty('height', '210px', 'important');
-      doodleBox.style.setProperty('max-height', '210px', 'important');
-      doodleBox.style.setProperty('overflow', 'hidden', 'important');
-      doodleBox.style.setProperty('display', 'flex', 'important');
-      doodleBox.style.setProperty('align-items', 'center', 'important');
-      doodleBox.style.setProperty('justify-content', 'center', 'important');
-
-      const img = doodleBox.querySelector('img');
-      if (img) {
-        img.style.setProperty('width', '860px', 'important');
-        img.style.setProperty('height', '210px', 'important');
-        img.style.setProperty('max-width', 'none', 'important');
-        img.style.setProperty('max-height', 'none', 'important');
-        img.style.setProperty('object-fit', 'cover', 'important');
-        img.style.setProperty('object-position', 'center 58%', 'important');
-        img.style.setProperty('transform', 'scale(1.12)', 'important');
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
       }
-    }
-  });
-</script>
-<script>
-  (function fixKarayBanners() {
-    // 1. Force the Santa Sleigh box across the ENTIRE row at 165px tall
-    var bottomRow = document.querySelector('.bento-bottom');
-    if (bottomRow) {
-      bottomRow.style.setProperty('display', 'block', 'important');
-      bottomRow.style.setProperty('width', '100%', 'important');
-    }
 
-    var santaBox = document.querySelector('.bento-bottom > .q-tile:first-child');
-    if (santaBox) {
-      santaBox.style.setProperty('display', 'block', 'important');
-      santaBox.style.setProperty('width', '100%', 'important');
-      santaBox.style.setProperty('max-width', '100%', 'important');
-      santaBox.style.setProperty('height', '165px', 'important');
-      santaBox.style.setProperty('max-height', '165px', 'important');
-      santaBox.style.setProperty('padding', '0', 'important');
-      santaBox.style.setProperty('overflow', 'hidden', 'important');
-      santaBox.style.setProperty('position', 'relative', 'important');
-
-      var svg = santaBox.querySelector('svg');
-      if (svg) {
-        svg.setAttribute('viewBox', '0 0 640 165');
-        svg.style.setProperty('position', 'absolute', 'important');
-        svg.style.setProperty('top', '0', 'important');
-        svg.style.setProperty('left', '0', 'important');
-        svg.style.setProperty('width', '100%', 'important');
-        svg.style.setProperty('height', '165px', 'important');
+      function addToBag(name) {
+        bagCount += 1;
+        if (bagCounter) bagCounter.textContent = `Bag (${bagCount})`;
+        showToast(`⚡ Added ${name} to bag`);
       }
-    }
 
-    // 2. Force the giant gaming doodle back down to a compact 860x210 horizontal strip
-    var doodleWrap = document.getElementById('karay-doodle-outline-wrap');
-    if (doodleWrap) {
-      doodleWrap.style.setProperty('display', 'flex', 'important');
-      doodleWrap.style.setProperty('justify-content', 'center', 'important');
-      doodleWrap.style.setProperty('width', '100%', 'important');
-      doodleWrap.style.setProperty('padding', '0 1.5rem 2rem', 'important');
-    }
+      document.querySelectorAll('[data-add]').forEach((el) => {
+        el.addEventListener('click', () => addToBag(el.dataset.add));
+      });
+      document.querySelectorAll('.bag-btn').forEach((btn) => {
+        btn.addEventListener('click', () => addToBag(btn.dataset.item));
+      });
+    })();
+  </script>
+</body>
+</html>
 
-    var doodleBox = document.getElementById('karay-doodle-box');
-    if (doodleBox) {
-      doodleBox.style.setProperty('width', 'min(860px, 100%)', 'important');
-      doodleBox.style.setProperty('height', '210px', 'important');
-      doodleBox.style.setProperty('max-height', '210px', 'important');
-      doodleBox.style.setProperty('overflow', 'hidden', 'important');
-      doodleBox.style.setProperty('display', 'flex', 'important');
-      doodleBox.style.setProperty('align-items', 'center', 'important');
-      doodleBox.style.setProperty('justify-content', 'center', 'important');
-
-      var img = doodleBox.querySelector('img');
-      if (img) {
-        img.style.setProperty('width', '860px', 'important');
-        img.style.setProperty('height', '210px', 'important');
-        img.style.setProperty('max-width', 'none', 'important');
-        img.style.setProperty('max-height', 'none', 'important');
-        img.style.setProperty('object-fit', 'cover', 'important');
-        img.style.setProperty('object-position', 'center 58%', 'important');
-        img.style.setProperty('transform', 'scale(1.12)', 'important');
-      }
-    }
-
-    if (!window._karayRetries) window._karayRetries = 0;
-    if (window._karayRetries < 10) {
-      window._karayRetries++;
-      setTimeout(fixKarayBanners, 300);
-    }
-  })();
-</script>
-<script>
-  (function fixKarayBanners() {
-    // 1. Force the Santa Sleigh box across the ENTIRE row at 165px tall
-    var bottomRow = document.querySelector('.bento-bottom');
-    if (bottomRow) {
-      bottomRow.style.setProperty('display', 'block', 'important');
-      bottomRow.style.setProperty('width', '100%', 'important');
-    }
-
-    var santaBox = document.querySelector('.bento-bottom > .q-tile:first-child');
-    if (santaBox) {
-      santaBox.style.setProperty('display', 'block', 'important');
-      santaBox.style.setProperty('width', '100%', 'important');
-      santaBox.style.setProperty('max-width', '100%', 'important');
-      santaBox.style.setProperty('height', '165px', 'important');
-      santaBox.style.setProperty('max-height', '165px', 'important');
-      santaBox.style.setProperty('padding', '0', 'important');
-      santaBox.style.setProperty('overflow', 'hidden', 'important');
-      santaBox.style.setProperty('position', 'relative', 'important');
-
-      var svg = santaBox.querySelector('svg');
-      if (svg) {
-        svg.setAttribute('viewBox', '0 0 640 165');
-        svg.style.setProperty('position', 'absolute', 'important');
-        svg.style.setProperty('top', '0', 'important');
-        svg.style.setProperty('left', '0', 'important');
-        svg.style.setProperty('width', '100%', 'important');
-        svg.style.setProperty('height', '165px', 'important');
-      }
-    }
-
-    // 2. Force the giant gaming doodle back down to a compact 860x210 horizontal strip
-    var doodleWrap = document.getElementById('karay-doodle-outline-wrap');
-    if (doodleWrap) {
-      doodleWrap.style.setProperty('display', 'flex', 'important');
-      doodleWrap.style.setProperty('justify-content', 'center', 'important');
-      doodleWrap.style.setProperty('width', '100%', 'important');
-      doodleWrap.style.setProperty('padding', '0 1.5rem 2rem', 'important');
-    }
-
-    var doodleBox = document.getElementById('karay-doodle-box');
-    if (doodleBox) {
-      doodleBox.style.setProperty('width', 'min(860px, 100%)', 'important');
-      doodleBox.style.setProperty('height', '210px', 'important');
-      doodleBox.style.setProperty('max-height', '210px', 'important');
-      doodleBox.style.setProperty('overflow', 'hidden', 'important');
-      doodleBox.style.setProperty('display', 'flex', 'important');
-      doodleBox.style.setProperty('align-items', 'center', 'important');
-      doodleBox.style.setProperty('justify-content', 'center', 'important');
-
-      var img = doodleBox.querySelector('img');
-      if (img) {
-        img.style.setProperty('width', '860px', 'important');
-        img.style.setProperty('height', '210px', 'important');
-        img.style.setProperty('max-width', 'none', 'important');
-        img.style.setProperty('max-height', 'none', 'important');
-        img.style.setProperty('object-fit', 'cover', 'important');
-        img.style.setProperty('object-position', 'center 58%', 'important');
-        img.style.setProperty('transform', 'scale(1.12)', 'important');
-      }
-    }
-
-    if (!window._karayRetries) window._karayRetries = 0;
-    if (window._karayRetries < 10) {
-      window._karayRetries++;
-      setTimeout(fixKarayBanners, 300);
-    }
-  })();
-</script>
+      
