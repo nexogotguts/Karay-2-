@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KARAY — Tech Hardware & Holiday Flash Drops</title>
+  <title>KARAY — Tech Hardware & Flash Deals</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
@@ -14,15 +14,15 @@
       --surface-2: #181820;
       --ink: #ffffff;
       --muted: #a6a6b2;
-      --accent: #d9ff3d;      /* Electric lime */
+      --accent: #d9ff3d;      /* Electric lime pop */
       --accent-ink: #070709;
-      --coral: #ff4d2d;       /* Flash sale coral */
-      --cyan: #3df5ff;        /* Cyber cyan */
+      --coral: #ff4d2d;       /* Flash sale pill */
+      --cyan: #3df5ff;        /* Secondary tech glow */
       --border: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-y: auto; }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
@@ -30,7 +30,6 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       line-height: 1.45;
       overflow-x: hidden;
-      min-height: 100vh;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -154,12 +153,12 @@
     .btn-accent:hover { transform: translateY(-2px); }
 
     /* ==========================================================
-       TECH BENTO FRONT BANNER
+       TECH BENTO FRONT BANNER (Inspired by your layout)
        ========================================================== */
     .bento-wrap {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 1.5rem 1.5rem 2.2rem;
+      padding: 1.5rem 1.5rem 2.5rem;
     }
 
     /* Top 4-Card Showcase Row */
@@ -181,14 +180,25 @@
       justify-content: space-between;
       overflow: hidden;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      animation: cardEntrance 0.65s ease backwards;
+    }
+
+    .b-card:nth-child(2) { animation-delay: 0.08s; }
+    .b-card:nth-child(3) { animation-delay: 0.16s; }
+    .b-card:nth-child(4) { animation-delay: 0.24s; }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .b-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       border-color: var(--accent);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(217, 255, 61, 0.12);
     }
 
+    /* Shimmer sweep across cards on hover */
     .b-card::before {
       content: "";
       position: absolute;
@@ -202,19 +212,19 @@
     .b-card:hover::before { transform: translateX(120%); }
 
     .b-head h2 {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
     .b-head p {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-top: 0.25rem;
     }
 
-    /* Card 1: Monochrome Vault Pass */
+    /* Card 1: High-Contrast White/Black Gift & Credits Card */
     .b-card-mono {
       background: #ffffff;
       color: #070709;
@@ -256,8 +266,8 @@
       z-index: 1;
     }
 
-    .b-card-mono:hover .pass-dark { transform: rotate(-9deg) translateY(-36px) scale(1.03); }
-    .b-card-mono:hover .pass-lime { transform: rotate(8deg) translateY(44px) scale(1.03); }
+    .b-card-mono:hover .pass-dark { transform: rotate(-9deg) translateY(-38px) scale(1.03); }
+    .b-card-mono:hover .pass-lime { transform: rotate(8deg) translateY(46px) scale(1.03); }
 
     .pass-code {
       font-family: "JetBrains Mono", monospace;
@@ -268,7 +278,7 @@
       margin-bottom: 0.35rem;
     }
 
-    .pass-title { font-size: 1.22rem; display: block; }
+    .pass-title { font-size: 1.25rem; display: block; }
 
     /* 2x2 Sub-grids inside Cards 2 & 3 */
     .mini-grid {
@@ -297,15 +307,17 @@
     }
 
     .hw-icon {
-      height: 66px;
+      height: 68px;
       border-radius: 10px;
       background: radial-gradient(circle at 30% 25%, #2b2b38, #0c0c10);
       display: grid;
       place-items: center;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 700;
       color: #fff;
+      position: relative;
+      overflow: hidden;
     }
 
     .hw-icon.light {
@@ -327,11 +339,17 @@
       padding: 0.2rem 0.5rem;
       border-radius: 6px;
       letter-spacing: 0.04em;
+      animation: badgePop 2.6s ease-in-out infinite;
     }
 
     .deal-pill.lime {
       background: var(--accent);
       color: #070709;
+    }
+
+    @keyframes badgePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     .mini-label {
@@ -371,7 +389,7 @@
       padding-bottom: 0.6rem;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.65rem;
-      font-weight: 800;
+      font-weight: 700;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -387,7 +405,6 @@
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 1rem;
-      margin-bottom: 1.25rem;
     }
 
     .q-tile {
@@ -422,14 +439,16 @@
     }
 
     .q-visual {
-      height: 78px;
+      height: 84px;
       border-radius: 12px;
       background: var(--surface-2);
       display: grid;
       place-items: center;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
     }
 
     .q-tile.highlight {
@@ -440,65 +459,6 @@
 
     .q-tile.highlight small { color: #1c1c22; }
     .q-tile.highlight .q-visual { background: #070709; color: var(--accent); }
-
-    /* ==========================================================
-       THIN CENTRE-BOTTOM COLOURFUL CHRISTMAS TECH MEGA DOODLE
-       Positioned directly in the drawn box below Cards 2 & 3
-       ========================================================== */
-    .doodle-slot-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.1rem;
-    }
-
-    .mega-doodle-banner {
-      grid-column: 2 / 4; /* Aligns squarely under the middle two columns */
-      position: relative;
-      height: 112px;      /* Thin horizontal strip matching your sketch */
-      border-radius: 18px;
-      background: #0d0d13;
-      border: 2px solid #ffffff;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 0 3px #070709, 0 0 22px rgba(217, 255, 61, 0.22);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .mega-doodle-banner:hover {
-      transform: translateY(-3px) scale(1.012);
-      border-color: var(--accent);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85), 0 0 28px rgba(217, 255, 61, 0.35);
-    }
-
-    .mega-doodle-banner svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Diverse Cartoon & Ink-Art Animations */
-    .anim-float { animation: dFloat 2.8s ease-in-out infinite; transform-origin: center; }
-    .anim-float-alt { animation: dFloat 3.1s ease-in-out 0.7s infinite; transform-origin: center; }
-    .anim-tilt { animation: dTilt 2.4s ease-in-out infinite; transform-origin: bottom center; }
-    .anim-pulse { animation: dPulse 1.4s ease-in-out infinite alternate; transform-origin: center; }
-    .anim-spin { animation: dSpin 11s linear infinite; transform-origin: center; }
-
-    @keyframes dFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3.5px); }
-    }
-    @keyframes dTilt {
-      0%, 100% { transform: rotate(-3.5deg); }
-      50% { transform: rotate(3.5deg); }
-    }
-    @keyframes dPulse {
-      from { opacity: 0.45; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1.12); }
-    }
-    @keyframes dSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
 
     /* Live Ticker */
     .marquee {
@@ -526,7 +486,7 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Scrollable Catalog Section Below */
+    /* Full Store Catalog Below */
     .section {
       max-width: 1360px;
       margin: 0 auto;
@@ -630,8 +590,6 @@
     @media (max-width: 1120px) {
       .bento-top { grid-template-columns: repeat(2, 1fr); }
       .bento-bottom { grid-template-columns: repeat(3, 1fr); }
-      .doodle-slot-row { grid-template-columns: 1fr; }
-      .mega-doodle-banner { grid-column: 1 / -1; height: 124px; }
     }
 
     @media (max-width: 680px) {
@@ -649,9 +607,9 @@
 
       <div class="sub-strip">
         <a href="#deals">Flash Drops</a>
-        <a href="#holiday-doodle">Holiday Drop</a>
-        <a href="#catalog">Audio Lab</a>
-        <a href="#catalog">GaN Power</a>
+        <a href="#audio">Audio Lab</a>
+        <a href="#power">GaN Power</a>
+        <a href="#desk">Desk Rig</a>
         <a href="#catalog">All Gear</a>
       </div>
 
@@ -670,7 +628,7 @@
     <section class="bento-wrap" id="deals" aria-label="Karay Tech Deals Showcase">
       <!-- Top 4 Feature Boxes -->
       <div class="bento-top">
-        <!-- Box 1: Monochrome Vault Pass -->
+        <!-- Box 1: Monochrome Gift/Credit Pass -->
         <article class="b-card b-card-mono">
           <div class="b-head">
             <h2>Load up on Karay Gear Credits</h2>
@@ -718,11 +676,53 @@
           </div>
         </article>
 
-        <!-- Box 3: Zero-lag desk upgrades -->
+        <!-- Box 3: Last-Minute Tech Bundles -->
         <article class="b-card">
           <div class="b-head">
             <h2>Zero-lag desk upgrades</h2>
             <p>Curated starter kits ready to ship</p>
           </div>
           <div class="mini-grid">
-            <div class="mini-tile" data-ad
+            <div class="mini-tile" data-add="Creator Mic Arm Kit">
+              <div class="hw-icon">MIC-X1</div>
+              <span class="deal-pill lime">Save £45</span>
+              <span class="mini-label">Stream Bundle</span>
+            </div>
+            <div class="mini-tile" data-add="NVMe 2TB Pocket SSD">
+              <div class="hw-icon light">2TB NVMe</div>
+              <span class="deal-pill">31% off</span>
+              <span class="mini-label">Pocket Drive</span>
+            </div>
+            <div class="mini-tile" data-add="Braided Kevlar Cable Pack">
+              <div class="hw-icon lime">240W LINK</div>
+              <span class="deal-pill lime">2-Pack</span>
+              <span class="mini-label">240W Cords</span>
+            </div>
+            <div class="mini-tile" data-add="OLED Desk Clock">
+              <div class="hw-icon">MATRIX-01</div>
+              <span class="deal-pill">22% off</span>
+              <span class="mini-label">Pixel Display</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Box 4: New Hardware Lineup -->
+        <article class="b-card b-card-lineup">
+          <div class="b-head">
+            <h2>The Series-04 lineup is live</h2>
+            <p>Anodised finishes. Precision milled.</p>
+          </div>
+          <div class="lineup-stage">
+            <div class="slab slab-1">WHT</div>
+            <div class="slab slab-2">BLK</div>
+            <div class="slab slab-3">LIME</div>
+            <div class="slab slab-4">ICE</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom 6-Tile Quick Strip -->
+      <div class="bento-bottom">
+        <div class="q-tile" data-add="Karay Telemetry Watch">
+          <div>
+            <h3>Picked for your rig</h
