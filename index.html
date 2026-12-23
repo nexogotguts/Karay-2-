@@ -2106,3 +2106,72 @@
     }
   })();
 </script>
+<script>
+  (function fixKarayBanners() {
+    // 1. Force the Santa Sleigh box across the ENTIRE row at 165px tall
+    var bottomRow = document.querySelector('.bento-bottom');
+    if (bottomRow) {
+      bottomRow.style.setProperty('display', 'block', 'important');
+      bottomRow.style.setProperty('width', '100%', 'important');
+    }
+
+    var santaBox = document.querySelector('.bento-bottom > .q-tile:first-child');
+    if (santaBox) {
+      santaBox.style.setProperty('display', 'block', 'important');
+      santaBox.style.setProperty('width', '100%', 'important');
+      santaBox.style.setProperty('max-width', '100%', 'important');
+      santaBox.style.setProperty('height', '165px', 'important');
+      santaBox.style.setProperty('max-height', '165px', 'important');
+      santaBox.style.setProperty('padding', '0', 'important');
+      santaBox.style.setProperty('overflow', 'hidden', 'important');
+      santaBox.style.setProperty('position', 'relative', 'important');
+
+      var svg = santaBox.querySelector('svg');
+      if (svg) {
+        svg.setAttribute('viewBox', '0 0 640 165');
+        svg.style.setProperty('position', 'absolute', 'important');
+        svg.style.setProperty('top', '0', 'important');
+        svg.style.setProperty('left', '0', 'important');
+        svg.style.setProperty('width', '100%', 'important');
+        svg.style.setProperty('height', '165px', 'important');
+      }
+    }
+
+    // 2. Force the giant gaming doodle back down to a compact 860x210 horizontal strip
+    var doodleWrap = document.getElementById('karay-doodle-outline-wrap');
+    if (doodleWrap) {
+      doodleWrap.style.setProperty('display', 'flex', 'important');
+      doodleWrap.style.setProperty('justify-content', 'center', 'important');
+      doodleWrap.style.setProperty('width', '100%', 'important');
+      doodleWrap.style.setProperty('padding', '0 1.5rem 2rem', 'important');
+    }
+
+    var doodleBox = document.getElementById('karay-doodle-box');
+    if (doodleBox) {
+      doodleBox.style.setProperty('width', 'min(860px, 100%)', 'important');
+      doodleBox.style.setProperty('height', '210px', 'important');
+      doodleBox.style.setProperty('max-height', '210px', 'important');
+      doodleBox.style.setProperty('overflow', 'hidden', 'important');
+      doodleBox.style.setProperty('display', 'flex', 'important');
+      doodleBox.style.setProperty('align-items', 'center', 'important');
+      doodleBox.style.setProperty('justify-content', 'center', 'important');
+
+      var img = doodleBox.querySelector('img');
+      if (img) {
+        img.style.setProperty('width', '860px', 'important');
+        img.style.setProperty('height', '210px', 'important');
+        img.style.setProperty('max-width', 'none', 'important');
+        img.style.setProperty('max-height', 'none', 'important');
+        img.style.setProperty('object-fit', 'cover', 'important');
+        img.style.setProperty('object-position', 'center 58%', 'important');
+        img.style.setProperty('transform', 'scale(1.12)', 'important');
+      }
+    }
+
+    if (!window._karayRetries) window._karayRetries = 0;
+    if (window._karayRetries < 10) {
+      window._karayRetries++;
+      setTimeout(fixKarayBanners, 300);
+    }
+  })();
+</script>
