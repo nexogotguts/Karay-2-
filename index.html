@@ -1423,3 +1423,83 @@
     transform: rotate(90deg) scale(1.08) !important;
   }
 </style>
+<link rel="preconnect" href="https://googleapis.com" />
+<link rel="preconnect" href="https://gstatic.com" crossorigin />
+<link href="https://googleapis.com" rel="stylesheet" />
+
+<style>
+  /* Stretch "Picked for your rig" across the full row */
+  .bento-bottom > .q-tile:first-child {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    padding: 1.5rem 2rem !important;
+    background: radial-gradient(circle at 50% 50%, #1c1c28 0%, #09090d 100%) !important;
+    border: 2px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), inset 0 0 36px rgba(217, 255, 61, 0.08) !important;
+    overflow: hidden !important;
+  }
+
+  .bento-bottom > .q-tile:first-child .q-visual {
+    height: auto !important;
+    min-height: 115px !important;
+    padding: 0.75rem 1rem !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px dashed rgba(255, 255, 255, 0.16) !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Huge, Bold, Popping Animated Rainbow Pacifico Text */
+  .karay-rainbow-sale {
+    font-family: "Pacifico", cursive !important;
+    font-weight: 900 !important;
+    font-size: clamp(3.2rem, 7.5vw, 5.8rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.02em !important;
+    padding: 0.15em 0.35em !important;
+    display: inline-block !important;
+    background: linear-gradient(
+      90deg,
+      #ff2e4c,
+      #ff9f0a,
+      #ffd60a,
+      #30d158,
+      #3df5ff,
+      #5e5ce6,
+      #ff375f,
+      #ff2e4c
+    ) !important;
+    background-size: 250% 100% !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28) !important;
+    filter: drop-shadow(0 6px 0 #000000) drop-shadow(0 0 22px rgba(255, 94, 176, 0.45)) !important;
+    animation: karayRainbowFlow 3s linear infinite, karaySalePop 1.8s ease-in-out infinite !important;
+  }
+
+  @keyframes karayRainbowFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 250% 50%; }
+  }
+
+  @keyframes karaySalePop {
+    0%, 100% { transform: scale(1) rotate(-1.5deg); }
+    50% { transform: scale(1.07) rotate(1.5deg); }
+  }
+</style>
+
+<script>
+  (function () {
+    const pickedTile = document.querySelector('.bento-bottom > .q-tile:first-child');
+    if (pickedTile) {
+      pickedTile.dataset.add = '90% Off Flash Doorbuster';
+      const visual = pickedTile.querySelector('.q-visual');
+      if (visual) {
+        visual.innerHTML = '<span class="karay-rainbow-sale">90% Off!</span>';
+      }
+    }
+  })();
+</script>
