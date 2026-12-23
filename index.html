@@ -1503,3 +1503,267 @@
     }
   })();
 </script>
+<style>
+  /* Clear padding and turn the full-width "Picked for your rig" box into a pure snowy doodle canvas */
+  .bento-bottom > .q-tile:first-child {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    height: 190px !important;
+    padding: 0 !important;
+    border-radius: 22px !important;
+    border: 2.5px solid #ffffff !important;
+    background: #0b1021 !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75) !important;
+    overflow: hidden !important;
+    position: relative !important;
+    display: block !important;
+  }
+
+  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+
+  /* Santa & Reindeer Sleigh flying left-to-right while bobbing up and down */
+  .sleigh-flight-path {
+    animation: sleighFlyAcross 13s linear infinite;
+  }
+
+  .sleigh-bob-wave {
+    animation: sleighBobUpDown 2.1s ease-in-out infinite;
+  }
+
+  @keyframes sleighFlyAcross {
+    0% { transform: translateX(-340px); }
+    100% { transform: translateX(1260px); }
+  }
+
+  @keyframes sleighBobUpDown {
+    0%, 100% { transform: translateY(-9px) rotate(-3deg); }
+    50% { transform: translateY(11px) rotate(3deg); }
+  }
+
+  /* Gentle falling snow layers */
+  .snow-fall-1 { animation: snowDrift1 6s linear infinite; }
+  .snow-fall-2 { animation: snowDrift2 9s linear infinite; }
+
+  @keyframes snowDrift1 {
+    0% { transform: translateY(-20px) translateX(0px); }
+    100% { transform: translateY(190px) translateX(18px); }
+  }
+
+  @keyframes snowDrift2 {
+    0% { transform: translateY(-20px) translateX(0px); }
+    100% { transform: translateY(190px) translateX(-16px); }
+  }
+
+  /* Twinkling doodle stars */
+  .star-twinkle {
+    animation: starTwinkle 1.6s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+
+  @keyframes starTwinkle {
+    from { opacity: 0.35; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1.15); }
+  }
+</style>
+
+<script>
+  (function () {
+    const rigBox = document.querySelector('.bento-bottom > .q-tile:first-child');
+    if (!rigBox) return;
+
+    rigBox.dataset.add = 'Karay North Pole Tech Express';
+    rigBox.title = 'Santa Express — Tap to bag Holiday Surprise!';
+
+    // Completely empties the box (including "Picked for your rig") and injects the animated doodle scene
+    rigBox.innerHTML = `
+      <svg class="karay-sleigh-scene" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://w3.org" role="img" aria-label="Animated doodle snowy forest with Santa flying in his sleigh">
+        <defs>
+          <!-- Sketchy Crosshatch Pattern for Snowy Hills & Trees -->
+          <pattern id="doodleHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#18223F" stroke-width="1.4"/>
+          </pattern>
+          <linearGradient id="nightSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#090D1C"/>
+            <stop offset="65%" stop-color="#141E3C"/>
+            <stop offset="100%" stop-color="#22315E"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Hand-Inked Midnight Winter Sky -->
+        <rect width="1200" height="190" fill="url(#nightSkyGrad)"/>
+
+        <!-- Doodle Crescent Moon & Hand-Drawn Stars -->
+        <g stroke="#111111" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M1070 24 C 1052 28, 1046 50, 1060 64 C 1072 75, 1092 73, 1102 60 C 1086 64, 1072 52, 1074 36 C 1075 30, 1073 26, 1070 24 Z" fill="#FFE066"/>
+          <!-- Doodle 4-Point & 5-Point Stars -->
+          <polygon class="star-twinkle" points="110,28 113,36 121,38 113,40 110,48 107,40 99,38 107,36" fill="#FFF3B0"/>
+          <polygon class="star-twinkle" points="295,20 298,27 305,29 298,31 295,38 292,31 285,29 292,27" fill="#3DF5FF"/>
+          <polygon class="star-twinkle" points="510,32 513,39 520,41 513,43 510,50 507,43 500,41 507,39" fill="#D9FF3D"/>
+          <polygon class="star-twinkle" points="735,22 738,29 745,31 738,33 735,40 732,33 725,31 732,29" fill="#FFF3B0"/>
+          <polygon class="star-twinkle" points="920,34 923,41 930,43 923,45 920,52 917,45 910,43 917,41" fill="#FF62B0"/>
+        </g>
+
+        <!-- Distant Doodle Snow Hills -->
+        <path d="M-20 155 Q 180 115, 390 148 T 810 142 T 1220 150 L 1220 195 L -20 195 Z" fill="#DCE8FF" stroke="#111111" stroke-width="2.5"/>
+        <path d="M-20 155 Q 180 115, 390 148 T 810 142 T 1220 150 L 1220 195 L -20 195 Z" fill="url(#doodleHatch)" opacity="0.22"/>
+
+        <!-- SANTA IN HIS SLEIGH + REINDEER (Flies across & bobs up and down!) -->
+        <g class="sleigh-flight-path">
+          <g class="sleigh-bob-wave">
+            <!-- Magic Sparkle Trail Behind Sleigh -->
+            <path d="M-95 58 Q -50 48, -10 56" stroke="#D9FF3D" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <path d="M-75 68 Q -38 62, -5 66" stroke="#3DF5FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 7"/>
+            <circle cx="-26" cy="52" r="3" fill="#FFE066"/>
+            <circle cx="-48" cy="64" r="2.5" fill="#FF62B0"/>
+            <circle cx="-68" cy="54" r="3" fill="#D9FF3D"/>
+
+            <!-- Golden Reins Connecting Sleigh to Reindeer -->
+            <path d="M92 52 Q 135 60, 178 46" stroke="#FFE066" stroke-width="2" fill="none"/>
+            <path d="M92 55 Q 135 64, 232 46" stroke="#FFE066" stroke-width="2" fill="none"/>
+
+            <!-- Cartoon Sleigh Body -->
+            <path d="M12 42 C 12 62, 24 72, 48 72 L 84 72 C 96 72, 102 60, 96 48 L 78 48 C 72 56, 54 56, 46 44 L 22 36 C 16 34, 12 37, 12 42 Z" fill="#FF2E4C" stroke="#111111" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Gold Sleigh Trim & Curved Runners -->
+            <path d="M8 78 L 96 78 C 106 78, 112 70, 106 64" stroke="#FFE066" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M28 72 V78 M74 72 V78" stroke="#FFE066" stroke-width="3"/>
+
+            <!-- Sack of Toys & Tech Boxes in Back of Sleigh -->
+            <circle cx="30" cy="40" r="13" fill="#C68B59" stroke="#111111" stroke-width="2.4"/>
+            <rect x="22" y="24" width="12" height="12" rx="2" fill="#3DF5FF" stroke="#111111" stroke-width="2" transform="rotate(-12 22 24)"/>
+            <rect x="34" y="26" width="11" height="11" rx="2" fill="#D9FF3D" stroke="#111111" stroke-width="2" transform="rotate(14 34 26)"/>
+
+            <!-- Smiling Doodle Santa -->
+            <circle cx="62" cy="44" r="11" fill="#FF2E4C" stroke="#111111" stroke-width="2.4"/>
+            <!-- Santa Head & Fluffy Beard -->
+            <circle cx="63" cy="31" r="8.5" fill="#FFD1B3" stroke="#111111" stroke-width="2.2"/>
+            <path d="M55 32 C 54 42, 72 42, 71 32 C 67 35, 59 35, 55 32 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+            <!-- Happy Eyes & Rosy Cheek -->
+            <circle cx="61" cy="29" r="1.4" fill="#111111"/>
+            <circle cx="66" cy="29" r="1.4" fill="#111111"/>
+            <circle cx="68" cy="31.5" r="1.8" fill="#FF6B81"/>
+            <!-- Santa Hat -->
+            <path d="M55 25 C 56 14, 69 14, 71 24 Z" fill="#FF2E4C" stroke="#111111" stroke-width="2"/>
+            <rect x="54" y="23" width="18" height="4.5" rx="2.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+            <circle cx="51" cy="20" r="3.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+            <!-- Waving Hand -->
+            <path d="M71 42 L 82 32" stroke="#FF2E4C" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="83" cy="31" r="3.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+
+            <!-- Reindeer 1 (Back Reindeer) -->
+            <g transform="translate(152, 26)">
+              <!-- Legs -->
+              <path d="M12 34 L 6 46 M28 34 L 36 45" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Body & Head -->
+              <rect x="8" y="20" width="24" height="14" rx="7" fill="#A66E38" stroke="#111111" stroke-width="2.4"/>
+              <circle cx="32" cy="16" r="8" fill="#A66E38" stroke="#111111" stroke-width="2.4"/>
+              <!-- Antlers -->
+              <path d="M29 9 L 25 0 M27 5 L 22 4 M34 9 L 38 0" stroke="#FFE066" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="34" cy="14" r="1.5" fill="#111111"/>
+              <circle cx="39" cy="17" r="2.6" fill="#111111"/>
+            </g>
+
+            <!-- Reindeer 2 (Lead Rudolph with Glowing Red Nose!) -->
+            <g transform="translate(210, 22)">
+              <!-- Galloping Legs -->
+              <path d="M12 34 L 4 46 M28 34 L 38 43" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Body & Head -->
+              <rect x="8" y="20" width="25" height="14" rx="7" fill="#B87A3D" stroke="#111111" stroke-width="2.4"/>
+              <!-- Festive Green Collar -->
+              <rect x="24" y="18" width="5" height="14" rx="2" fill="#30D158" stroke="#111111" stroke-width="1.8"/>
+              <circle cx="33" cy="16" r="8.5" fill="#B87A3D" stroke="#111111" stroke-width="2.4"/>
+              <!-- Antlers -->
+              <path d="M30 8 L 26 -1 M28 4 L 23 3 M35 8 L 39 -1" stroke="#FFE066" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="35" cy="14" r="1.6" fill="#111111"/>
+              <!-- Bright Glowing Rudolph Nose -->
+              <circle cx="41" cy="17" r="3.8" fill="#FF2E4C" stroke="#111111" stroke-width="1.6"/>
+              <circle cx="41" cy="17" r="7" fill="#FF2E4C" opacity="0.35"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- FOREGROUND DOODLE SNOWY PINE FOREST (Left, Centre, and Right Clusters) -->
+        <!-- Tree Helper Group 1 (Left Forest) -->
+        <g stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
+          <!-- Tall Pine 1 -->
+          <rect x="52" y="148" width="10" height="22" fill="#8B5A2B"/>
+          <polygon points="57,78 28,116 86,116" fill="#28CD41"/>
+          <polygon points="57,98 22,136 92,136" fill="#30D158"/>
+          <polygon points="57,118 16,154 98,154" fill="#28CD41"/>
+          <!-- Snow Caps on Branches -->
+          <path d="M57 78 L 44 95 Q 57 100 70 95 Z" fill="#FFFFFF"/>
+
+          <!-- Medium Pine 2 -->
+          <rect x="122" y="152" width="9" height="18" fill="#8B5A2B"/>
+          <polygon points="126.5,96 102,128 151,128" fill="#32D74B"/>
+          <polygon points="126.5,114 96,154 157,154" fill="#28CD41"/>
+          <path d="M126.5 96 L 115 111 Q 126.5 115 138 111 Z" fill="#FFFFFF"/>
+
+          <!-- Cute Doodle Snowman Beside Left Trees -->
+          <circle cx="205" cy="154" r="15" fill="#FFFFFF"/>
+          <circle cx="205" cy="133" r="11" fill="#FFFFFF"/>
+          <circle cx="202" cy="131" r="1.6" fill="#111111"/>
+          <circle cx="208" cy="131" r="1.6" fill="#111111"/>
+          <polygon points="205,133 214,135 205,137" fill="#FF6B00" stroke-width="1.5"/>
+          <rect x="195" y="142" width="20" height="4.5" rx="2" fill="#FF2E4C" stroke-width="1.6"/>
+        </g>
+
+        <!-- Tree Helper Group 2 (Centre-Left & Centre-Right Forest) -->
+        <g stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
+          <rect x="335" y="150" width="10" height="20" fill="#8B5A2B"/>
+          <polygon points="340,86 312,122 368,122" fill="#30D158"/>
+          <polygon points="340,106 306,152 374,152" fill="#28CD41"/>
+          <path d="M340 86 L 328 102 Q 340 106 352 102 Z" fill="#FFFFFF"/>
+
+          <rect x="462" y="146" width="11" height="24" fill="#8B5A2B"/>
+          <polygon points="467.5,72 436,112 499,112" fill="#28CD41"/>
+          <polygon points="467.5,94 430,132 505,132" fill="#32D74B"/>
+          <polygon points="467.5,114 424,152 511,152" fill="#28CD41"/>
+          <path d="M467.5 72 L 453 90 Q 467.5 95 482 90 Z" fill="#FFFFFF"/>
+
+          <rect x="655" y="150" width="10" height="20" fill="#8B5A2B"/>
+          <polygon points="660,88 632,124 688,124" fill="#30D158"/>
+          <polygon points="660,108 626,152 694,152" fill="#28CD41"/>
+          <path d="M660 88 L 648 104 Q 660 108 672 104 Z" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Tree Helper Group 3 (Right Forest) -->
+        <g stroke="#111111" stroke-width="2.4" stroke-linejoin="round">
+          <rect x="835" y="148" width="11" height="22" fill="#8B5A2B"/>
+          <polygon points="840.5,76 810,114 871,114" fill="#28CD41"/>
+          <polygon points="840.5,96 804,134 877,134" fill="#30D158"/>
+          <polygon points="840.5,116 798,154 883,154" fill="#28CD41"/>
+          <path d="M840.5 76 L 827 93 Q 840.5 98 854 93 Z" fill="#FFFFFF"/>
+
+          <rect x="975" y="152" width="9" height="18" fill="#8B5A2B"/>
+          <polygon points="979.5,94 954,126 1005,126" fill="#32D74B"/>
+          <polygon points="979.5,112 948,152 1011,152" fill="#28CD41"/>
+          <path d="M979.5 94 L 968 109 Q 979.5 113 991 109 Z" fill="#FFFFFF"/>
+
+          <rect x="1115" y="146" width="11" height="24" fill="#8B5A2B"/>
+          <polygon points="1120.5,74 1090,112 1151,112" fill="#28CD41"/>
+          <polygon points="1120.5,96 1084,134 1157,134" fill="#30D158"/>
+          <polygon points="1120.5,116 1078,154 1163,154" fill="#28CD41"/>
+          <path d="M1120.5 74 L 1107 91 Q 1120.5 96 1134 91 Z" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Foreground Crisp Snowdrift Ground -->
+        <path d="M-20 166 Q 140 146, 320 164 T 680 160 T 1020 165 T 1220 158 L 1220 195 L -20 195 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.8"/>
+
+        <!-- Falling Doodle Snowflakes Across the Whole Scene -->
+        <g class="snow-fall-1" fill="#FFFFFF" stroke="#111111" stroke-width="1.2">
+          <circle cx="85" cy="18" r="3.5"/><circle cx="240" cy="42" r="3"/><circle cx="415" cy="15" r="3.8"/>
+          <circle cx="590" cy="36" r="3"/><circle cx="780" cy="18" r="3.5"/><circle cx="955" cy="40" r="3.2"/>
+          <circle cx="1140" cy="22" r="3.6"/>
+        </g>
+        <g class="snow-fall-2" fill="#D9FF3D" stroke="#111111" stroke-width="1">
+          <circle cx="165" cy="64" r="2.6"/><circle cx="360" cy="52" r="2.8"/><circle cx="545" cy="70" r="2.5"/>
+          <circle cx="710" cy="58" r="2.8"/><circle cx="885" cy="66" r="2.6"/><circle cx="1045" cy="50" r="2.8"/>
+        </g>
+      </svg>
+    `;
+  })();
+</script>
