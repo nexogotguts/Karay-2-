@@ -1767,3 +1767,46 @@
     `;
   })();
 </script>
+<style>
+  /* Lock the Santa banner back to a compact horizontal strip */
+  .bento-bottom > .q-tile:first-child {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    height: 145px !important;
+    max-height: 145px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .bento-bottom > .q-tile:first-child svg.karay-sleigh-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 145px !important;
+    max-height: 145px !important;
+    display: block !important;
+  }
+
+  /* Make Santa & his reindeer much larger and cross cleanly across the zoomed frame */
+  @keyframes sleighFlyAcross {
+    0% { transform: translateX(-280px) scale(1.55); }
+    100% { transform: translateX(680px) scale(1.55); }
+  }
+
+  @keyframes sleighBobUpDown {
+    0%, 100% { transform: translateY(-14px) rotate(-3deg); }
+    50% { transform: translateY(-2px) rotate(3deg); }
+  }
+</style>
+
+<script>
+  (function () {
+    const svg = document.querySelector('.bento-bottom > .q-tile:first-child svg.karay-sleigh-scene');
+    if (svg) {
+      // Tighten the viewBox so Santa, the reindeer, and the snowy trees fill the compact frame at 2x size
+      svg.setAttribute('viewBox', '0 0 640 165');
+    }
+  })();
+</script>
