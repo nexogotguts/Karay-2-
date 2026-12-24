@@ -1457,3 +1457,110 @@ er();
 </body>
 </html>
             
+</style></script>
+
+<style id="karay-blob-showcase-css">
+  #karay-blob-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1.15rem;
+  }
+
+  #karay-blob-card {
+    grid-column: 2 / 4; /* Spans the exact width of the two middle squares above it */
+    position: relative;
+    height: 360px;
+    border-radius: 26px;
+    padding: 1.75rem;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(217, 255, 61, 0.35), transparent 44%),
+      radial-gradient(circle at 18% 85%, rgba(255, 91, 54, 0.42), transparent 48%),
+      #14141a;
+    border: 1px solid rgba(247, 246, 242, 0.16);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  #karay-blob-card:hover {
+    transform: translateY(-4px);
+    border-color: #d9ff3d;
+  }
+
+  .kb-badge {
+    align-self: flex-start;
+    background: #f7f6f2;
+    color: #0b0b0e;
+    font-weight: 800;
+    font-size: 0.76rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .kb-blob {
+    margin: auto;
+    width: 195px;
+    height: 195px;
+    border-radius: 38% 62% 55% 45% / 44% 38% 62% 56%;
+    background: linear-gradient(135deg, #d9ff3d 0%, #ff5b36 100%);
+    box-shadow: 0 24px 80px rgba(217, 255, 61, 0.26);
+    animation: kbMorph 8s ease-in-out infinite;
+  }
+
+  @keyframes kbMorph {
+    0%, 100% { border-radius: 38% 62% 55% 45% / 44% 38% 62% 56%; transform: rotate(0deg); }
+    50% { border-radius: 60% 40% 38% 62% / 58% 60% 40% 42%; transform: rotate(8deg); }
+  }
+
+  .kb-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(247, 246, 242, 0.14);
+    padding-top: 0.9rem;
+    color: #f7f6f2;
+  }
+
+  .kb-meta small { color: #b8b6c2; display: block; font-size: 0.78rem; }
+  .kb-meta strong { font-size: 1.15rem; font-weight: 800; }
+  .kb-price { font-weight: 800; color: #d9ff3d; font-size: 1.15rem; }
+
+  @media (max-width: 1120px) {
+    #karay-blob-row { grid-template-columns: 1fr; }
+    #karay-blob-card { grid-column: 1 / -1; height: 340px; }
+  }
+</style>
+
+<script>
+  (function injectKarayBlobBox() {
+    if (document.getElementById('karay-blob-row')) return;
+    const topRow = document.querySelector('.bento-top');
+    if (!topRow) return;
+
+    const row = document.createElement('div');
+    row.id = 'karay-blob-row';
+    row.innerHTML = `
+      <aside id="karay-blob-card" data-add="Monolith Carryall" title="Click to add Monolith Carryall">
+        <span class="kb-badge">Limited Run</span>
+        <div class="kb-blob" aria-hidden="true"></div>
+        <div class="kb-meta">
+          <div>
+            <small>Featured Piece</small>
+            <strong>Monolith Carryall</strong>
+          </div>
+          <span class="kb-price">£185</span>
+        </div>
+      </aside>
+    `;
+
+    // Inserts directly beneath the top 4 cards, aligned under the two middle squares
+    topRow.insertAdjacentElement('afterend', row);
+  })();
+</script>
