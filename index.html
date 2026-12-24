@@ -1439,3 +1439,21 @@
         cart.push({ name: btn.dataset.ksAdd, price: Number(btn.dataset.ksPrice) });
         renderCart();
         openDraw
+er();
+      });
+    });
+
+    document.getElementById('ks-vip-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.querySelector('button').textContent = 'Vault Key Sent ✓';
+      e.target.reset();
+    });
+
+    document.getElementById('ks-checkout-btn').addEventListener('click', () => {
+      alert('Karay Prototype Checkout — Your selected hardware is ready!');
+    });
+  })();
+</script>
+</body>
+</html>
+            
