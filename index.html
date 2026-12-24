@@ -726,3 +726,716 @@
         <div class="q-tile" data-add="Karay Telemetry Watch">
           <div>
             <h3>Picked for your rig</h
+</style></script>
+
+<style id="karay-storefront-finish">
+  /* Ensure smooth scrolling and full-page flow */
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+  }
+
+  /* Lower Storefront Container */
+  #karay-lower-store {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  /* 1. High-Voltage Ticker Strip */
+  .ks-ticker {
+    margin: 1rem 0 3.5rem;
+    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    background: #d9ff3d;
+    color: #070709;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.85rem 0;
+    font-weight: 900;
+    font-size: 0.88rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(217, 255, 61, 0.18);
+  }
+
+  .ks-ticker-track {
+    display: inline-flex;
+    gap: 2.75rem;
+    animation: ksScroll 18s linear infinite;
+  }
+
+  @keyframes ksScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* 2. Flash Drop Countdown + Filter Header */
+  .ks-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .ks-kicker {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #d9ff3d;
+    margin-bottom: 0.45rem;
+  }
+
+  .ks-header h2 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .ks-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #14141c;
+    border: 1.5px solid #ff4d2d;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 77, 45, 0.25);
+  }
+
+  .ks-timer-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff4d2d;
+    animation: ksPulse 1s infinite alternate;
+  }
+
+  @keyframes ksPulse {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.25); }
+  }
+
+  /* Filter Tabs */
+  .ks-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .ks-tab {
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #111116;
+    color: #a6a6b2;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ks-tab:hover, .ks-tab.active {
+    background: #ffffff;
+    color: #070709;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* 3. Product Grid Cards */
+  .ks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4.5rem;
+  }
+
+  .ks-card {
+    background: #111116;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .ks-card:hover {
+    transform: translateY(-6px);
+    border-color: #d9ff3d;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7), 0 0 28px rgba(217, 255, 61, 0.14);
+  }
+
+  .ks-stage {
+    height: 210px;
+    padding: 1.25rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 75% 20%, rgba(217, 255, 61, 0.2), transparent 55%), #181822;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ks-stage.cyan {
+    background: radial-gradient(circle at 25% 20%, rgba(61, 245, 255, 0.24), transparent 55%), #151822;
+  }
+
+  .ks-stage.mono {
+    background: linear-gradient(145deg, #ffffff 0%, #dcdce4 100%);
+    color: #070709;
+  }
+
+  .ks-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ks-cat-pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(7, 7, 9, 0.85);
+    color: #ffffff;
+    letter-spacing: 0.06em;
+  }
+
+  .ks-off-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    background: #ff4d2d;
+    color: #ffffff;
+  }
+
+  .ks-hw-graphic {
+    margin: auto;
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    background: #070709;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    color: #d9ff3d;
+    display: grid;
+    place-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ks-card:hover .ks-hw-graphic {
+    transform: scale(1.12) rotate(-5deg);
+  }
+
+  .ks-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+  }
+
+  .ks-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .ks-title-row h3 {
+    font-size: 1.18rem;
+    font-weight: 800;
+  }
+
+  .ks-price-wrap {
+    text-align: right;
+  }
+
+  .ks-price {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #d9ff3d;
+  }
+
+  .ks-old-price {
+    font-size: 0.8rem;
+    color: #777785;
+    text-decoration: line-through;
+    margin-left: 0.35rem;
+  }
+
+  .ks-body p {
+    color: #a6a6b2;
+    font-size: 0.9rem;
+    flex: 1;
+  }
+
+  .ks-add-btn {
+    margin-top: 0.6rem;
+    width: 100%;
+    padding: 0.82rem 1rem;
+    border-radius: 14px;
+    border: none;
+    background: #ffffff;
+    color: #070709;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.18s ease;
+  }
+
+  .ks-add-btn:hover {
+    background: #d9ff3d;
+    transform: scale(1.015);
+  }
+
+  /* 4. Editorial Specs & Trust Bento Strip */
+  .ks-specs-band {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 4.5rem;
+  }
+
+  .ks-spec-box {
+    background: #111116;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 1.5rem;
+  }
+
+  .ks-spec-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #d9ff3d;
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .ks-spec-box h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  .ks-spec-box p {
+    font-size: 0.84rem;
+    color: #a6a6b2;
+  }
+
+  /* 5. High-Contrast VIP Drop Club Banner */
+  .ks-vip-box {
+    background: #ffffff;
+    color: #070709;
+    border-radius: 28px;
+    padding: 3rem 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .ks-vip-box h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .ks-vip-box p {
+    color: #3a3a45;
+    margin-top: 0.45rem;
+    max-width: 44ch;
+  }
+
+  .ks-vip-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .ks-vip-form input {
+    padding: 0.95rem 1.25rem;
+    border-radius: 999px;
+    border: 2px solid #070709;
+    background: #f5f5f7;
+    color: #070709;
+    font-weight: 600;
+    min-width: 250px;
+    font-size: 0.95rem;
+  }
+
+  .ks-vip-form button {
+    padding: 0.95rem 1.6rem;
+    border-radius: 999px;
+    border: none;
+    background: #070709;
+    color: #d9ff3d;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .ks-vip-form button:hover {
+    transform: translateY(-2px);
+  }
+
+  /* 6. Interactive Slide-Out Bag Drawer */
+  #ks-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  #ks-drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #ks-bag-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(410px, 92vw);
+    height: 100vh;
+    background: #0e0e14;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    z-index: 999;
+    transform: translateX(102%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    color: #ffffff;
+  }
+
+  #ks-bag-drawer.open {
+    transform: translateX(0);
+  }
+
+  .ks-drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .ks-close-drawer {
+    background: #1c1c26;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #ks-bag-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ks-bag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #16161f;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+  }
+
+  .ks-drawer-foot {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .ks-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .ks-checkout-btn {
+    width: 100%;
+    padding: 0.95rem;
+    border-radius: 14px;
+    border: none;
+    background: #d9ff3d;
+    color: #070709;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1024px) {
+    .ks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ks-specs-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .ks-grid, .ks-specs-band { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  (function initKarayCompleteStore() {
+    if (document.getElementById('karay-lower-store')) return;
+
+    const products = [
+      { name: 'K-01 Studio Headphones', cat: 'audio', code: 'K-01 ANC', price: 179, old: 249, style: '', desc: 'CNC-milled aluminium earcups, 50-hour battery, and lossless USB-C DAC audio.' },
+      { name: 'Monolith 140W GaN Charger', cat: 'power', code: '140W GaN', price: 59, old: 95, style: 'mono', desc: 'Pocket-sized matte monochrome charger capable of powering two laptops at full speed.' },
+      { name: 'Tactile-75 Wireless Board', cat: 'desk', code: 'MECH-75', price: 145, old: 199, style: 'cyan', desc: 'Gasket-mounted 75% mechanical keyboard with hot-swappable linear switches.' },
+      { name: 'Cell-20K Transparent Bank', cat: 'power', code: 'CELL-20K', price: 79, old: 110, style: '', desc: '20,000mAh airline-safe transparent power bank with live OLED wattage telemetry.' },
+      { name: 'Glide-Pro 8K Wireless Mouse', cat: 'desk', code: 'GLIDE-8K', price: 84, old: 120, style: 'mono', desc: '54-gram ultralight magnesium-composite shell with zero-debounce optical clicks.' },
+      { name: 'Sonic-2 Carbon Monitors', cat: 'audio', code: 'SONIC-2', price: 220, old: 310, style: 'cyan', desc: 'Bi-amplified studio desk speakers with woven carbon drivers and tactile volume dial.' }
+    ];
+
+    const lowerHTML = `
+      <section id="karay-lower-store" aria-label="Karay Full Hardware Catalog">
+        <div class="ks-ticker" aria-hidden="true">
+          <div class="ks-ticker-track">
+            <span>⚡ Karay Hardware Division</span>
+            <span>CNC Milled Aluminium</span>
+            <span>Free UK Express Dispatch</span>
+            <span>2-Year Studio Warranty</span>
+            <span>⚡ Karay Hardware Division</span>
+            <span>CNC Milled Aluminium</span>
+            <span>Free UK Express Dispatch</span>
+            <span>2-Year Studio Warranty</span>
+          </div>
+        </div>
+
+        <div class="ks-header">
+          <div>
+            <span class="ks-kicker">KARAY // STUDIO CATALOG</span>
+            <h2>Engineered to stand out.</h2>
+          </div>
+          <div class="ks-timer-pill" title="Flash drop timer">
+            <span class="ks-timer-dot"></span>
+            <span>FLASH DROP ENDS IN <strong id="ks-countdown">04:59:59</strong></span>
+          </div>
+        </div>
+
+        <div class="ks-tabs" id="ks-filter-tabs">
+          <button class="ks-tab active" data-cat="all">All Hardware</button>
+          <button class="ks-tab" data-cat="audio">Audio Lab</button>
+          <button class="ks-tab" data-cat="power">GaN Power</button>
+          <button class="ks-tab" data-cat="desk">Desk Rig</button>
+        </div>
+
+        <div class="ks-grid" id="ks-product-grid">
+          ${products.map(p => `
+            <article class="ks-card" data-cat="${p.cat}">
+              <div class="ks-stage ${p.style}">
+                <div class="ks-badge-row">
+                  <span class="ks-cat-pill">${p.cat.toUpperCase()}</span>
+                  <span class="ks-off-pill">SAVE £${p.old - p.price}</span>
+                </div>
+                <div class="ks-hw-graphic">${p.code}</div>
+              </div>
+              <div class="ks-body">
+                <div class="ks-title-row">
+                  <h3>${p.name}</h3>
+                  <div class="ks-price-wrap">
+                    <span class="ks-price">£${p.price}</span>
+                    <span class="ks-old-price">£${p.old}</span>
+                  </div>
+                </div>
+                <p>${p.desc}</p>
+                <button class="ks-add-btn" type="button" data-ks-add="${p.name}" data-ks-price="${p.price}">Add to Bag +</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="ks-specs-band">
+          <div class="ks-spec-box">
+            <span class="ks-spec-num">01 // CNC</span>
+            <h4>Aerospace Alloy</h4>
+            <p>Bead-blasted matte housings built to resist scratches on daily commutes.</p>
+          </div>
+          <div class="ks-spec-box">
+            <span class="ks-spec-num">02 // GaN</span>
+            <h4>Cooler Power</h4>
+            <p>Next-gen gallium nitride circuitry packs 140W into a palm-sized block.</p>
+          </div>
+          <div class="ks-spec-box">
+            <span class="ks-spec-num">03 // 8000Hz</span>
+            <h4>Zero-Lag Input</h4>
+            <p>Sub-millisecond wireless polling across every Karay board and mouse.</p>
+          </div>
+          <div class="ks-spec-box">
+            <span class="ks-spec-num">04 // 24H</span>
+            <h4>UK Dispatch</h4>
+            <p>Tracked next-day delivery from our Glasgow & London studio hubs.</p>
+          </div>
+        </div>
+
+        <div class="ks-vip-box">
+          <div>
+            <h2>Unlock 20% off Drop 05.</h2>
+            <p>Join 14,000+ hardware collectors getting private vault links before public restocks.</p>
+          </div>
+          <form class="ks-vip-form" id="ks-vip-form">
+            <input type="email" required placeholder="you@domain.co.uk" aria-label="Email address" />
+            <button type="submit">Get Vault Key →</button>
+          </form>
+        </div>
+      </section>
+
+      <div id="ks-drawer-backdrop"></div>
+      <aside id="ks-bag-drawer" aria-label="Shopping Bag">
+        <div class="ks-drawer-head">
+          <h3>Your Karay Bag</h3>
+          <button class="ks-close-drawer" id="ks-close-drawer" type="button" aria-label="Close bag">✕</button>
+        </div>
+        <div id="ks-bag-items">
+          <p style="color:#a6a6b2;font-size:0.9rem;">Your bag is empty. Tap any product to add it.</p>
+        </div>
+        <div class="ks-drawer-foot">
+          <div class="ks-total-row">
+            <span>Subtotal</span>
+            <span id="ks-bag-total" style="color:#d9ff3d;">£0</span>
+          </div>
+          <button class="ks-checkout-btn" id="ks-checkout-btn" type="button">Proceed to Prototype Checkout →</button>
+        </div>
+      </aside>
+    `;
+
+    const mainEl = document.querySelector('main') || document.body;
+    mainEl.insertAdjacentHTML('beforeend', lowerHTML);
+
+    // Category Filtering
+    document.querySelectorAll('#ks-filter-tabs .ks-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#ks-filter-tabs .ks-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cat = tab.dataset.cat;
+        document.querySelectorAll('#ks-product-grid .ks-card').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Live Countdown Clock
+    let seconds = 4 * 3600 + 59 * 60 + 59;
+    const timerEl = document.getElementById('ks-countdown');
+    setInterval(() => {
+      if (seconds > 0) seconds--;
+      const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      if (timerEl) timerEl.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    // Interactive Bag Drawer State
+    const cart = [];
+    const drawer = document.getElementById('ks-bag-drawer');
+    const backdrop = document.getElementById('ks-drawer-backdrop');
+    const itemsBox = document.getElementById('ks-bag-items');
+    const totalBox = document.getElementById('ks-bag-total');
+    const navBagBtn = document.getElementById('bag-counter');
+
+    function renderCart() {
+      if (navBagBtn) navBagBtn.textContent = `Bag (${cart.length})`;
+      if (cart.length === 0) {
+        itemsBox.innerHTML = '<p style="color:#a6a6b2;font-size:0.9rem;">Your bag is empty. Tap any product to add it.</p>';
+        totalBox.textContent = '£0';
+        return;
+      }
+      let sum = 0;
+      itemsBox.innerHTML = cart.map((item, idx) => {
+        sum += item.price;
+        return `
+          <div class="ks-bag-row">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color:#d9ff3d;font-size:0.82rem;font-weight:700;">£${item.price}</div>
+            </div>
+            <button type="button" data-rm="${idx}" style="background:none;border:none;color:#ff4d2d;font-weight:800;cursor:pointer;">Remove</button>
+          </div>
+        `;
+      }).join('');
+      totalBox.textContent = `£${sum}`;
+
+      itemsBox.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart.splice(Number(btn.dataset.rm), 1);
+          renderCart();
+        });
+      });
+    }
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    if (navBagBtn) {
+      navBagBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openDrawer();
+      });
+    }
+
+    document.getElementById('ks-close-drawer').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('[data-ks-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cart.push({ name: btn.dataset.ksAdd, price: Number(btn.dataset.ksPrice) });
+        renderCart();
+        openDraw
