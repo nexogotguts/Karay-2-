@@ -1569,3 +1569,150 @@ er();
     display: none !important;
   }
 </style>
+<style id="karay-visual-polish">
+  /* 1. Sleek Hero Intro Strip above the 4-card grid */
+  #karay-hero-strip {
+    max-width: 1360px;
+    margin: 1.5rem auto 0.25rem;
+    padding: 0 1.5rem;
+  }
+
+  .kh-banner {
+    border-radius: 24px;
+    padding: 2rem 2.25rem;
+    background:
+      radial-gradient(circle at 88% 20%, rgba(217, 255, 61, 0.22), transparent 45%),
+      radial-gradient(circle at 12% 85%, rgba(61, 245, 255, 0.14), transparent 45%),
+      #111116;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .kh-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #d9ff3d;
+    background: rgba(217, 255, 61, 0.1);
+    border: 1px solid rgba(217, 255, 61, 0.35);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .kh-banner h1 {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: #ffffff;
+  }
+
+  .kh-banner p {
+    color: #a6a6b2;
+    font-size: 0.96rem;
+    margin-top: 0.45rem;
+    max-width: 48ch;
+  }
+
+  .kh-stock-box {
+    background: #070709;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 1.1rem 1.4rem;
+    text-align: right;
+  }
+
+  .kh-stock-box small {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: #a6a6b2;
+    margin-bottom: 0.25rem;
+  }
+
+  .kh-stock-box strong {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.35rem;
+    color: #d9ff3d;
+  }
+
+  /* 2. Clean spacing on the stacked Gear Credit passes so no text gets covered */
+  .pass-dark {
+    transform: rotate(-5deg) translateY(-38px) !important;
+  }
+  .pass-lime {
+    transform: rotate(4deg) translateY(44px) !important;
+  }
+
+  /* 3. Metallic sheen on the Series-04 slabs */
+  .slab {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 14px 28px rgba(0, 0, 0, 0.6) !important;
+    position: relative;
+  }
+
+  /* 4. Crisp SVG icon styling inside mini-tiles */
+  .hw-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 2;
+    transition: transform 0.25s ease;
+  }
+
+  .mini-tile:hover .hw-icon svg {
+    transform: scale(1.15);
+  }
+</style>
+
+<script>
+  (function upgradeKarayVisuals() {
+    // Inject Hero Intro Banner above .bento-wrap
+    const bento = document.querySelector('.bento-wrap');
+    if (bento && !document.getElementById('karay-hero-strip')) {
+      const hero = document.createElement('div');
+      hero.id = 'karay-hero-strip';
+      hero.innerHTML = `
+        <div class="kh-banner">
+          <div>
+            <span class="kh-pill">● SERIES-04 STUDIO RELEASE</span>
+            <h1>Precision hardware,<br>built to stop the scroll.</h1>
+            <p>CNC-milled audio, GaN fast-charging, and ultralight desk gear finished in high-contrast monochrome and electric lime.</p>
+          </div>
+          <div class="kh-stock-box">
+            <small>BATCH 04 ALLOCATION</small>
+            <strong>142 / 200 LEFT</strong>
+          </div>
+        </div>
+      `;
+      bento.insertAdjacentElement('beforebegin', hero);
+    }
+
+    // Upgrade flat text placeholders in the 8 mini-tiles to clean vector hardware icons
+    const icons = {
+      'K-BUDS': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0v5m10-5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0v5"/></svg>',
+      '140W GaN': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="6" y="7" width="12" height="12" rx="3"/><path d="M9 7V4m6 3V4m-3 7-1.5 3h3L12 17"/></svg>',
+      'MECH-75': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+      'MAG-DOCK': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="7" y="3" width="10" height="13" rx="2"/><path d="M12 16v5m-5 0h10"/></svg>',
+      'MIC-X1': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4m-4 0h8"/></svg>',
+      '2TB NVMe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h4"/></svg>',
+      '240W LINK': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 15 15 9m-4-2 2-2a3 3 0 0 1 4 4l-2 2m-6 2-2 2a3 3 0 0 0 4 4l2-2"/></svg>',
+      'MATRIX-01': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/></svg>'
+    };
+
+    document.querySelectorAll('.hw-icon').forEach((el) => {
+      const key = el.textContent.trim();
+      if (icons[key]) {
+        el.innerHTML = icons[key];
+      }
+    });
+  })();
+</script>
