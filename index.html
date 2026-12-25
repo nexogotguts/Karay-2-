@@ -2452,3 +2452,16 @@ er();
     });
   })();
 </script>
+<script>
+  (function fixPunctuationGrammar() {
+    // 1. Replace "01 // CNC" style headings with clean numbered titles
+    document.querySelectorAll('.ks-spec-num').forEach((el) => {
+      el.textContent = el.textContent.replace(/\s*\/\/\s*/g, '. ');
+    });
+
+    // 2. Clean up any remaining decorative "//" separators across headings and labels
+    document.querySelectorAll('.ks-kicker, .pass-code, .db-label, .blob-code, .hero-kicker').forEach((el) => {
+      el.textContent = el.textContent.replace(/\s*\/\/\s*/g, ' — ');
+    });
+  })();
+</script>
