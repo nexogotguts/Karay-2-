@@ -2865,3 +2865,59 @@ er();
     });
   })();
 </script>
+<style id="karay-top-finder-css">
+  #karay-finder-bar {
+    max-width: 1360px !important;
+    margin: 1rem auto 0 !important;
+    padding: 1rem 1.35rem !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #11141e 0%, #090b10 100%) !important;
+    border: 1.5px solid rgba(61, 245, 255, 0.35) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    position: relative !important;
+    z-index: 40 !important;
+  }
+
+  /* Wrapper padding so it aligns cleanly with the main container edges */
+  #karay-top-finder-shell {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+</style>
+
+<script>
+  (function moveSearchBarToTop() {
+    const finderBar = document.getElementById('karay-finder-bar');
+    const navWrap = document.querySelector('.nav-wrap');
+    if (!finderBar || !navWrap || document.getElementById('karay-top-finder-shell')) return;
+
+    // Create a clean aligned shell right under the top navbar
+    const shell = document.createElement('div');
+    shell.id = 'karay-top-finder-shell';
+    navWrap.insertAdjacentElement('afterend', shell);
+    shell.appendChild(finderBar);
+
+    // Smoothly scroll to the matching products when a user picks a persona or hits Enter in the top search bar
+    const grid = document.getElementById('ks-product-grid') || document.getElementById('prod-grid');
+    const input = document.getElementById('kfb-search-input');
+    const chips = document.querySelectorAll('#kfb-persona-chips .kfb-chip');
+
+    if (input && grid) {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (grid && chip.dataset.persona !== 'all') {
+          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
