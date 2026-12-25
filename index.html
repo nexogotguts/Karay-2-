@@ -1849,3 +1849,327 @@ er();
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(61, 245, 255, 0.22) !important;
   }
 </style>
+</style></script>
+
+<style id="karay-peak-renovation">
+  :root {
+    --k-accent: #3df5ff;
+    --k-accent-glow: rgba(61, 245, 255, 0.34);
+    --k-lime: #d9ff3d;
+    --k-coral: #ff4d2d;
+  }
+
+  /* 1. Deep Architectural Grid + Ambient Dual-Aura Canvas */
+  body {
+    background-color: #050609 !important;
+    background-image:
+      radial-gradient(circle at 15% 10%, var(--k-accent-glow), transparent 36%),
+      radial-gradient(circle at 85% 18%, rgba(217, 255, 61, 0.14), transparent 38%),
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px !important;
+  }
+
+  /* 2. Upgrade Top Navbar with Sharper Glass & Luminous Brand Mark */
+  .nav-wrap {
+    background: rgba(5, 6, 9, 0.82) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  .brand {
+    letter-spacing: 0.24em !important;
+    text-shadow: 0 0 24px var(--k-accent-glow) !important;
+  }
+
+  .brand-dot {
+    background: var(--k-accent) !important;
+    box-shadow: 0 0 16px var(--k-accent) !important;
+  }
+
+  /* 3. High-Impact Flash Doorbuster Bar Injected Above Bento Grid */
+  #karay-doorbuster-bar {
+    max-width: 1360px;
+    margin: 1.35rem auto 0;
+    padding: 0 1.5rem;
+  }
+
+  .kdb-inner {
+    border-radius: 22px;
+    padding: 1.35rem 1.75rem;
+    background:
+      radial-gradient(circle at 88% 50%, var(--k-accent-glow), transparent 48%),
+      linear-gradient(135deg, #10131d 0%, #090b10 100%);
+    border: 1.5px solid var(--k-accent);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .kdb-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .kdb-tag-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .kdb-badge {
+    background: var(--k-coral);
+    color: #ffffff;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.24rem 0.65rem;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+    animation: kdbPulse 1.8s infinite alternate;
+  }
+
+  @keyframes kdbPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  .kdb-timer {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--k-accent);
+  }
+
+  .kdb-inner h2 {
+    font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .kdb-right {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+  }
+
+  .kdb-price-box {
+    text-align: right;
+  }
+
+  .kdb-now {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--k-lime);
+    line-height: 1;
+  }
+
+  .kdb-was {
+    font-size: 0.85rem;
+    color: #8b92a5;
+    text-decoration: line-through;
+    display: block;
+  }
+
+  .kdb-cta {
+    background: var(--k-accent);
+    color: #050609;
+    border: none;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    box-shadow: 0 0 24px var(--k-accent-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .kdb-cta:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 30px var(--k-accent-glow);
+  }
+
+  /* 4. Interactive Cursor-Tracking Spotlight & Elevated Depth on All Bento Cards */
+  .b-card, #karay-blob-card, .ks-card, .card {
+    position: relative !important;
+    backdrop-filter: blur(12px) !important;
+  }
+
+  .b-card:not(.b-card-mono)::after,
+  #karay-blob-card::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 20%),
+      rgba(255, 255, 255, 0.11),
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .b-card:not(.b-card-mono):hover::after,
+  #karay-blob-card:hover::after {
+    opacity: 1 !important;
+  }
+
+  /* Crisp Non-Overlapping Gear Credit Passes */
+  .b-card-mono {
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .pass-dark {
+    transform: rotate(-4.5deg) translateY(-42px) !important;
+    border: 1px solid var(--k-accent) !important;
+  }
+
+  .pass-lime {
+    transform: rotate(4deg) translateY(44px) !important;
+  }
+
+  /* Interactive Series-04 Finish Slabs */
+  .slab {
+    cursor: pointer !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+  }
+
+  .slab:hover {
+    transform: translateY(-10px) scale(1.09) !important;
+  }
+
+  /* 5. Elevate the Centre Monolith Carryall Showcase Card */
+  #karay-blob-card {
+    border: 1.5px solid var(--k-accent) !important;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85), 0 0 40px var(--k-accent-glow) !important;
+  }
+
+  .kb-blob {
+    background: linear-gradient(135deg, var(--k-accent) 0%, var(--k-lime) 52%, var(--k-coral) 100%) !important;
+    box-shadow: 0 24px 80px var(--k-accent-glow) !important;
+  }
+
+  .kb-badge {
+    background: var(--k-accent) !important;
+    color: #050609 !important;
+  }
+
+  /* 6. Upgrade Lower Catalog Cards & Buttons */
+  .ks-card, .card {
+    background: linear-gradient(160deg, #131620 0%, #0b0d13 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  .ks-card:hover, .card:hover {
+    border-color: var(--k-accent) !important;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 0 26px var(--k-accent-glow) !important;
+  }
+
+  .ks-add-btn:hover, .bag-btn:hover {
+    background: var(--k-accent) !important;
+    color: #050609 !important;
+  }
+</style>
+
+<script>
+  (function elevateKarayPeak() {
+    // 1. Inject the Live Doorbuster Banner right above the 4-card bento showcase
+    const targetAnchor = document.getElementById('karay-hero-strip') || document.querySelector('.bento-wrap');
+    if (targetAnchor && !document.getElementById('karay-doorbuster-bar')) {
+      const bar = document.createElement('div');
+      bar.id = 'karay-doorbuster-bar';
+      bar.innerHTML = `
+        <div class="kdb-inner">
+          <div class="kdb-left">
+            <div class="kdb-tag-row">
+              <span class="kdb-badge">FLASH DOORBUSTER · 42% OFF</span>
+              <span class="kdb-timer">ENDS IN <span id="kdb-clock">03:44:19</span></span>
+            </div>
+            <h2>K-01 Studio ANC + 140W GaN Power Kit</h2>
+          </div>
+          <div class="kdb-right">
+            <div class="kdb-price-box">
+              <span class="kdb-now">£158</span>
+              <span class="kdb-was">RRP £274</span>
+            </div>
+            <button class="kdb-cta" type="button" id="kdb-claim-btn">Claim Vault Bundle →</button>
+          </div>
+        </div>
+      `;
+      targetAnchor.insertAdjacentElement('beforebegin', bar);
+
+      // Live ticking countdown
+      let secs = 3 * 3600 + 44 * 60 + 19;
+      const clock = document.getElementById('kdb-clock');
+      setInterval(() => {
+        if (secs > 0) secs--;
+        const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        if (clock) clock.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+
+      // Connect button to existing bag / toast system
+      document.getElementById('kdb-claim-btn').addEventListener('click', () => {
+        const anyAddBtn = document.querySelector('[data-ks-add]');
+        if (typeof addToBag === 'function') {
+          addToBag('K-01 Studio + 140W GaN Kit');
+        } else if (anyAddBtn) {
+          const prevName = anyAddBtn.dataset.ksAdd;
+          const prevPrice = anyAddBtn.dataset.ksPrice;
+          anyAddBtn.dataset.ksAdd = 'K-01 Studio + 140W GaN Kit';
+          anyAddBtn.dataset.ksPrice = '158';
+          anyAddBtn.click();
+          anyAddBtn.dataset.ksAdd = prevName;
+          anyAddBtn.dataset.ksPrice = prevPrice;
+        }
+      });
+    }
+
+    // 2. Cursor-tracking spotlight on all cards
+    document.querySelectorAll('.b-card, #karay-blob-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Interactive Series-04 Finish Switcher (Tapping WHT, BLK, LIME, ICE shifts the shop's live glow!)
+    const finishThemes = {
+      'slab-1': { color: '#ffffff', glow: 'rgba(255, 255, 255, 0.28)', label: 'PURE WHITE' },
+      'slab-2': { color: '#9da3b4', glow: 'rgba(157, 163, 180, 0.28)', label: 'OBSIDIAN' },
+      'slab-3': { color: '#d9ff3d', glow: 'rgba(217, 255, 61, 0.34)', label: 'ELECTRIC LIME' },
+      'slab-4': { color: '#3df5ff', glow: 'rgba(61, 245, 255, 0.36)', label: 'ICE BLUE' }
+    };
+
+    document.querySelectorAll('.slab').forEach((slab) => {
+      slab.title = 'Tap to preview finish lighting across storefront';
+      slab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        for (const [cls, theme] of Object.entries(finishThemes)) {
+          if (slab.classList.contains(cls)) {
+            document.documentElement.style.setProperty('--k-accent', theme.color);
+            document.documentElement.style.setProperty('--k-accent-glow', theme.glow);
+            const toast = document.getElementById('toast');
+            if (toast) {
+              toast.textContent = `✦ Switched studio lighting to ${theme.label}`;
+              toast.classList.add('show');
+              setTimeout(() => toast.classList.remove('show'), 2000);
+            }
+          }
+        }
+      });
+    });
+  })();
+</script>
