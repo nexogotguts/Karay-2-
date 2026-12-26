@@ -2921,3 +2921,200 @@ er();
     });
   })();
 </script>
+</style></script>
+
+<style id="karay-day-night-neon">
+  /* Navbar Toggle Button */
+  #karay-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid #3df5ff;
+    background: #090b10;
+    color: #3df5ff;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(61, 245, 255, 0.35);
+    transition: all 0.25s ease;
+  }
+
+  #karay-theme-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 24px rgba(61, 245, 255, 0.6);
+  }
+
+  /* ==========================================================
+     NIGHT MODE: NEON WINDOW TUBE GLOWS AFTER DARK
+     ========================================================== */
+  body.karay-night {
+    background-color: #030407 !important;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(61, 245, 255, 0.26), transparent 40%),
+      radial-gradient(circle at 82% 16%, rgba(217, 255, 61, 0.22), transparent 42%),
+      radial-gradient(circle at 50% 60%, rgba(255, 77, 45, 0.12), transparent 55%),
+      linear-gradient(rgba(61, 245, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61, 245, 255, 0.04) 1px, transparent 1px) !important;
+  }
+
+  /* Glowing Neon Brand Logo & Storefront Window Borders */
+  body.karay-night .brand {
+    color: #ffffff !important;
+    text-shadow:
+      0 0 8px #3df5ff,
+      0 0 22px #3df5ff,
+      0 0 42px rgba(61, 245, 255, 0.7) !important;
+  }
+
+  body.karay-night .open-sign,
+  body.karay-night .status-pill {
+    border-color: #d9ff3d !important;
+    color: #d9ff3d !important;
+    box-shadow:
+      0 0 10px rgba(217, 255, 61, 0.6),
+      inset 0 0 10px rgba(217, 255, 61, 0.3) !important;
+    text-shadow: 0 0 8px #d9ff3d !important;
+    animation: neonSignHum 2.4s infinite alternate !important;
+  }
+
+  @keyframes neonSignHum {
+    0%, 92%, 100% { opacity: 1; }
+    95% { opacity: 0.72; }
+    97% { opacity: 0.95; }
+  }
+
+  /* Neon Display Window Tube Glow on Cards & Showcase Boxes */
+  body.karay-night .b-card:not(.b-card-mono):not(:nth-child(3)),
+  body.karay-night #karay-blob-card,
+  body.karay-night .ks-card,
+  body.karay-night .kdb-inner {
+    border: 1.5px solid #3df5ff !important;
+    box-shadow:
+      0 0 22px rgba(61, 245, 255, 0.32),
+      inset 0 0 24px rgba(61, 245, 255, 0.14),
+      0 22px 48px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  body.karay-night #karay-blob-card {
+    border-color: #d9ff3d !important;
+    box-shadow:
+      0 0 30px rgba(217, 255, 61, 0.38),
+      0 0 54px rgba(61, 245, 255, 0.24),
+      inset 0 0 28px rgba(217, 255, 61, 0.16) !important;
+  }
+
+  /* ==========================================================
+     DAY MODE: CRISP DAYLIGHT ARCHITECTURAL GALLERY
+     ========================================================== */
+  body.karay-day {
+    background-color: #f3f5f9 !important;
+    background-image:
+      radial-gradient(circle at 85% 10%, rgba(61, 245, 255, 0.18), transparent 45%),
+      linear-gradient(rgba(6, 7, 10, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 7, 10, 0.04) 1px, transparent 1px) !important;
+    color: #06070a !important;
+  }
+
+  body.karay-day .nav-wrap {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-bottom: 1px solid rgba(6, 7, 10, 0.12) !important;
+    box-shadow: 0 8px 24px rgba(6, 7, 10, 0.06) !important;
+  }
+
+  body.karay-day .brand,
+  body.karay-day .sub-strip a,
+  body.karay-day .nav-links a {
+    color: #06070a !important;
+    text-shadow: none !important;
+  }
+
+  body.karay-day #karay-theme-toggle {
+    background: #ffffff !important;
+    color: #06070a !important;
+    border-color: #06070a !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  body.karay-day .b-card,
+  body.karay-day .ks-card,
+  body.karay-day .ks-spec-box:nth-child(1),
+  body.karay-day .ks-spec-box:nth-child(4) {
+    background: #ffffff !important;
+    color: #06070a !important;
+    border: 1.5px solid rgba(6, 7, 10, 0.14) !important;
+    box-shadow: 0 14px 32px rgba(6, 7, 10, 0.08) !important;
+  }
+
+  body.karay-day .b-head h2,
+  body.karay-day .ks-title-row h3,
+  body.karay-day .ks-header h2,
+  body.karay-day .ks-spec-box h4 {
+    background: none !important;
+    -webkit-text-fill-color: #06070a !important;
+    color: #06070a !important;
+  }
+
+  body.karay-day .b-head p,
+  body.karay-day .ks-body p,
+  body.karay-day .ks-spec-box p {
+    color: #464c5e !important;
+  }
+
+  body.karay-day .mini-tile {
+    background: #f4f6fa !important;
+    border-color: rgba(6, 7, 10, 0.1) !important;
+  }
+
+  body.karay-day .mini-label {
+    color: #06070a !important;
+  }
+
+  body.karay-day .ks-price {
+    color: #06070a !important;
+  }
+
+  body.karay-day .ks-add-btn {
+    background: #06070a !important;
+    color: #ffffff !important;
+  }
+
+  body.karay-day .ks-add-btn:hover {
+    background: #3df5ff !important;
+    color: #06070a !important;
+  }
+</style>
+
+<script>
+  (function initKarayDayNightSwitch() {
+    const navRight = document.querySelector('.nav-right');
+    if (!navRight || document.getElementById('karay-theme-toggle')) return;
+
+    // Default to Night Neon mode after dark (or let user toggle freely)
+    document.body.classList.add('karay-night');
+
+    const btn = document.createElement('button');
+    btn.id = 'karay-theme-toggle';
+    btn.type = 'button';
+    btn.title = 'Switch between Daylight Gallery & After-Dark Neon Window mode';
+    btn.innerHTML = '<span>🌙</span><span>NIGHT NEON</span>';
+
+    navRight.insertAdjacentElement('afterbegin', btn);
+
+    btn.addEventListener('click', () => {
+      const isNight = document.body.classList.contains('karay-night');
+      if (isNight) {
+        document.body.classList.remove('karay-night');
+        document.body.classList.add('karay-day');
+        btn.innerHTML = '<span>☀️</span><span>DAYLIGHT</span>';
+      } else {
+        document.body.classList.remove('karay-day');
+        document.body.classList.add('karay-night');
+        btn.innerHTML = '<span>🌙</span><span>NIGHT NEON</span>';
+      }
+    });
+  })();
+</script>
