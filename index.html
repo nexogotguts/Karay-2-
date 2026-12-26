@@ -3118,3 +3118,17 @@ er();
     });
   })();
 </script>
+<script>
+  (function connectKarayLiveStore() {
+    // Replace with your live Printify Pop-Up store URL
+    const liveStoreUrl = 'https://printify.me';
+
+    document.querySelectorAll('.kdb-cta, .ks-add-btn, .prod-btn, .bag-btn').forEach((btn) => {
+      btn.textContent = 'Buy on Karay Store →';
+      btn.addEventListener('click', (e) => {
+        e.stopImmediatePropagation();
+        window.open(liveStoreUrl, '_blank', 'noopener');
+      }, true);
+    });
+  })();
+</script>
