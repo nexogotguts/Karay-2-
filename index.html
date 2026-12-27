@@ -3137,3 +3137,41 @@ er();
     });
   })();
 </script>
+<div id="catalog"></div>
+<script type="module">
+  const SUPABASE_URL = 'https://zaxxvaebuoyinzscmxwd.supabase.co';
+  const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+
+  const container = document.getElementById('catalog');
+
+  async function loadCatalog() {
+    const url =
+      `${SUPABASE_URL}/rest/v1/products` +
+      `?select=id,title,slug,active,variants(id,name,price_pence,stock)` +
+      `&active=eq.true`;
+
+    const res = await fetch(url, {
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+    });
+
+    if (!res.ok) {
+      container.textContent = `Catalog error (${res.status})`;
+      return;
+    }
+
+    const products = await res.json();
+    container.innerHTML = products
+      .map((p) => {
+        const variants = (p.variants || [])
+          .map((v) => `${v.name} — £${(v.price_pence / 100).toFixed(2)} (${v.stock} in stock)`)
+          .join('<br>');
+        return `<article><h2>${p.title}</h2><p>${variants || 'No variants yet'}</p></article>`;
+      })
+      .join('');
+  }
+
+  loadCatalog();
+</script>
