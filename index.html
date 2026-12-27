@@ -1459,10 +1459,67 @@ er();
     });
   })();
 </script>
+<script>
+  (async () => {
+    const SUPABASE_URL = "https://zaxxvaebuoyinzscmxwd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_EXn-mYqMDeImpYgVtCR1UA_gUIL_fU9";
+
+    const target =
+      document.querySelector("[data-catalog]") ||
+      document.querySelector("#catalog") ||
+      document.body;
+
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/products?select=id,name,description,variants(id,name,price_pence,sku)&order=created_at.asc`,
+        {
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error(`Supabase HTTP ${res.status}`);
+      }
+
+      const products = await res.json();
+      console.log("Karay catalog:", products);
+
+      const container = document.createElement("section");
+      container.id = "supabase-catalog";
+      container.innerHTML = products
+        .map((product) => {
+          const variants = (product.variants || [])
+            .map((v) => {
+              const price =
+                typeof v.price_pence === "number"
+                  ? `£${(v.price_pence / 100).toFixed(2)}`
+                  : "£79.99";
+              return `<li>${v.name} — ${price}</li>`;
+            })
+            .join("");
+
+          return `
+            <article>
+              <h2>${product.name}</h2>
+              ${product.description ? `<p>${product.description}</p>` : ""}
+              <ul>${variants}</ul>
+            </article>
+          `;
+        })
+        .join("");
+
+      target.appendChild(container);
+    } catch (err) {
+      console.error("Catalog load failed:", err);
+    }
+  })();
+</script>
+
 </body>
 </html>
-            
-</style></script>
 
 <style id="karay-blob-showcase-css">
   #karay-blob-row {
