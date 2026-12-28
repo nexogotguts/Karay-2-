@@ -1471,7 +1471,7 @@ er();
 
     try {
       const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/products?select=id,title,description,variants(id,name,price_pence)&order=created_at.asc`,
+        `${SUPABASE_URL}/rest/v1/products?select=id,title,variants(id,name,price_pence,stock)`
         {
           headers: {
             apikey: SUPABASE_ANON_KEY,
