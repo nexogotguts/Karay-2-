@@ -3231,3 +3231,93 @@
 
   loadCatalog();
 </script>
+<script>
+(() => {
+  const EARBUDS_URL = 'https://buy.stripe.com/7sY9ATda5g6gaxO5JP1RC04';
+  const NEW_TITLE = 'Wireless Earbuds [Ultra]';
+  const NEW_PRICE = '£24.99';
+
+  function patchKarayStorefront() {
+    const buttons = Array.from(document.querySelectorAll('a, button')).filter(el =>
+      /buy on karay store/i.test(el.textContent || '')
+    );
+
+    buttons.forEach(btn => {
+      const card = btn.closest('article, .card, [class*="card"], [data-product], section > div, div');
+      const cardText = (card ? card.textContent : '') || '';
+      const isTarget = /k-01 studio headphones|wireless earbuds \[ultra\]/i.test(cardText);
+
+      // Clone to wipe any earlier global/delegate listeners that open Stripe for every card
+      const cleanBtn = btn.cloneNode(true);
+      btn.replaceWith(cleanBtn);
+
+      if (isTarget && card) {
+        // Rename the card heading & price visually without deleting the card
+        const headings = card.querySelectorAll('h1, h2, h3, h4, strong, [class*="title"], [class*="name"]');
+        headings.forEach(h => {
+          if (/k-01 studio headphones/i.test(h.textContent || '')) {
+            h.textContent = NEW_TITLE;
+          }
+        });
+
+        card.querySelectorAll('*').forEach(el => {
+          if (el.children.length === 0 && /£179/.test(el.textContent || '')) {
+            el.textContent = NEW_PRICE;
+          }
+        });
+
+        if (cleanBtn.tagName === 'A') {
+          cleanBtn.setAttribute('href', EARBUDS_URL);
+          cleanBtn.setAttribute('target', '_blank');
+          cleanBtn.setAttribute('rel', 'noopener noreferrer');
+        }
+
+        cleanBtn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          window.open(EARBUDS_URL, '_blank', 'noopener,noreferrer');
+        }, true);
+      } else {
+        // Pause / block checkout on all other products (chargers, keyboards, etc.)
+        if (cleanBtn.tagName === 'A') {
+          cleanBtn.removeAttribute('href');
+        }
+        cleanBtn.setAttribute('aria-disabled', 'true');
+        cleanBtn.style.opacity = '0.55';
+        cleanBtn.textContent = 'Checkout Paused';
+
+        cleanBtn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }, true);
+      }
+    });
+  }
+
+  // Capture-phase guard in case an existing script re-binds or opens Stripe on click
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('a, button');
+    if (!btn) return;
+    const label = (btn.textContent || '').trim();
+    if (!/buy on karay store|checkout paused/i.test(label)) return;
+
+    const card = btn.closest('article, .card, [class*="card"], [data-product], section > div, div');
+    const isTarget = card && /k-01 studio headphones|wireless earbuds \[ultra\]/i.test(card.textContent || '');
+
+    if (!isTarget) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchKarayStorefront);
+  } else {
+    patchKarayStorefront();
+  }
+  setTimeout(patchKarayStorefront, 600);
+})();
+</script>
