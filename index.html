@@ -3436,3 +3436,44 @@
   setTimeout(patchKarayStorefront, 600);
 })();
 </script>
+<script>
+(() => {
+  const EARBUDS_URL = 'https://buy.stripe.com/7sY9ATda5g6gaxO5JP1RC04';
+  const IMG_SRC = '/Screenshot_20261229-175511.png';
+  const NEW_TITLE = 'Wireless Earbuds [Ultra]';
+  const NEW_PRICE = '£24.99';
+
+  function findTargetCard() {
+    const labels = Array.from(document.querySelectorAll('h1, h2, h3, h4, strong, p, span, div')).filter(el =>
+      /wireless earbuds [ultra]|k-01 studio headphones/i.test((el.textContent || '').trim())
+    );
+    for (const el of labels) {
+      const card = el.closest('article, [class*="card"], [data-product], section > div, div');
+      if (card && /buy on karay store|checkout paused/i.test(card.textContent || '')) {
+        return card;
+      }
+    }
+    return null;
+  }
+
+  function overlayEarbudsMedia(card) {
+    if (!card) return;
+    const graphic = card.querySelector('svg, img:not([data-karay-earbuds-overlay="1"])');
+    const box =
+      (graphic && graphic.closest('[class*="aspect"], [class*="media"], [class*="image"], [class*="thumb"], figure, div')) ||
+      card.firstElementChild;
+
+    if (!box || box === card) return;
+
+    if (getComputedStyle(box).position === 'static') {
+      box.style.position = 'relative';
+    }
+    box.style.overflow = 'hidden';
+
+    Array.from(box.children).forEach(child => {
+      if (child.dataset && child.dataset.karayEarbudsOverlay === '1') return;
+      if (/audio|save\s*£/i.test(child.textContent || '')) {
+        child.style.position = 'relative';
+        child.style.zIndex = '3';
+      } else {
+        child.style.visibility
