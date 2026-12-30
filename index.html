@@ -3231,3 +3231,107 @@
 
   loadCatalog();
 </script>
+<script>
+(() => {
+  const EARBUDS_URL = 'https://buy.stripe.com/7sY9ATda5g6gaxO5JP1RC04';
+  const IMG_SRC = 'https://raw.githubusercontent.com/nexogotguts/Karay-2-/main/Screenshot_20261229-175511.png';
+  const NEW_TITLE = 'Wireless Earbuds [Ultra]';
+  const NEW_PRICE = '£24.99';
+
+  function applyOnce() {
+    // Only match a product card that explicitly has the headphones heading
+    const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, strong, p, span'));
+    const label = headings.find(el =>
+      /^\s*(k-01 studio headphones|wireless earbuds \[ultra\])\s*$/i.test(el.textContent || '')
+    );
+    if (!label) return;
+
+    const card = label.closest('article, [class*="card"], [data-product], .b-card, .ks-card');
+    if (!card) return;
+
+    // Find the headphones SVG inside THAT card only
+    const svg = Array.from(card.querySelectorAll('svg')).find(s => {
+      const r = s.getBoundingClientRect();
+      return r.width >= 60 && r.height >= 60 && !s.closest('button, a, nav, header');
+    });
+    if (!svg || !svg.parentElement) return;
+
+    const box = svg.parentElement;
+    const rect = svg.getBoundingClientRect();
+
+    // Lock the overlay strictly inside the SVG's own box
+    if (getComputedStyle(box).position === 'static') {
+      box.style.position = 'relative';
+    }
+    box.style.overflow = 'hidden';
+
+    if (!box.querySelector('img[data-karay-earbuds-box="1"]')) {
+      svg.style.opacity = '0';
+      svg.style.visibility = 'hidden';
+
+      const img = document.createElement('img');
+      img.dataset.karayEarbudsBox = '1';
+      img.src = IMG_SRC;
+      img.alt = NEW_TITLE;
+      img.style.position = 'absolute';
+      img.style.left = svg.offsetLeft + 'px';
+      img.style.top = svg.offsetTop + 'px';
+      img.style.width = (rect.width || svg.clientWidth) + 'px';
+      img.style.height = (rect.height || svg.clientHeight) + 'px';
+      img.style.objectFit = 'cover';
+      img.style.borderRadius = '12px';
+      img.style.pointerEvents = 'none';
+      img.style.zIndex = '2';
+      box.appendChild(img);
+    }
+
+    // Update title, price, and Stripe link on this card only
+    card.querySelectorAll('h1, h2, h3, h4, strong').forEach(el => {
+      if (/k-01 studio headphones/i.test(el.textContent || '')) {
+        el.textContent = NEW_TITLE;
+      }
+    });
+
+    card.querySelectorAll('*').forEach(el => {
+      if (el.children.length === 0 && /^\s*£179\s*$/.test(el.textContent || '')) {
+        el.textContent = NEW_PRICE;
+      }
+    });
+
+    const buyBtn = Array.from(card.querySelectorAll('a, button')).find(el =>
+      /buy on karay store/i.test(el.textContent || '')
+    );
+    if (buyBtn && buyBtn.dataset.karayBound !== '1') {
+      buyBtn.dataset.karayBound = '1';
+      if (buyBtn.tagName === 'A') {
+        buyBtn.setAttribute('href', EARBUDS_URL);
+        buyBtn.setAttribute('target', '_blank');
+        buyBtn.setAttribute('rel', 'noopener noreferrer');
+      }
+      buyBtn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        window.open(EARBUDS_URL, '_blank', 'noopener,noreferrer');
+      }, true);
+    }
+
+    // Pause checkout on all OTHER product cards
+    document.querySelectorAll('article, [class*="card"], [data-product], .b-card, .ks-card').forEach(other => {
+      if (other === card) return;
+      other.querySelectorAll('a, button').forEach(btn => {
+        if (/buy on karay store/i.test(btn.textContent || '')) {
+          if (btn.tagName === 'A') btn.removeAttribute('href');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.style.opacity = '0.55';
+          btn.textContent = 'Checkout Paused';
+        }
+      });
+    });
+  }
+
+  // Run a few times after render—NO MutationObserver loop
+  [0, 250, 800, 2000].forEach(ms => setTimeout(applyOnce, ms));
+  window.addEventListener('load', applyOnce);
+})();
+</script>
