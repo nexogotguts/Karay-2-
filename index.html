@@ -3254,7 +3254,6 @@
     });
     if (!svg || !svg.parentElement) return;
 
-    // Walk up only within the card to find the full top showcase frame
     let box = svg.parentElement;
     while (box.parentElement && box.parentElement !== card) {
       const parent = box.parentElement;
@@ -3269,16 +3268,10 @@
     }
     box.style.overflow = 'hidden';
 
-    // Keep corner badges (AUDIO / SAVE £70) above the full-bleed photo
+    // Hide all badges/signs and prior graphics inside the showcase square
     Array.from(box.children).forEach(child => {
       if (child.dataset && child.dataset.karayEarbudsBox === '1') return;
-      if (/audio|save\s*£/i.test(child.textContent || '')) {
-        child.style.position = 'relative';
-        child.style.zIndex = '3';
-      } else {
-        child.style.opacity = '0';
-        child.style.visibility = 'hidden';
-      }
+      child.style.display = 'none';
     });
 
     let img = box.querySelector('img[data-karay-earbuds-box="1"]');
@@ -3291,7 +3284,7 @@
       img.style.width = '100%';
       img.style.height = '100%';
       img.style.objectFit = 'cover';
-      img.style.objectPosition = 'center';
+      img.style.objectPosition = '50% 35%';
       img.style.borderRadius = '0';
       img.style.pointerEvents = 'none';
       img.style.zIndex = '2';
