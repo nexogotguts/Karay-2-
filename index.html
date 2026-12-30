@@ -3477,3 +3477,138 @@
         child.style.zIndex = '3';
       } else {
         child.style.visibility
+<script>
+(() => {
+  const EARBUDS_URL = 'https://buy.stripe.com/7sY9ATda5g6gaxO5JP1RC04';
+  const IMG_SRC = 'https://raw.githubusercontent.com/nexogotguts/Karay-2-/main/Screenshot_20261229-175511.png';
+  const NEW_TITLE = 'Wireless Earbuds [Ultra]';
+  const NEW_PRICE = '£24.99';
+
+  function findTargetCard() {
+    const labels = Array.from(document.querySelectorAll('h1, h2, h3, h4, strong, p, span, div')).filter(el =>
+      /wireless earbuds \[ultra\]|k-01 studio headphones/i.test((el.textContent || '').trim())
+    );
+    for (const el of labels) {
+      const card = el.closest('article, [class*="card"], [data-product], section > div, div');
+      if (card && /buy on karay store|checkout paused/i.test(card.textContent || '')) {
+        return card;
+      }
+    }
+    return null;
+  }
+
+  function overlayEarbudsMedia(card) {
+    if (!card) return;
+    const graphic = card.querySelector('svg, img:not([data-karay-earbuds-overlay="1"])');
+    const box =
+      (graphic && graphic.closest('[class*="aspect"], [class*="media"], [class*="image"], [class*="thumb"], figure, div')) ||
+      card.firstElementChild;
+
+    if (!box || box === card) return;
+
+    if (getComputedStyle(box).position === 'static') {
+      box.style.position = 'relative';
+    }
+    box.style.overflow = 'hidden';
+
+    Array.from(box.children).forEach(child => {
+      if (child.dataset && child.dataset.karayEarbudsOverlay === '1') return;
+      if (/audio|save\s*£/i.test(child.textContent || '')) {
+        child.style.position = 'relative';
+        child.style.zIndex = '3';
+      } else {
+        child.style.visibility = 'hidden';
+      }
+    });
+
+    let img = box.querySelector('img[data-karay-earbuds-overlay="1"]');
+    if (!img) {
+      img = document.createElement('img');
+      img.dataset.karayEarbudsOverlay = '1';
+      img.alt = NEW_TITLE;
+      img.style.position = 'absolute';
+      img.style.inset = '0';
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'contain';
+      img.style.background = '#05080f';
+      img.style.zIndex = '2';
+      img.style.pointerEvents = 'none';
+      box.appendChild(img);
+    }
+    if (img.getAttribute('src') !== IMG_SRC) {
+      img.src = IMG_SRC;
+    }
+  }
+
+  function syncStorefront() {
+    const targetCard = findTargetCard();
+    if (targetCard) {
+      overlayEarbudsMedia(targetCard);
+
+      targetCard.querySelectorAll('h1, h2, h3, h4, strong, [class*="title"], [class*="name"]').forEach(h => {
+        if (/k-01 studio headphones/i.test(h.textContent || '')) {
+          h.textContent = NEW_TITLE;
+        }
+      });
+
+      targetCard.querySelectorAll('*').forEach(el => {
+        if (el.children.length === 0 && /£179/.test(el.textContent || '')) {
+          el.textContent = NEW_PRICE;
+        }
+      });
+
+      const cta = Array.from(targetCard.querySelectorAll('a, button')).find(el =>
+        /buy on karay store/i.test(el.textContent || '')
+      );
+      if (cta && cta.dataset.karayBuyBound !== '1') {
+        cta.dataset.karayBuyBound = '1';
+        if (cta.tagName === 'A') {
+          cta.setAttribute('href', EARBUDS_URL);
+          cta.setAttribute('target', '_blank');
+          cta.setAttribute('rel', 'noopener noreferrer');
+        }
+        cta.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          window.open(EARBUDS_URL, '_blank', 'noopener,noreferrer');
+        }, true);
+      }
+    }
+
+    document.querySelectorAll('a, button').forEach(btn => {
+      const card = btn.closest('article, [class*="card"], [data-product], section > div, div');
+      if (card === targetCard) return;
+      if (/buy on karay store/i.test(btn.textContent || '')) {
+        if (btn.tagName === 'A') btn.removeAttribute('href');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.style.opacity = '0.55';
+        btn.textContent = 'Checkout Paused';
+      }
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('a, button');
+    if (!btn) return;
+    const label = (btn.textContent || '').trim();
+    if (!/buy on karay store|checkout paused/i.test(label)) return;
+
+    const targetCard = findTargetCard();
+    const card = btn.closest('article, [class*="card"], [data-product], section > div, div');
+    if (!targetCard || card !== targetCard) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+
+  syncStorefront();
+  document.addEventListener('DOMContentLoaded', syncStorefront);
+  window.addEventListener('load', syncStorefront);
+  const observer = new MutationObserver(syncStorefront);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => observer.disconnect(), 10000);
+})();
+</script>
