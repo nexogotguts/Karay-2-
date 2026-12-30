@@ -3239,7 +3239,6 @@
   const NEW_PRICE = '£24.99';
 
   function applyOnce() {
-    // Only match a product card that explicitly has the headphones heading
     const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, strong, p, span'));
     const label = headings.find(el =>
       /^\s*(k-01 studio headphones|wireless earbuds \[ultra\])\s*$/i.test(el.textContent || '')
@@ -3249,43 +3248,59 @@
     const card = label.closest('article, [class*="card"], [data-product], .b-card, .ks-card');
     if (!card) return;
 
-    // Find the headphones SVG inside THAT card only
     const svg = Array.from(card.querySelectorAll('svg')).find(s => {
       const r = s.getBoundingClientRect();
       return r.width >= 60 && r.height >= 60 && !s.closest('button, a, nav, header');
     });
     if (!svg || !svg.parentElement) return;
 
-    const box = svg.parentElement;
-    const rect = svg.getBoundingClientRect();
+    // Walk up only within the card to find the full top showcase frame
+    let box = svg.parentElement;
+    while (box.parentElement && box.parentElement !== card) {
+      const parent = box.parentElement;
+      const parentRect = parent.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      if (parentRect.height >= cardRect.height * 0.7) break;
+      box = parent;
+    }
 
-    // Lock the overlay strictly inside the SVG's own box
     if (getComputedStyle(box).position === 'static') {
       box.style.position = 'relative';
     }
     box.style.overflow = 'hidden';
 
-    if (!box.querySelector('img[data-karay-earbuds-box="1"]')) {
-      svg.style.opacity = '0';
-      svg.style.visibility = 'hidden';
+    // Keep corner badges (AUDIO / SAVE £70) above the full-bleed photo
+    Array.from(box.children).forEach(child => {
+      if (child.dataset && child.dataset.karayEarbudsBox === '1') return;
+      if (/audio|save\s*£/i.test(child.textContent || '')) {
+        child.style.position = 'relative';
+        child.style.zIndex = '3';
+      } else {
+        child.style.opacity = '0';
+        child.style.visibility = 'hidden';
+      }
+    });
 
-      const img = document.createElement('img');
+    let img = box.querySelector('img[data-karay-earbuds-box="1"]');
+    if (!img) {
+      img = document.createElement('img');
       img.dataset.karayEarbudsBox = '1';
-      img.src = IMG_SRC;
       img.alt = NEW_TITLE;
       img.style.position = 'absolute';
-      img.style.left = svg.offsetLeft + 'px';
-      img.style.top = svg.offsetTop + 'px';
-      img.style.width = (rect.width || svg.clientWidth) + 'px';
-      img.style.height = (rect.height || svg.clientHeight) + 'px';
+      img.style.inset = '0';
+      img.style.width = '100%';
+      img.style.height = '100%';
       img.style.objectFit = 'cover';
-      img.style.borderRadius = '12px';
+      img.style.objectPosition = 'center';
+      img.style.borderRadius = '0';
       img.style.pointerEvents = 'none';
       img.style.zIndex = '2';
       box.appendChild(img);
     }
+    if (img.getAttribute('src') !== IMG_SRC) {
+      img.src = IMG_SRC;
+    }
 
-    // Update title, price, and Stripe link on this card only
     card.querySelectorAll('h1, h2, h3, h4, strong').forEach(el => {
       if (/k-01 studio headphones/i.test(el.textContent || '')) {
         el.textContent = NEW_TITLE;
@@ -3316,7 +3331,6 @@
       }, true);
     }
 
-    // Pause checkout on all OTHER product cards
     document.querySelectorAll('article, [class*="card"], [data-product], .b-card, .ks-card').forEach(other => {
       if (other === card) return;
       other.querySelectorAll('a, button').forEach(btn => {
@@ -3330,7 +3344,6 @@
     });
   }
 
-  // Run a few times after render—NO MutationObserver loop
   [0, 250, 800, 2000].forEach(ms => setTimeout(applyOnce, ms));
   window.addEventListener('load', applyOnce);
 })();
